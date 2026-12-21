@@ -19,10 +19,10 @@ const guard = (check: (req: Request) => Promise<void>): RequestHandler => (req, 
   check(req).then(() => next(), next);
 };
 
-/** Header X-Device-Token dari pendaftaran perangkat. */
+/** Header X-Device-Token yang diberikan saat pertama kali masuk. */
 export const requireDevice = guard(async (req) => {
   const d = await deviceFromToken(req.header("x-device-token") || "");
-  if (!d) throw new HttpError(401, "Perangkat ini belum terdaftar. Masukkan kode kedai.", "DEVICE");
+  if (!d) throw new HttpError(401, "Perangkat ini perlu masuk lagi.", "DEVICE");
   req.device = d;
 });
 

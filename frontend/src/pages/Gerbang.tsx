@@ -1,11 +1,11 @@
-// Layar sebelum masuk: daftarkan perangkat, pilih nama, isi PIN, dan buat PIN baru.
+// Layar sebelum masuk: pilih nama, isi PIN, dan buat PIN baru.
 
 import { useState, type ReactNode } from "react";
 import { ChevronLeft } from "lucide-react";
 import { LEVEL_LABEL, api, errorText, type LoginName } from "../api";
 import { useAuth, useMe } from "../context/Auth";
 import { useOffline } from "../offline";
-import { Field, LoadState, Notice, useLoad } from "../components/ui";
+import { LoadState, Notice, useLoad } from "../components/ui";
 import { PIN_LENGTH, PinPad } from "../components/PinPad";
 
 export function GateFrame({ children }: { children: ReactNode }) {
@@ -20,46 +20,6 @@ export function GateFrame({ children }: { children: ReactNode }) {
       </div>
       {children}
     </main>
-  );
-}
-
-export function DaftarPerangkat() {
-  const { registered } = useAuth();
-  const [code, setCode] = useState("");
-  const [label, setLabel] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  return (
-    <GateFrame>
-      <div className="space-y-1">
-        <h1 className="text-[28px] leading-tight">Daftarkan perangkat ini</h1>
-        <p className="text-muted">Cukup sekali untuk tiap HP atau tablet. Minta kode kedai ke admin.</p>
-      </div>
-      <form
-        className="space-y-4"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          setBusy(true);
-          setError("");
-          try {
-            registered((await api.registerDevice(code, label)).deviceToken);
-          } catch (err) {
-            setError(errorText(err));
-            setCode("");
-            setBusy(false);
-          }
-        }}
-      >
-        <Field label="Kode kedai">
-          <input className="input" type="password" autoComplete="off" required value={code} onChange={(e) => setCode(e.target.value)} />
-        </Field>
-        <Field label="Nama perangkat" hint="Contoh: Tablet bar, atau HP pribadi">
-          <input className="input" required maxLength={40} value={label} onChange={(e) => setLabel(e.target.value)} />
-        </Field>
-        {error && <Notice>{error}</Notice>}
-        <button className="btn btn-main w-full" disabled={busy}>{busy ? "Memeriksa…" : "Daftarkan"}</button>
-      </form>
-    </GateFrame>
   );
 }
 
@@ -91,7 +51,7 @@ export function Masuk({ notice }: { notice?: string }) {
             setWrong("");
             try {
               const r = await api.login(who.id, pin);
-              signedIn(r.token, r.staff);
+              signedIn(r.token, r.staff, r.deviceToken);
             } catch (e) {
               setWrong(errorText(e));
               setBusy(false);

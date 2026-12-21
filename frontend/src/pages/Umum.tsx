@@ -31,7 +31,7 @@ const ADMIN_MENU = [
   { to: "/libur", icon: CalendarOff, title: "Hari libur dan catatan", sub: "Pesan yang tampil di layar staf pada tanggal tertentu" },
   { to: "/qr", icon: QrCode, title: "QR area", sub: "Cetak dan tempel di tiap area" },
   { to: "/lokasi", icon: MapPin, title: "Lokasi kedai", sub: "Titik dan radius untuk absen dari HP pribadi" },
-  { to: "/perangkat", icon: Tablet, title: "Perangkat dan kode kedai", sub: "HP dan tablet yang boleh membuka aplikasi" },
+  { to: "/perangkat", icon: Tablet, title: "Perangkat", sub: "HP dan tablet yang pernah dipakai masuk" },
   { to: "/cadangan", icon: DatabaseBackup, title: "Cadangan data", sub: "Unduh salinan seluruh catatan kedai" },
   { to: "/riwayat", icon: History, title: "Riwayat perubahan", sub: "Siapa mengubah apa, dan kapan" },
 ];

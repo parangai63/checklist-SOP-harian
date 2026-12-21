@@ -19,7 +19,7 @@ export default function CadanganPage() {
         <p>Satu berkas berisi semua catatan: absensi, checklist, kasir, stok, belanja, resep, pelanggan, dan pengaturan.</p>
         <ul className="list-disc space-y-1 pl-5 text-muted">
           <li>Unduh seminggu sekali, lalu simpan di luar perangkat ini.</li>
-          <li>PIN, kode kedai, dan foto nota tidak ikut.</li>
+          <li>PIN dan foto nota tidak ikut.</li>
           <li>Isinya memuat nomor HP pelanggan dan data kas. Jangan dikirim ke grup.</li>
         </ul>
         {error && <Notice>{error}</Notice>}

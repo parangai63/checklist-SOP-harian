@@ -1,4 +1,4 @@
-// PIN dan kode kedai disimpan sebagai "scrypt$<salt hex>$<hash hex>". Token acak cukup sha256.
+// PIN disimpan sebagai "scrypt$<salt hex>$<hash hex>". Token acak cukup sha256.
 
 import { createHash, randomBytes, randomInt, scrypt as scryptCb, timingSafeEqual } from "crypto";
 import { promisify } from "util";
@@ -41,10 +41,4 @@ export function assertPin(pin: unknown): string {
 export function randomPin(): string {
   const pin = String(randomInt(0, 10 ** PIN_LENGTH)).padStart(PIN_LENGTH, "0");
   return isWeakPin(pin) ? randomPin() : pin;
-}
-
-export function assertShopCode(code: unknown): string {
-  const c = typeof code === "string" ? code.trim() : "";
-  if (c.length < 8 || c.length > 60) throw badRequest("Kode kedai harus 8 sampai 60 karakter.");
-  return c;
 }

@@ -4,15 +4,14 @@ import { ApiError, api, deviceToken, errorText, forgetCopies, lastTouch, session
 type State =
   | { step: "loading" }
   | { step: "offline"; message: string }
-  | { step: "device" }
   | { step: "login"; notice?: string }
   | { step: "ready"; me: SignedIn };
 
 type Auth = {
   state: State;
   retry: () => void;
-  registered: (token: string) => void;
-  signedIn: (token: string, me: SignedIn) => void;
+  /** newDevice: token perangkat, hanya ada saat pertama kali masuk di perangkat ini. */
+  signedIn: (token: string, me: SignedIn, newDevice?: string) => void;
   setMe: (change: Partial<SignedIn>) => void;
   signOut: () => Promise<void>;
   /** Kunci otomatis: layar langsung tertutup walau server sedang tidak terjangkau. */
@@ -25,8 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>({ step: "loading" });
 
   const start = useCallback(async () => {
-    if (!deviceToken.get()) return setState({ step: "device" });
-    if (!sessionToken.get()) return setState({ step: "login" });
+    if (!deviceToken.get() || !sessionToken.get()) return setState({ step: "login" });
     setState({ step: "loading" });
     try {
       setState({ step: "ready", me: await api.me() });
@@ -41,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (code === "DEVICE") {
         deviceToken.set("");
         sessionToken.set("");
-        setState({ step: "device" });
+        setState({ step: "login", notice: "Akses perangkat ini dicabut admin. Silakan masuk lagi." });
       } else if (code === "SESSION") {
         sessionToken.set("");
         setState({ step: "login", notice: "Sesi berakhir. Silakan masuk lagi." });
@@ -56,11 +54,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       state,
       retry: () => void start(),
-      registered: (token) => {
-        deviceToken.set(token);
-        setState({ step: "login" });
-      },
-      signedIn: (token, me) => {
+      signedIn: (token, me, newDevice) => {
+        if (newDevice) deviceToken.set(newDevice);
         lastTouch.set("");
         forgetCopies(); // salinan milik orang sebelumnya
         sessionToken.set(token);

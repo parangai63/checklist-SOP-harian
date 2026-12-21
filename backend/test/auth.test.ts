@@ -6,12 +6,10 @@ import type { Server } from "http";
 import app from "../src/app";
 import prisma from "../src/prismaClient";
 import { hashSecret } from "../src/lib/secret";
-import { setShopCode } from "../src/services/deviceService";
 
 let server: Server;
 let base: string;
 let pinHash: string;
-const CODE = "kode-kedai-tes";
 const PIN = "25802580";
 
 beforeAll(async () => {
@@ -26,7 +24,6 @@ afterAll(async () => {
 
 beforeEach(async () => {
   await prisma.$executeRaw`TRUNCATE staff, devices, sessions, throttles, settings, activity_logs CASCADE`;
-  await setShopCode(CODE, { id: null, name: "tes" });
   await prisma.staff.createMany({
     data: [
       { id: "u-admin", name: "Admin", level: "admin", pinHash, mustChangePin: false },
@@ -50,26 +47,28 @@ async function call(method: string, path: string, auth: Auth = {}, body?: unknow
   const text = await res.text();
   return { status: res.status, body: text ? JSON.parse(text) : null, text };
 }
-const device = async () => (await call("POST", "/auth/device", {}, { code: CODE, label: "Tablet" })).body.deviceToken as string;
+/** Tanpa d: masuk dari perangkat baru. */
 async function signIn(staffId: string, d?: string, pin = PIN): Promise<Required<Auth>> {
-  const dev = d ?? (await device());
-  const r = await call("POST", "/auth/login", { device: dev }, { staffId, pin });
+  const r = await call("POST", "/auth/login", { device: d }, { staffId, pin });
   expect(r.status).toBe(200);
-  return { device: dev, token: r.body.token };
+  return { device: r.body.deviceToken ?? d, token: r.body.token };
 }
 
 describe("perangkat", () => {
-  it("nama staf dan login tertutup sebelum perangkat terdaftar", async () => {
-    expect((await call("GET", "/auth/names")).body.code).toBe("DEVICE");
-    expect((await call("POST", "/auth/login", {}, { staffId: "u-admin", pin: PIN })).status).toBe(401);
-    expect((await call("GET", "/auth/names", { device: await device() })).body).toHaveLength(3);
+  it("layar masuk langsung terbuka, tetapi hanya memuat id, nama, dan level", async () => {
+    const names = (await call("GET", "/auth/names")).body;
+    expect(names).toHaveLength(3);
+    expect(Object.keys(names[0]).sort()).toEqual(["id", "level", "name"]);
+    expect((await call("GET", "/today")).body.code).toBe("DEVICE");
   });
 
-  it("kode salah dibatasi 10 kali walau dikirim bersamaan", async () => {
-    const rs = await Promise.all(Array.from({ length: 15 }, () => call("POST", "/auth/device", {}, { code: "salah-semua", label: "X" })));
-    expect(rs.filter((r) => r.status === 401)).toHaveLength(10);
-    expect(rs.filter((r) => r.status === 429)).toHaveLength(5);
-    expect((await call("POST", "/auth/device", {}, { code: CODE, label: "X" })).status).toBe(429);
+  it("dicatat sekali saat PIN benar, dan tidak saat PIN salah", async () => {
+    await call("POST", "/auth/login", {}, { staffId: "u-juno", pin: "99999999" });
+    expect(await prisma.device.count()).toBe(0);
+    const juno = await signIn("u-juno");
+    const again = await call("POST", "/auth/login", juno, { staffId: "u-hana", pin: PIN });
+    expect(again.body.deviceToken).toBeUndefined();
+    expect(await prisma.device.findMany()).toMatchObject([{ label: "Komputer, Juno", isShop: false }]);
   });
 
   it("akses perangkat yang dicabut langsung berhenti", async () => {
@@ -79,6 +78,10 @@ describe("perangkat", () => {
     const other = list.find((d: { current: boolean }) => !d.current);
     expect((await call("DELETE", `/admin/devices/${other.id}`, admin)).status).toBe(204);
     expect((await call("GET", "/auth/me", juno)).body.code).toBe("DEVICE");
+    // Masuk lagi dengan PIN menjadikannya perangkat baru.
+    const back = await signIn("u-juno", juno.device);
+    expect(back.device).not.toBe(juno.device);
+    expect((await call("GET", "/auth/me", back)).status).toBe(200);
   });
 });
 
@@ -91,7 +94,7 @@ describe("login", () => {
   });
 
   it("PIN salah 5 kali mengunci akun, juga saat dikirim bersamaan", async () => {
-    const d = await device();
+    const d = (await signIn("u-hana")).device;
     const rs = await Promise.all(Array.from({ length: 12 }, () => call("POST", "/auth/login", { device: d }, { staffId: "u-juno", pin: "99999999" })));
     expect(rs.filter((r) => r.status === 401).length).toBeLessThanOrEqual(5);
     expect(rs.every((r) => r.status === 401 || r.status === 429)).toBe(true);
@@ -102,7 +105,7 @@ describe("login", () => {
   });
 
   it("login berhasil mengembalikan hitungan salah ke nol", async () => {
-    const d = await device();
+    const d = (await signIn("u-hana")).device;
     for (let i = 0; i < 4; i++) await call("POST", "/auth/login", { device: d }, { staffId: "u-juno", pin: "99999999" });
     await signIn("u-juno", d);
     expect((await prisma.staff.findUniqueOrThrow({ where: { id: "u-juno" } })).failedLogins).toBe(0);
@@ -115,7 +118,7 @@ describe("login", () => {
 
   it("token sesi tidak berlaku di perangkat lain, setelah keluar, atau setelah kedaluwarsa", async () => {
     const a = await signIn("u-juno");
-    expect((await call("GET", "/auth/me", { device: await device(), token: a.token })).body.code).toBe("SESSION");
+    expect((await call("GET", "/auth/me", { device: (await signIn("u-hana")).device, token: a.token })).body.code).toBe("SESSION");
     expect((await call("POST", "/auth/logout", a)).status).toBe(204);
     expect((await call("GET", "/auth/me", a)).status).toBe(401);
     const b = await signIn("u-juno");
@@ -155,7 +158,7 @@ describe("staf", () => {
       const s = await signIn(id);
       const tries: [string, string][] = [
         ["GET", "/admin/staff"], ["POST", "/admin/staff"], ["PATCH", "/admin/staff/u-juno"], ["POST", "/admin/staff/u-admin/reset-pin"],
-        ["GET", "/admin/devices"], ["DELETE", "/admin/devices/x"], ["PUT", "/admin/shop-code"], ["GET", "/admin/activity"],
+        ["GET", "/admin/devices"], ["DELETE", "/admin/devices/x"], ["GET", "/admin/activity"],
       ];
       for (const [m, p] of tries) expect((await call(m, p, s, m === "GET" ? undefined : {})).status, `${id} ${m} ${p}`).toBe(403);
     }

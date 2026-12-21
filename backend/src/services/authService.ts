@@ -3,6 +3,7 @@ import prisma from "../prismaClient";
 import { HttpError, badRequest } from "../lib/httpError";
 import { logActivity } from "../lib/activity";
 import { assertPin, hashSecret, newToken, tokenId, verifySecret } from "../lib/secret";
+import { addDevice, deviceFromToken } from "./deviceService";
 import { isReviewer } from "./attendanceService";
 import { toPublicStaff } from "./staffService";
 
@@ -11,7 +12,7 @@ const SESSION_HOURS = 16;
 const MAX_FAILED = 5;
 const LOCK_MINUTES = 15;
 
-/** Nama untuk layar masuk. Hanya untuk perangkat terdaftar. */
+/** Nama untuk layar masuk. Terbuka tanpa login, jadi hanya id, nama, dan level. */
 export function loginNames() {
   return prisma.staff.findMany({ where: { active: true }, select: { id: true, name: true, level: true }, orderBy: [{ level: "asc" }, { name: "asc" }] });
 }
@@ -49,13 +50,17 @@ export async function checkPin(staffId: string, pin: string) {
 /** Keterangan akun untuk layar: jenis perangkat, dan apakah boleh membuka Dashboard. */
 export const signedIn = async (staff: Staff, device: Device) => ({ ...toPublicStaff(staff), shopDevice: device.isShop, reviewer: await isReviewer(staff) });
 
-export async function login(body: { staffId?: unknown; pin?: unknown }, device: Device) {
+/** Perangkat yang belum dikenal (atau sudah dicabut) dicatat sebagai perangkat baru, dan tokennya ikut dikirim. */
+export async function login(body: { staffId?: unknown; pin?: unknown }, client: { deviceToken: string; userAgent: string }) {
   if (typeof body.staffId !== "string" || typeof body.pin !== "string" || !body.pin) throw badRequest("Pilih nama dan isi PIN.");
   const found = await prisma.staff.findUnique({ where: { id: body.staffId } });
   if (!found?.active) throw new HttpError(401, "Akun tidak ditemukan atau sudah nonaktif.");
   const staff = await checkPin(found.id, body.pin);
   if (!staff) throw new HttpError(401, "PIN salah.");
 
+  const known = await deviceFromToken(client.deviceToken);
+  const added = known ? null : await addDevice(staff, client.userAgent);
+  const device = known ?? added!.device;
   const token = newToken();
   const now = Date.now();
   await prisma.$transaction([
@@ -64,7 +69,7 @@ export async function login(body: { staffId?: unknown; pin?: unknown }, device: 
       data: { id: tokenId(token), staffId: staff.id, deviceId: device.id, expiresAt: new Date(now + SESSION_HOURS * 3600_000) },
     }),
   ]);
-  return { token, staff: await signedIn(staff, device) };
+  return { token, staff: await signedIn(staff, device), ...(added ? { deviceToken: added.token } : {}) };
 }
 
 /** Sesi sah kalau belum kedaluwarsa, akun aktif, dan dipakai di perangkat tempat masuknya. */

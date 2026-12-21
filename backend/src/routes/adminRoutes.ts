@@ -4,7 +4,7 @@ import { Router, type Request } from "express";
 import prisma from "../prismaClient";
 import { handle } from "../lib/httpError";
 import { makeBackup } from "../services/backupService";
-import { listDevices, revokeDevice, setDeviceKind, setShopCode } from "../services/deviceService";
+import { listDevices, revokeDevice, setDeviceKind } from "../services/deviceService";
 import { createStaff, listStaff, resetPin, updateStaff } from "../services/staffService";
 import { getPlace, setPlace } from "../services/locationService";
 import { getRules, listDayNotes, setDayNote, setRules } from "../services/settingsService";
@@ -71,11 +71,6 @@ r.patch("/stock-items/:id", done((q) => updateItem(q.params.id, q.body ?? {}, q.
 r.get("/suppliers", handle(async (_req, res) => res.json(await listSuppliers())));
 r.post("/suppliers", done((q) => createSupplier(q.body ?? {}, q.staff)));
 r.patch("/suppliers/:id", done((q) => updateSupplier(q.params.id, q.body ?? {}, q.staff)));
-
-r.put("/shop-code", handle(async (req, res) => {
-  await setShopCode(req.body?.code, req.staff);
-  res.status(204).end();
-}));
 
 r.get("/backup", handle(async (req, res) => {
   res.type("application/gzip").send(await makeBackup(req.staff));

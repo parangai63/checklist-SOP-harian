@@ -1,66 +1,30 @@
-// Perangkat didaftarkan sekali dengan kode kedai. Tanpa itu daftar nama staf tidak terlihat dan
-// login ditolak.
+// Perangkat dicatat otomatis saat staf pertama kali berhasil masuk di sana.
 
 import prisma from "../prismaClient";
-import { HttpError, badRequest, notFound } from "../lib/httpError";
+import { badRequest, notFound } from "../lib/httpError";
 import { type Actor, logActivity } from "../lib/activity";
-import { assertShopCode, hashSecret, newToken, tokenId, verifySecret } from "../lib/secret";
+import { newToken, tokenId } from "../lib/secret";
 
-export const CODE_KEY = "shopCodeHash";
-const MAX_FAILED = 10;
-const LOCK_MINUTES = 15;
 const TOUCH_MS = 10 * 60_000;
 
-export async function setShopCode(code: unknown, actor: Actor) {
-  const value = await hashSecret(assertShopCode(code));
-  await prisma.$transaction([
-    prisma.setting.upsert({ where: { key: CODE_KEY }, create: { key: CODE_KEY, value }, update: { value } }),
-    logActivity(prisma, actor, { action: "update", entity: "settings", summary: "Mengganti kode kedai" }),
-  ]);
+/** Nama awal supaya admin mengenali perangkat di daftar. */
+function deviceKindName(userAgent: string) {
+  if (/iPad/.test(userAgent)) return "iPad";
+  if (/iPhone/.test(userAgent)) return "iPhone";
+  if (/Android/.test(userAgent)) return /Mobile/.test(userAgent) ? "HP Android" : "Tablet Android";
+  return "Komputer";
 }
 
-/** Percobaan dihitung sebelum kode diperiksa, jadi permintaan bersamaan tidak lolos dari batas. */
-async function takeAttempt(key: string) {
-  await prisma.throttle.createMany({ data: { key }, skipDuplicates: true });
-  // Kunci atau hitungan yang sudah lewat 15 menit dimulai dari nol.
-  const now = Date.now();
-  await prisma.throttle.updateMany({
-    where: {
-      key,
-      OR: [{ lockedUntil: { lt: new Date(now) } }, { lockedUntil: null, updatedAt: { lt: new Date(now - LOCK_MINUTES * 60_000) } }],
-    },
-    data: { count: 0, lockedUntil: null },
-  });
-  const { count } = await prisma.throttle.updateMany({
-    where: { key, lockedUntil: null, count: { lt: MAX_FAILED } },
-    data: { count: { increment: 1 } },
-  });
-  if (!count) {
-    await prisma.throttle.updateMany({ where: { key, lockedUntil: null }, data: { lockedUntil: new Date(now + LOCK_MINUTES * 60_000) } });
-    throw new HttpError(429, `Terlalu banyak percobaan salah. Coba lagi dalam ${LOCK_MINUTES} menit.`);
-  }
-}
-
-export async function registerDevice(body: { code?: unknown; label?: unknown }, client: string) {
-  const label = typeof body.label === "string" ? body.label.trim().slice(0, 40) : "";
-  if (!label) throw badRequest("Isi nama perangkat, misalnya Tablet bar.");
-  const code = typeof body.code === "string" ? body.code.trim() : "";
-  if (!code) throw badRequest("Isi kode kedai.");
-
-  const setting = await prisma.setting.findUnique({ where: { key: CODE_KEY } });
-  if (!setting) throw new HttpError(503, "Kode kedai belum dibuat di server.");
-  const key = `device:${client}`;
-  await takeAttempt(key);
-  if (!(await verifySecret(code, String(setting.value)))) throw new HttpError(401, "Kode kedai salah.");
-
+/** Hanya dipanggil setelah PIN benar, jadi orang luar tidak bisa memenuhi daftar perangkat. */
+export async function addDevice(staff: { id: string; name: string }, userAgent: string) {
   const token = newToken();
   const id = tokenId(token);
-  await prisma.$transaction([
-    prisma.throttle.deleteMany({ where: { key } }),
+  const label = `${deviceKindName(userAgent)}, ${staff.name}`;
+  const [device] = await prisma.$transaction([
     prisma.device.create({ data: { id, label } }),
-    logActivity(prisma, { id: null, name: label }, { action: "create", entity: "devices", entityId: id, summary: `Mendaftarkan perangkat "${label}"` }),
+    logActivity(prisma, staff, { action: "create", entity: "devices", entityId: id, summary: `Masuk pertama kali di perangkat "${label}"` }),
   ]);
-  return { deviceToken: token };
+  return { device, token };
 }
 
 export async function deviceFromToken(token: string) {

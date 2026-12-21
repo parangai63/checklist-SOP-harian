@@ -74,11 +74,10 @@ Staf memulai dari halaman Tugas, sedangkan head dan admin memantau dari Dashboar
 ### Masuk pertama kali
 
 1. Buka alamat website. Selama uji coba, alamatnya `http://localhost:5175` di komputer pengembangan.
-2. Masukkan kode kedai dan nama perangkat. Ini cukup sekali untuk tiap HP atau tablet.
-3. Pilih nama, lalu masukkan PIN 8 angka.
-4. Ganti PIN awal dari admin saat diminta.
+2. Pilih nama, lalu masukkan PIN 8 angka.
+3. Ganti PIN awal dari admin saat diminta.
 
-Kode dan PIN akun contoh ada di [README](../README.md).
+PIN akun contoh ada di [README](../README.md).
 
 ### Staf, dari awal sampai akhir shift
 

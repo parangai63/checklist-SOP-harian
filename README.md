@@ -4,7 +4,7 @@ App operasional kedai: login staf, absensi, checklist, kasir, dan stok. Penggant
 
 ## Progres
 
-- [x] Kerangka project, login PIN, pendaftaran perangkat, kelola staf, riwayat perubahan
+- [x] Kerangka project, login PIN, daftar perangkat, kelola staf, riwayat perubahan
 - [x] Absensi: lokasi GPS, middle, lanjut shift, koreksi, rekap bulanan
 - [x] Checklist dan approval, dashboard head dan admin, kelola tugas
 - [x] Serah terima
@@ -49,7 +49,7 @@ npm install
 npm run dev            # http://localhost:5175
 ```
 
-Data contoh: kode kedai `kedai-contoh`, PIN semua akun `25802580`. Ada satu akun untuk tiap role: Admin, Head Bar, Senior Bar, dan Junior Bar.
+Data contoh: PIN semua akun `25802580`. Ada satu akun untuk tiap role: Admin, Head Bar, Senior Bar, dan Junior Bar.
 
 Resep dan nama beans ada di `data/isi-kedai.json`, yang sengaja tidak masuk Git. Simpan cadangannya sendiri. Tanpa berkas itu, `db:bawaan` tetap jalan dan resepnya kosong.
 
@@ -61,7 +61,7 @@ Memakai Bluetooth langsung dari Chrome (Android atau komputer) dan hanya jalan d
 
 ## Cadangan dan pemulihan
 
-Admin mengunduhnya dari Lainnya, lalu "Cadangan data". Berkasnya memuat nomor HP pelanggan dan data kas, jadi simpan di tempat yang aman dan jangan masukkan ke Git. PIN, kode kedai, dan foto nota tidak ikut.
+Admin mengunduhnya dari Lainnya, lalu "Cadangan data". Berkasnya memuat nomor HP pelanggan dan data kas, jadi simpan di tempat yang aman dan jangan masukkan ke Git. PIN dan foto nota tidak ikut.
 
 Memulihkan ke database baru yang kosong:
 
@@ -71,7 +71,7 @@ npm run db:deploy
 npm run db:pulihkan -- "C:/lokasi/cadangan-kopi-parang-2026-12-17.json.gz"
 ```
 
-Jangan menjalankan `db:bawaan`, `db:contoh`, atau `siapkan` sebelumnya. Perintah ini meminta kode kedai baru, lalu menampilkan PIN awal admin satu kali. PIN staf lain direset admin lewat halaman Staf.
+Jangan menjalankan `db:bawaan`, `db:contoh`, atau `siapkan` sebelumnya. Perintah ini menampilkan PIN awal admin satu kali. PIN staf lain direset admin lewat halaman Staf.
 
 ## Tes
 
@@ -85,6 +85,6 @@ npm run typecheck
 
 1. Isi environment sesuai `backend/.env.example` dan `frontend/.env.example`. Di belakang proxy, `TRUST_PROXY` dan `CORS_ORIGIN` wajib diisi.
 2. `npm run db:deploy`
-3. `npm run siapkan` untuk membuat kode kedai dan akun admin pertama. Jangan memakai `db:contoh`.
+3. `npm run siapkan` untuk membuat akun admin pertama. Jangan memakai `db:contoh`.
 
-Repo ini harus Private. Data asli kedai, PIN, kode kedai, dan `.env` tidak boleh masuk Git.
+Repo ini harus Private. Data asli kedai, PIN, dan `.env` tidak boleh masuk Git.

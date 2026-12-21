@@ -20,7 +20,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 
-// Semua /api di bawah ini wajib perangkat terdaftar, sudah login, dan sudah mengganti PIN awal.
+// Semua /api di bawah ini wajib dari perangkat yang dikenal, sudah login, dan sudah mengganti PIN awal.
 app.use("/api", requireDevice, requireStaff, requirePinSet);
 app.use("/api/admin", requireLevel("admin"), adminRoutes);
 app.use("/api", workRoutes);

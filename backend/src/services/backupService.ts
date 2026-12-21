@@ -1,12 +1,11 @@
 // Cadangan seluruh data sebagai satu berkas .json.gz, dan pemulihannya ke database kosong.
-// Tidak ikut: PIN, kode kedai, sesi, perangkat, dan foto nota.
+// Tidak ikut: PIN, sesi, perangkat, dan foto nota.
 
 import { Prisma } from "@prisma/client";
 import { gunzipSync, gzipSync } from "zlib";
 import prisma from "../prismaClient";
 import { type Actor, logActivity } from "../lib/activity";
 import { hashSecret, randomPin } from "../lib/secret";
-import { CODE_KEY } from "./deviceService";
 
 type Row = Record<string, unknown>;
 type Table = { findMany(): Promise<Row[]>; count(): Promise<number>; createMany(a: { data: Row[] }): Promise<unknown> };
@@ -37,7 +36,8 @@ export async function makeBackup(actor: Actor) {
     return out;
   }, { isolationLevel: "RepeatableRead", timeout: 60_000 });
   tables.Staff = tables.Staff.map(({ pinHash, failedLogins, lockedUntil, ...s }) => s);
-  tables.Setting = tables.Setting.filter((s) => s.key !== CODE_KEY);
+  // Sisa kode kedai dari versi lama. Sudah tidak dipakai.
+  tables.Setting = tables.Setting.filter((s) => s.key !== "shopCodeHash");
   for (const t of ["Purchase", "Report"]) tables[t] = tables[t].map((r) => ({ ...r, photoId: null }));
   return gzipSync(JSON.stringify({ app: APP, format: 1, madeAt: new Date().toISOString(), tables } satisfies Backup));
 }

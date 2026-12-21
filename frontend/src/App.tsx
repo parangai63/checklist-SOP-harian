@@ -3,7 +3,7 @@ import { ClipboardList, Gauge, LayoutGrid, UserRound } from "lucide-react";
 import { useEffect } from "react";
 import { useAuth, useMe } from "./context/Auth";
 import { LoadState } from "./components/ui";
-import { DaftarPerangkat, GateFrame, Masuk, PinAwal } from "./pages/Gerbang";
+import { GateFrame, Masuk, PinAwal } from "./pages/Gerbang";
 import { SyncBar } from "./components/SyncBar";
 import { useIdleLock } from "./useIdleLock";
 import { Lainnya, Profil } from "./pages/Umum";
@@ -93,7 +93,6 @@ export default function App() {
   const { state, retry } = useAuth();
   if (state.step === "loading") return <GateFrame><LoadState error="" retry={retry} /></GateFrame>;
   if (state.step === "offline") return <GateFrame><LoadState error={state.message} retry={retry} /></GateFrame>;
-  if (state.step === "device") return <DaftarPerangkat />;
   if (state.step === "login") return <Masuk notice={state.notice} />;
   if (state.me.mustChangePin) return <PinAwal />;
   return (

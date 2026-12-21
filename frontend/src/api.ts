@@ -296,9 +296,8 @@ async function request<T>(method: string, path: string, body?: unknown, read: "j
 }
 
 export const api = {
-  registerDevice: (code: string, label: string) => request<{ deviceToken: string }>("POST", "/auth/device", { code, label }),
   names: () => request<LoginName[]>("GET", "/auth/names"),
-  login: (staffId: string, pin: string) => request<{ token: string; staff: SignedIn }>("POST", "/auth/login", { staffId, pin }),
+  login: (staffId: string, pin: string) => request<{ token: string; staff: SignedIn; deviceToken?: string }>("POST", "/auth/login", { staffId, pin }),
   me: () => request<SignedIn>("GET", "/auth/me"),
   /** Hanya mengecek sinyal. */
   ping: () => request<unknown>("GET", "/auth/me?cek"),
@@ -422,7 +421,6 @@ export const api = {
   resetPin: (id: string) => request<{ pin: string }>("POST", `/admin/staff/${encodeURIComponent(id)}/reset-pin`),
   devices: () => request<Device[]>("GET", "/admin/devices"),
   revokeDevice: (id: string) => request<void>("DELETE", `/admin/devices/${id}`),
-  setShopCode: (code: string) => request<void>("PUT", "/admin/shop-code", { code }),
   backup: () => request<Blob>("GET", "/admin/backup", undefined, "blob"),
   activity: () => request<Activity[]>("GET", "/admin/activity"),
 };

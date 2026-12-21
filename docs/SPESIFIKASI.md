@@ -74,7 +74,7 @@ Head pengganti hanya untuk akun yang diizinkan admin, dan hanya kalau belum ada 
 
 PIN awal berupa 8 angka acak yang tampil sekali ke admin. Salah 5 kali mengunci akun 15 menit. Sesi berlaku 16 jam dan hanya di perangkat tempat masuknya.
 
-Daftar nama baru tampil setelah perangkat didaftarkan dengan kode kedai, supaya nama staf tidak terbuka untuk umum.
+Aplikasi langsung membuka daftar nama, tanpa pendaftaran perangkat. Artinya nama dan level staf bisa dilihat siapa pun yang tahu alamatnya. Perangkat dicatat otomatis saat PIN pertama kali benar, dan admin bisa mencabutnya.
 
 ## 5. Aturan waktu
 
@@ -248,9 +248,9 @@ Langkah pindah:
 
 ## 12. Keamanan dan cadangan
 
-- Repo Git bersifat Private. Data asli, kode kedai, PIN, dan `.env` tidak masuk Git.
+- Repo Git bersifat Private. Data asli, PIN, dan `.env` tidak masuk Git.
 - Development memakai data contoh.
-- Admin bisa mengunduh seluruh data sebagai satu berkas. PIN, kode kedai, sesi, perangkat, dan foto nota tidak ikut. Pemulihannya hanya ke database kosong, dan setiap orang mendapat PIN baru.
+- Admin bisa mengunduh seluruh data sebagai satu berkas. PIN, sesi, perangkat, dan foto nota tidak ikut. Pemulihannya hanya ke database kosong, dan setiap orang mendapat PIN baru.
 - Cadangan database harian ke tempat terpisah harus aktif dan pernah diuji pemulihannya sebelum dipakai kedai.
 
 Batas paket gratis (dicek 17 Desember 2026):

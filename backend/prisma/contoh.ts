@@ -1,11 +1,9 @@
 // Satu akun untuk tiap role, untuk development. Hanya jalan di database lokal yang belum punya staf.
 
 import prisma from "../src/prismaClient";
-import { setShopCode } from "../src/services/deviceService";
 import { isiBawaan } from "./bawaan";
 import { hashSecret } from "../src/lib/secret";
 
-const CODE = "kedai-contoh";
 const PIN = "25802580";
 
 async function main() {
@@ -13,7 +11,6 @@ async function main() {
   const host = new URL(process.env.DATABASE_URL || "postgresql://kosong").hostname;
   if (!["localhost", "127.0.0.1"].includes(host)) throw new Error("Data contoh hanya boleh diisi ke database lokal.");
   if (staffCount) throw new Error("Sudah ada staf, data contoh tidak diisi.");
-  await setShopCode(CODE, { id: null, name: "Data contoh" });
   const pinHash = await hashSecret(PIN);
   await prisma.staff.createMany({
     data: [
@@ -24,7 +21,7 @@ async function main() {
     ],
   });
   console.log(await isiBawaan());
-  console.log(`Data contoh siap. Kode kedai: ${CODE}. PIN semua akun: ${PIN}`);
+  console.log(`Data contoh siap. PIN semua akun: ${PIN}`);
 }
 
 main()
