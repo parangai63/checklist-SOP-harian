@@ -1,26 +1,22 @@
 /** @type {import('tailwindcss').Config} */
-// Warna = variabel CSS di src/index.css (diambil dari Original), jadi mode gelap otomatis ikut.
+// Cokelat espresso, krem, dan hijau daun. Emas hanya untuk "menunggu", bata hanya untuk masalah.
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        paper: "var(--paper)",
-        surface: "var(--surface)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        line: { DEFAULT: "var(--line)", 2: "var(--line-2)" },
-        accent: { DEFAULT: "var(--accent)", ink: "var(--accent-ink)", soft: "var(--accent-soft)", faint: "var(--accent-faint)" },
-        gold: { DEFAULT: "var(--gold)", soft: "var(--gold-soft)", ink: "var(--gold-ink)" },
-        miss: { DEFAULT: "var(--miss)", soft: "var(--miss-soft)" },
-        brand: { DEFAULT: "var(--brand)", 2: "var(--brand-2)", ink: "var(--brand-ink)", muted: "var(--brand-muted)" },
+        paper: "#F4EEE4",
+        surface: "#FFFDF9",
+        sunk: "#EAE1D3",
+        line: "#DDD1BF",
+        ink: "#2B211A",
+        muted: "#6B5D50",
+        espresso: "#2B1F18",
+        leaf: { DEFAULT: "#2A634A", soft: "#DCEBE1" },
+        gold: { DEFAULT: "#7A4B08", soft: "#FBEFD3" },
+        brick: { DEFAULT: "#A23825", soft: "#F9E4DE" },
       },
-      fontFamily: {
-        sans: ["Plus Jakarta Sans", "Segoe UI", "system-ui", "-apple-system", "Roboto", "sans-serif"],
-      },
-      boxShadow: {
-        card: "var(--shadow)",
-      },
+      fontFamily: { sans: ['"Plus Jakarta Sans Variable"', "system-ui", "sans-serif"] },
     },
   },
   plugins: [],

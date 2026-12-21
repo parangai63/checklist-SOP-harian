@@ -1,36 +1,33 @@
 import express from "express";
 import cors from "cors";
-import cookieParser from "cookie-parser";
-import { authRoutes, apiRoutes } from "./routes";
-import { errorMiddleware } from "./utils/httpError";
+import authRoutes from "./routes/authRoutes";
+import adminRoutes from "./routes/adminRoutes";
+import workRoutes from "./routes/workRoutes";
+import { requireDevice, requireLevel, requirePinSet, requireStaff } from "./middleware/auth";
+import { errorHandler } from "./lib/httpError";
 
 const app = express();
 
 app.disable("x-powered-by");
-// Di belakang proxy (Vercel) supaya req.ip berisi IP klien (dipakai batas percobaan PIN).
-if (process.env.VERCEL || process.env.TRUST_PROXY) app.set("trust proxy", 1);
-
-// Sesi memakai cookie, jadi CORS harus menyebut origin frontend secara eksplisit.
-const origins = (process.env.CKS_CORS_ORIGIN ?? "http://localhost:5175")
-  .split(",")
-  .map((o) => o.trim())
-  .filter(Boolean);
-app.use(cors({ origin: origins, credentials: true }));
-app.use(express.json({ limit: "2mb" }));
-app.use(cookieParser());
+if (process.env.TRUST_PROXY) app.set("trust proxy", Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
+// Token dikirim lewat header, bukan cookie. Di production batasi dengan CORS_ORIGIN.
+app.use(cors(process.env.CORS_ORIGIN ? { origin: process.env.CORS_ORIGIN.split(",").map((o) => o.trim()) } : undefined));
+app.use(express.json({ limit: "1mb" }));
 
 app.get("/health", (_req, res) => {
-  res.json({ status: "ok", service: "checklist-sop-harian-backend" });
+  res.json({ status: "ok" });
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api", apiRoutes);
 
-// Fallback 404
+// Semua /api di bawah ini wajib perangkat terdaftar, sudah login, dan sudah mengganti PIN awal.
+app.use("/api", requireDevice, requireStaff, requirePinSet);
+app.use("/api/admin", requireLevel("admin"), adminRoutes);
+app.use("/api", workRoutes);
+
 app.use((_req, res) => {
-  res.status(404).json({ message: "Route not found" });
+  res.status(404).json({ message: "Alamat tidak ditemukan." });
 });
-
-app.use(errorMiddleware);
+app.use(errorHandler);
 
 export default app;

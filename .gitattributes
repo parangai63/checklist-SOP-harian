@@ -1,0 +1,3 @@
+# LF di semua komputer: Prisma menolak file migrasi yang akhir barisnya berubah.
+* text=auto eol=lf
+*.png binary

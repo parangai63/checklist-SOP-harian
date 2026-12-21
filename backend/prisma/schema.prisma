@@ -1,53 +1,709 @@
-// Model data Checklist SOP Harian. Nama model PascalCase, tabel & kolom snake_case.
-// Setup awal: hanya staf + audit log. Model checklist/kasir/raport ditambah per fase (docs/SPESIFIKASI.md).
-
-generator client {
-  provider = "prisma-client-js"
-}
+// Operasional Kopi Parang. Acuan: docs/SPESIFIKASI.md
 
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
+  // Supabase: DATABASE_URL lewat pooler transaksi (6543), DIRECT_URL lewat 5432 untuk migrasi.
   directUrl = env("DIRECT_URL")
 }
 
-/// Level staf bar (Original: head / senior / junior).
-enum StaffLevel {
-  HEAD
-  SENIOR
-  JUNIOR
+generator client {
+  provider      = "prisma-client-js"
+  // "native" untuk lokal, rhel-openssl-3.0.x untuk Vercel.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
-model Staff {
-  id        Int        @id @default(autoincrement())
-  name      String
-  level     StaffLevel @default(JUNIOR)
-  isAdmin   Boolean    @default(false) @map("is_admin")
-  /// Hash bcrypt PIN 4–8 angka. PIN unik antar staf aktif (dicek di authService).
-  pinHash   String     @map("pin_hash")
-  active    Boolean    @default(true)
-  createdAt DateTime   @default(now()) @map("created_at")
-  updatedAt DateTime   @updatedAt @map("updated_at")
-  deletedAt DateTime?  @map("deleted_at")
+enum StaffLevel {
+  admin
+  head
+  senior
+  junior
+}
 
-  auditLogs AuditLog[]
+// ID app lama (u-nama) dipertahankan supaya riwayat hasil migrasi tetap cocok.
+model Staff {
+  id            String     @id
+  name          String
+  level         StaffLevel
+  canSubHead    Boolean    @default(false) // boleh menjadi head pengganti
+  active        Boolean    @default(true)
+  learnAll      Boolean    @default(false) // materi kopi Level 2 dan 3 sudah dibuka head
+  pinHash       String
+  mustChangePin Boolean    @default(true)
+  failedLogins  Int        @default(0)
+  lockedUntil   DateTime?
+  version       Int        @default(1) // naik tiap diubah; mencegah dua admin saling menimpa
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  sessions    Session[]
+  attendances Attendance[]
 
   @@map("staff")
 }
 
-/// Riwayat perubahan. Tidak pernah diubah atau dihapus.
-model AuditLog {
-  id        Int      @id @default(autoincrement())
-  staffId   Int?     @map("staff_id")
-  staff     Staff?   @relation(fields: [staffId], references: [id])
+// HP atau tablet yang sudah memasukkan kode kedai. id = sha256 token; tokennya hanya di perangkat.
+model Device {
+  id         String    @id
+  label      String
+  isShop     Boolean   @default(false) // milik kedai: absen tanpa GPS, terkunci otomatis
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+
+  sessions Session[]
+
+  @@map("devices")
+}
+
+// id = sha256 token sesi.
+model Session {
+  id        String   @id
+  staffId   String
+  staff     Staff    @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  deviceId  String
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([staffId])
+  @@index([deviceId])
+  @@map("sessions")
+}
+
+// Batas percobaan kode kedai per alamat klien.
+model Throttle {
+  key         String    @id
+  count       Int       @default(0)
+  lockedUntil DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  @@map("throttles")
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// Siapa mengubah apa dan kapan. Nama disimpan apa adanya saat kejadian.
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actorName String
   action    String
   entity    String
-  entityId  String?  @map("entity_id")
-  before    Json?
-  after     Json?
-  createdAt DateTime @default(now()) @map("created_at")
+  entityId  String?
+  summary   String
+  changes   Json? // { "Nama kolom": [lama, baru] }
+  createdAt DateTime @default(now())
 
-  @@index([entity, entityId])
   @@index([createdAt])
-  @@map("audit_logs")
+  @@index([entity, entityId])
+  @@map("activity_logs")
+}
+
+enum ExtendStatus {
+  none
+  pending
+  ok
+  rejected
+}
+
+// Satu masa kerja dari absen masuk sampai keluar. Shift yang dijalani dihitung di engine/rules.ts.
+// Index unik parsial (di migrasi): satu orang hanya punya satu absen terbuka per hari kerja.
+model Attendance {
+  id         String       @id @default(cuid())
+  staffId    String
+  staff      Staff        @relation(fields: [staffId], references: [id])
+  bizDate    String // YYYY-MM-DD, hari kerja WIB yang berganti jam 03.00
+  jobHour    String // pg, m1, m2, sr
+  position   String // hb, br, rn, hp, ks
+  clockIn    DateTime
+  clockOut   DateTime?
+  late       Boolean      @default(false)
+  autoOut    Boolean      @default(false) // lupa absen keluar, ditutup sistem jam 16.00
+  // Cara memastikan keberadaan: kedai, gps, jauh, tidak_teliti, tanpa_lokasi, tanpa_titik
+  inCheck    String
+  inMeters   Int?
+  outCheck   String?
+  outMeters  Int?
+  needsCheck Boolean      @default(false) // menunggu konfirmasi head
+  checkedBy  String?
+  extend     ExtendStatus @default(none) // lanjut dari pagi ke sore
+  extendBy   String?
+  cancelled  Boolean      @default(false)
+  fixNote    String? // alasan koreksi terakhir
+  version    Int          @default(1)
+  createdAt  DateTime     @default(now())
+  rest       Rest?
+
+  @@index([bizDate])
+  @@index([staffId, bizDate])
+  @@map("attendances")
+}
+
+// ID tugas app lama (t0, t1, h9-...) dipertahankan. Berlaku untuk fromDate <= hari < toDate.
+model Task {
+  id       String  @id
+  stage    String
+  area     String
+  group    String
+  title    String
+  hint     String  @default("")
+  order    Int
+  fromDate String?
+  toDate   String?
+  version  Int     @default(1)
+
+  ticks Tick[]
+
+  @@index([stage, area])
+  @@map("tasks")
+}
+
+enum RunStatus {
+  working
+  submitted
+  approved
+  returned
+}
+
+// Pengerjaan satu area pada satu tahap. Tugas pribadi memakai personId, selain itu kosong.
+model Run {
+  id          String    @id @default(cuid())
+  bizDate     String
+  shift       String
+  stage       String
+  area        String
+  personId    String    @default("")
+  ownerId     String
+  ownerName   String
+  status      RunStatus @default(working)
+  early       Boolean   @default(false)
+  late        Boolean   @default(false)
+  returns     Int       @default(0)
+  total       Int       @default(0) // jumlah tugas saat dikirim
+  startedAt   DateTime
+  submittedAt DateTime?
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  reviewNote  String?
+  selfReview  Boolean   @default(false) // disetujui pengerjanya sendiri, menunggu konfirmasi admin
+  confirmedBy String?
+
+  ticks Tick[]
+  cash  Cash?
+
+  @@unique([bizDate, shift, stage, area, personId])
+  @@index([status])
+  @@map("runs")
+}
+
+// Nama tugas dan staf disalin, supaya riwayat tidak berubah saat tugas diedit.
+model Tick {
+  runId     String
+  run       Run      @relation(fields: [runId], references: [id], onDelete: Cascade)
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id])
+  title     String
+  done      Boolean
+  reason    String? // wajib kalau tidak dikerjakan
+  staffId   String
+  staffName String
+  at        DateTime
+
+  @@id([runId, taskId])
+  @@index([taskId])
+  @@map("ticks")
+}
+
+// Isian buka atau tutup kasir, menempel pada pengerjaan area Kasir. Uang dalam rupiah bulat.
+model Cash {
+  runId      String    @id
+  run        Run       @relation(fields: [runId], references: [id], onDelete: Cascade)
+  float      Int // modal yang berlaku saat diisi
+  counted    Int? // kas fisik di laci
+  tunai      Int?
+  edc        Int?
+  qris       Int?
+  compliment Int?
+  tagihan    Int?
+  purchases  Json      @default("[]") // [{ name, amount }]
+  supplies   Json      @default("{}") // { "<id barang>": sisa }
+  change     String? // pecahan kembalian: ok, tukar
+  battery    String? // ok, cas
+  note       String    @default("")
+  diff       Int? // selisih, disimpan supaya yang belum ditinjau mudah dicari
+  reviewedBy String?
+  reviewNote String?
+  reviewedAt DateTime?
+  version    Int       @default(1)
+
+  @@map("cash")
+}
+
+// Catatan serah terima satu shift. Ringkasan tugas dan kas disusun otomatis saat dibaca.
+model Handover {
+  bizDate String
+  shift   String
+  notes   Json // { "<kolom>": "isi" }, lihat services/handoverService.ts
+  byName  String
+  at      DateTime
+  version Int      @default(1)
+
+  @@id([bizDate, shift])
+  @@map("handovers")
+}
+
+// Staf sudah membaca serah terima DARI shift ini.
+model HandoverRead {
+  staffId String
+  bizDate String
+  shift   String
+  at      DateTime
+
+  @@id([staffId, bizDate, shift])
+  @@map("handover_reads")
+}
+
+// Hari kedai tutup atau catatan khusus.
+model DayNote {
+  date   String  @id
+  closed Boolean @default(false)
+  note   String  @default("")
+
+  @@map("day_notes")
+}
+
+// Bahan di kulkas prepare. ID app lama (p1..p12) dipertahankan.
+model StockItem {
+  id         String  @id
+  name       String
+  unit       String  @default("batch")
+  kind       String  @default("prepare") // prepare (dibuat sendiri), extra (bahan tambahan)
+  minimum    Int     @default(0) // 0 = hanya ditandai kalau habis
+  shelfDays  Int     @default(0) // umur simpan; 0 = tidak dihitung
+  sku        String  @default("") // kode di label; kosong = otomatis dari id
+  targetDays String  @default("") // hari yang harus dibuat sebelum 10.00, 0 = Minggu
+  order      Int
+  active     Boolean @default(true)
+  version    Int     @default(1)
+
+  @@map("stock_items")
+}
+
+// Sisa bahan saat closing pagi (cp) atau malam (cl).
+model StockCount {
+  bizDate String
+  stage   String
+  values  Json // { "<id bahan>": jumlah }
+  note    String   @default("")
+  byName  String
+  at      DateTime
+  version Int      @default(1)
+
+  @@id([bizDate, stage])
+  @@index([at])
+  @@map("stock_counts")
+}
+
+model PrepLog {
+  id         String   @id @default(cuid())
+  bizDate    String
+  itemId     String
+  name       String
+  unit       String
+  qty        Int
+  producedOn String
+  expiresOn  String?
+  batch      String   @default("")
+  note       String   @default("")
+  staffId    String
+  staffName  String
+  at         DateTime
+  cancelled  Boolean  @default(false)
+
+  @@index([bizDate])
+  @@index([at])
+  @@map("prep_logs")
+}
+
+model Supplier {
+  id           String  @id
+  name         String
+  label        String // jenis barang, mis. Pastry
+  unit         String  @default("pcs")
+  intervalDays Int     @default(0) // jarak restok; 0 = tidak diingatkan
+  minimum      Int     @default(0)
+  perDelivery  Int     @default(0) // isian cepat saat restok
+  price        Int? // harga beli umum per satuan
+  items        Json // [{ id, name, price, active }]
+  order        Int
+  active       Boolean @default(true)
+  version      Int     @default(1)
+
+  entries SupplyEntry[]
+
+  @@map("suppliers")
+}
+
+model SupplyEntry {
+  id         String   @id @default(cuid())
+  supplierId String
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  type       String // in, return, count
+  bizDate    String
+  at         DateTime
+  quantities Json // { "<id barang>": jumlah }
+  batch      String   @default("")
+  note       String   @default("")
+  staffId    String
+  staffName  String
+  source     String // manual, cash
+  cancelled  Boolean  @default(false)
+
+  @@index([supplierId, at])
+  @@map("supply_entries")
+}
+
+// Uang masuk (positif) atau diambil (negatif) dari dompet belanja. Saldo selalu dihitung, tidak disimpan.
+model WalletEntry {
+  id        String   @id @default(cuid())
+  bizDate   String
+  at        DateTime
+  amount    Int
+  note      String   @default("")
+  staffId   String
+  staffName String
+  cancelled Boolean  @default(false)
+
+  @@index([bizDate])
+  @@map("wallet_entries")
+}
+
+enum PurchaseStatus {
+  waiting
+  approved
+  rejected
+}
+
+// Belanja memotong saldo sejak dicatat. Ditolak = nominalnya kembali ke saldo.
+model Purchase {
+  id         String         @id @default(cuid())
+  key        String         @unique // dari perangkat, supaya kirim ulang tidak tercatat dua kali
+  bizDate    String
+  shift      String
+  at         DateTime
+  item       String
+  amount     Int
+  note       String         @default("")
+  photoId    String?
+  photo      Photo?         @relation(fields: [photoId], references: [id])
+  staffId    String
+  staffName  String
+  status     PurchaseStatus @default(waiting)
+  reviewedBy String?
+  reviewedAt DateTime?
+  reviewNote String?
+  cancelled  Boolean        @default(false)
+
+  @@index([bizDate])
+  @@index([status])
+  @@map("purchases")
+}
+
+// Barang rusak (rs), kendala (kd), dan waste (ws).
+model Report {
+  id        String    @id @default(cuid())
+  type      String
+  bizDate   String
+  shift     String
+  at        DateTime
+  item      String    @default("")
+  itemId    String? // bahan prepare, untuk waste prepare
+  qty       Float     @default(0)
+  unit      String    @default("")
+  kind      String    @default("") // waste: ke, kf, wm, wp
+  reason    String    @default("")
+  area      String    @default("")
+  note      String    @default("")
+  photoId   String?
+  photo     Photo?    @relation(fields: [photoId], references: [id])
+  staffId   String
+  staffName String
+  doneAt    DateTime? // kendala selesai
+  doneBy    String?
+  doneNote  String?
+  cancelled Boolean   @default(false)
+
+  @@index([bizDate])
+  @@index([type, at])
+  @@map("reports")
+}
+
+// Hanya dibaca dan ditulis lewat services/photoService.ts.
+model Photo {
+  id        String   @id @default(cuid())
+  data      Bytes
+  staffId   String
+  createdAt DateTime @default(now())
+
+  purchases Purchase[]
+  reports   Report[]
+
+  @@map("photos")
+}
+
+// Cek keliling. `slot` = menit jadwal, kosong = cek head yang bebas waktu. `key` membuat satu jadwal hanya bisa diisi sekali.
+model PatrolCheck {
+  id        String    @id @default(cuid())
+  bizDate   String
+  area      String
+  slot      Int?
+  key       String
+  shift     String
+  ok        Boolean
+  issues    Json      @default("[]")
+  note      String    @default("")
+  late      Boolean   @default(false)
+  staffId   String
+  staffName String
+  at        DateTime
+  fixedAt   DateTime?
+  fixedBy   String?
+  cancelled Boolean   @default(false)
+
+  @@unique([bizDate, area, key])
+  @@index([ok, fixedAt])
+  @@map("patrol_checks")
+}
+
+// Perlengkapan yang baru diisi ulang. `item` kosong = area sudah dicek.
+model Refill {
+  bizDate   String
+  shift     String
+  area      String
+  item      String
+  staffId   String
+  staffName String
+  at        DateTime
+
+  @@id([bizDate, shift, area, item])
+  @@map("refills")
+}
+
+// Istirahat shift sore, satu kali per absen.
+model Rest {
+  attendanceId String     @id
+  attendance   Attendance @relation(fields: [attendanceId], references: [id])
+  startedAt    DateTime
+  endedAt      DateTime?
+  allowedBy    String? // head yang mengizinkan
+
+  @@map("rests")
+}
+
+// Resep, SOP, pengetahuan beans, dan materi belajar. Bentuk `body` ada di engine/doc.ts.
+model Doc {
+  id        String    @id @default(cuid())
+  kind      String // lihat DOC_KINDS
+  group     String    @default("")
+  title     String
+  body      Json
+  order     Int       @default(0)
+  cancelled Boolean   @default(false)
+  version   Int       @default(1)
+  updatedBy String?
+  updatedAt DateTime?
+  logs      DocLog[]
+  notes     BeanNote[]
+
+  @@index([kind])
+  @@map("docs")
+}
+
+model DocLog {
+  id      String   @id @default(cuid())
+  docId   String
+  doc     Doc      @relation(fields: [docId], references: [id])
+  version Int
+  at      DateTime
+  byName  String
+  reason  String
+  summary String
+
+  @@index([docId, at])
+  @@map("doc_logs")
+}
+
+// Catatan tim tentang satu beans: cicipan, ide, dan pertanyaan tamu.
+model BeanNote {
+  id        String   @id @default(cuid())
+  docId     String
+  doc       Doc      @relation(fields: [docId], references: [id])
+  kind      String // lihat NOTE_KINDS di engine/doc.ts
+  text      String
+  hidden    Boolean  @default(false) // hanya terbaca penulisnya, head, dan admin
+  staffId   String
+  staffName String
+  at        DateTime
+  cancelled Boolean  @default(false)
+
+  @@index([docId, at])
+  @@map("bean_notes")
+}
+
+// Beans yang dikalibrasi. `regular` = espresso yang wajib dikalibrasi tiap pagi.
+model CoffeeLine {
+  id           String        @id @default(cuid())
+  name         String
+  type         String // esp | fil
+  regular      Boolean       @default(false)
+  active       Boolean       @default(true)
+  order        Int           @default(0)
+  note         String        @default("")
+  standard     Json          @default("{}") // resep standar filter
+  version      Int           @default(1)
+  calibrations Calibration[]
+
+  @@map("coffee_lines")
+}
+
+// Satu catatan per beans per shift. Kalibrasi ulang memperbarui baris ini, versi lamanya ada di `history`.
+model Calibration {
+  id        String     @id @default(cuid())
+  bizDate   String
+  shift     String
+  lineId    String
+  line      CoffeeLine @relation(fields: [lineId], references: [id])
+  mode      String // new | same | none
+  status    String     @default("") // p | m | r
+  recipe    Json       @default("{}")
+  pours     Json       @default("[]")
+  taste     Json       @default("{}")
+  profile   String     @default("")
+  note      String     @default("")
+  helper    String     @default("")
+  roastDate String?
+  staffId   String
+  staffName String
+  at        DateTime
+  confirms  Json       @default("[]")
+  skippedBy String?
+  recals    Int        @default(0)
+  reason    String     @default("")
+  history   Json       @default("[]")
+  version   Int        @default(1)
+
+  @@unique([bizDate, shift, lineId])
+  @@index([lineId, bizDate])
+  @@map("calibrations")
+}
+
+// Jadwal berulang. Arti kolomnya ada di engine/maintenance.ts.
+model Maintenance {
+  id       String           @id @default(cuid())
+  kind     String // mt = maintenance, lg = langganan
+  name     String
+  every    Int
+  unit     String // d | m | "" (sekali)
+  firstDue String
+  weekday  Int?
+  window   Int              @default(0)
+  since    String
+  cost     Int              @default(0)
+  vendor   String           @default("")
+  note     String           @default("")
+  active   Boolean          @default(true)
+  version  Int              @default(1)
+  logs     MaintenanceLog[]
+
+  @@map("maintenance")
+}
+
+// `key` kosong selama berlaku, jadi satu jatuh tempo hanya bisa selesai sekali.
+model MaintenanceLog {
+  id        String      @id @default(cuid())
+  itemId    String
+  item      Maintenance @relation(fields: [itemId], references: [id])
+  due       String
+  date      String
+  at        DateTime
+  cost      Int         @default(0)
+  vendor    String      @default("")
+  note      String      @default("")
+  staffId   String
+  staffName String
+  cancelled Boolean     @default(false)
+  key       String      @default("")
+
+  @@unique([itemId, due, key])
+  @@index([date])
+  @@map("maintenance_logs")
+}
+
+// Event, meeting, reservasi, task, dan pengumuman. Arti kolomnya ada di engine/event.ts.
+model Event {
+  id           String      @id @default(cuid())
+  kind         String // ev | mt | rs | tk | an
+  title        String
+  date         String // task: batas waktu; pengumuman: mulai tampil
+  start        Int? // menit hari kerja
+  end          Int?
+  shift        String      @default("") // kosong = semua shift
+  important    Boolean     @default(false)
+  note         String      @default("")
+  guest        String      @default("") // reservasi: atas nama
+  guests       Int         @default(0)
+  phone        String      @default("")
+  place        String      @default("")
+  assigneeId   String? // task: penanggung jawab; kosong = siapa saja
+  assigneeName String?
+  doneAt       DateTime?
+  doneBy       String?
+  staffId      String
+  staffName    String
+  createdAt    DateTime
+  cancelled    Boolean     @default(false)
+  version      Int         @default(1)
+  reads        EventRead[]
+
+  @@index([date])
+  @@map("events")
+}
+
+model EventRead {
+  eventId String
+  event   Event    @relation(fields: [eventId], references: [id])
+  staffId String
+  at      DateTime
+
+  @@id([eventId, staffId])
+  @@map("event_reads")
+}
+
+// Data pribadi pelanggan. Saat dihapus isinya dikosongkan, bukan hanya ditandai.
+model Customer {
+  id         String   @id @default(cuid())
+  name       String
+  phone      String
+  birthday   String   @default("") // MM-DD
+  favorite   String   @default("")
+  preference String   @default("")
+  allergy    String   @default("")
+  source     String   @default("") // dt | ig | tm | ln
+  note       String   @default("")
+  consentAt  DateTime
+  bizDate    String
+  staffId    String
+  staffName  String
+  cancelled  Boolean  @default(false)
+  version    Int      @default(1)
+
+  @@index([phone])
+  @@map("customers")
 }

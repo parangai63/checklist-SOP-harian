@@ -1,24 +1,11 @@
-# Dependencies
+.DS_Store
 node_modules/
-
-# Environment Variables (berisi kredensial — jangan di-commit)
 .env
 .env.*
 !.env.example
-
-# Build outputs
+*.log
 dist/
-build/
-
-# Vercel
 .vercel
 
-# IDE / Editor
-.vscode/
-.idea/
-.claude/settings.local.json
-
-# OS / logs
-.DS_Store
-Thumbs.db
-*.log
+# Data asli kedai tidak boleh masuk Git
+/data/

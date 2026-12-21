@@ -1,67 +1,190 @@
-// Komponen UI kecil yang dipakai di semua halaman. Warna lewat token Tailwind → variabel CSS (index.css).
-import { ReactNode } from "react";
-import { AlertCircle, Loader2, LogOut } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
-import { LEVEL_LABEL } from "../types";
-import { tglHari } from "../utils/format";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { ChevronLeft, X } from "lucide-react";
+import { errorText } from "../api";
 
-/** Header espresso bermotif parang: nama staf, hari bisnis, tombol keluar, lalu judul halaman. */
-export function PageHeader({ title, subtitle }: { title: string; subtitle?: ReactNode }) {
-  const { user, businessDate, logout } = useAuth();
+export function Notice({ tone = "bad", children }: { tone?: "bad" | "ok" | "wait"; children: ReactNode }) {
+  const color = { bad: "bg-brick-soft text-brick", ok: "bg-leaf-soft text-leaf", wait: "bg-gold-soft text-gold" }[tone];
   return (
-    <header className="brand-bar px-4 pb-5 pt-4">
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 text-sm">
-        <span className="text-brand-muted">{businessDate ? tglHari(businessDate) : ""}</span>
-        {user && (
-          <span className="flex items-center gap-3">
-            <span className="text-right leading-tight">
-              <b className="block">{user.name}</b>
-              <small className="text-brand-muted">{user.isAdmin ? "Admin" : LEVEL_LABEL[user.level]}</small>
-            </span>
-            <button
-              onClick={logout}
-              className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 px-3 text-brand-ink hover:bg-white/10"
-            >
-              <LogOut size={16} aria-hidden /> Keluar
-            </button>
-          </span>
-        )}
-      </div>
-      <div className="mx-auto mt-3 max-w-3xl">
-        <h1 className="m-0 text-2xl font-extrabold tracking-tight">{title}</h1>
-        {subtitle && <p className="m-0 mt-1 text-sm text-brand-muted">{subtitle}</p>}
+    <p role={tone === "bad" ? "alert" : "status"} className={`rounded-xl px-4 py-3 text-[15px] font-medium ${color}`}>
+      {children}
+    </p>
+  );
+}
+
+export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <label className="block space-y-1.5">
+      <span className="text-[15px] font-semibold">{label}</span>
+      {children}
+      {hint && <span className="block text-sm text-muted">{hint}</span>}
+    </label>
+  );
+}
+
+export function Toggle({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="flex min-h-12 cursor-pointer items-center gap-3">
+      <input type="checkbox" className="h-6 w-6 shrink-0 accent-leaf" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>
+        <span className="block font-semibold">{label}</span>
+        {hint && <span className="block text-sm text-muted">{hint}</span>}
+      </span>
+    </label>
+  );
+}
+
+/** Judul halaman turunan dengan tombol kembali. */
+export function PageHead({ title, back, action }: { title: string; back: string; action?: ReactNode }) {
+  return (
+    <header className="mb-5 space-y-1">
+      <Link to={back} className="-ml-2 inline-flex min-h-12 items-center gap-1 rounded-xl px-2 font-semibold text-muted">
+        <ChevronLeft size={20} aria-hidden /> Kembali
+      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-[28px] leading-tight">{title}</h1>
+        {action}
       </div>
     </header>
   );
 }
 
-export function Panel({ title, children }: { title?: ReactNode; children: ReactNode }) {
+export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current?.showModal();
+    // Bawaan browser memfokuskan tombol tutup, sehingga Enter menutup dialog.
+    ref.current?.focus();
+  }, []);
   return (
-    <section className="rounded-2xl border border-line bg-surface p-4 shadow-card">
-      {title && <h2 className="m-0 mb-2 text-base font-bold">{title}</h2>}
-      {children}
-    </section>
-  );
-}
-
-export function Loading({ label = "Memuat…" }: { label?: string }) {
-  return (
-    <div className="flex items-center justify-center gap-2 p-8 text-muted">
-      <Loader2 className="animate-spin" size={18} aria-hidden /> {label}
-    </div>
-  );
-}
-
-export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
-  return (
-    <div role="alert" className="flex flex-wrap items-center gap-3 rounded-2xl bg-miss-soft p-4 text-miss">
-      <AlertCircle size={18} aria-hidden />
-      <span className="flex-1">{message}</span>
-      {onRetry && (
-        <button onClick={onRetry} className="min-h-[44px] rounded-full border border-miss px-4 font-semibold">
-          Coba lagi
+    <dialog
+      ref={ref}
+      tabIndex={-1}
+      aria-label={title}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      className="m-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-paper p-5 text-ink outline-none backdrop:bg-espresso/60 sm:mb-auto sm:rounded-3xl"
+    >
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-xl">{title}</h2>
+        <button type="button" className="grid h-12 w-12 place-items-center rounded-xl hover:bg-sunk" onClick={onClose} aria-label="Tutup">
+          <X size={22} aria-hidden />
         </button>
-      )}
+      </div>
+      {children}
+    </dialog>
+  );
+}
+
+/**
+ * Memuat data halaman. `key` berubah = muat ulang dari awal. `every` (detik) = segarkan berkala
+ * selama layar terlihat, supaya pekerjaan orang lain ikut tampil.
+ */
+export function useLoad<T>(fn: () => Promise<T>, { key = "", every = 0 } = {}) {
+  const [data, setData] = useState<T>();
+  const [error, setError] = useState("");
+  const call = useRef(fn);
+  call.current = fn;
+  const turn = useRef(0);
+  const reload = useCallback(async () => {
+    const mine = ++turn.current; // jawaban lama yang datang terlambat diabaikan
+    try {
+      const d = await call.current();
+      if (mine !== turn.current) return;
+      setData(d);
+      setError("");
+    } catch (e) {
+      if (mine === turn.current) setError(errorText(e));
+    }
+  }, []);
+  useEffect(() => {
+    setData(undefined);
+    void reload();
+  }, [reload, key]);
+  useEffect(() => {
+    if (!every) return;
+    const refresh = () => document.visibilityState === "visible" && void reload();
+    const t = setInterval(refresh, every * 1000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [every, reload]);
+  return { data, error, reload };
+}
+
+export function LoadState({ error, retry }: { error: string; retry: () => void }) {
+  if (!error) return <p className="py-10 text-center text-muted">Memuat…</p>;
+  return (
+    <div className="space-y-3">
+      <Notice>{error}</Notice>
+      <button className="btn btn-quiet" onClick={retry}>Coba lagi</button>
     </div>
   );
 }
+
+export const waktu = (iso: string) =>
+  new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+
+/** Menjalankan satu tindakan: menahan tekan ganda dan menampilkan pesan gagal. */
+export function useAction() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const run = async (fn: () => Promise<unknown>) => {
+    setBusy(true);
+    setError("");
+    try {
+      await fn();
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return { busy, error, run };
+}
+
+const TONE = { plain: "bg-sunk text-ink", ok: "bg-leaf-soft text-leaf", wait: "bg-gold-soft text-gold", bad: "bg-brick-soft text-brick" };
+export type Tone = keyof typeof TONE;
+export const Tag = ({ tone = "plain", children }: { tone?: Tone; children: ReactNode }) => (
+  <span className={`inline-block rounded-lg px-2.5 py-1 text-sm font-semibold ${TONE[tone]}`}>{children}</span>
+);
+
+type Option = { id: string; label: string; hint?: string; disabled?: boolean };
+export function Choice({ label, value, options, onChange }: { label: string; value: string; options: Option[]; onChange: (v: string) => void }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 font-semibold">{label}</legend>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {options.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            aria-pressed={value === o.id}
+            disabled={o.disabled}
+            onClick={() => onChange(o.id)}
+            className={`min-h-14 rounded-xl border-2 px-3 py-2 text-left leading-tight disabled:opacity-50 ${value === o.id ? "border-leaf bg-leaf-soft" : "border-line bg-surface"}`}
+          >
+            <span className="block font-semibold">{o.label}</span>
+            {o.hint && <span className="block text-sm text-muted">{o.hint}</span>}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+const HARI = new Intl.DateTimeFormat("id-ID", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
+export const tanggal = (d: string) => HARI.format(new Date(`${d}T00:00:00Z`));
+export const durasi = (min: number) => `${Math.floor(min / 60)} jam ${min % 60} menit`;
+
+export const today = () => new Date(Date.now() + 4 * 3600_000).toISOString().slice(0, 10); // WIB, hari berganti jam 03.00
+export const thisMonth = () => today().slice(0, 7);
+export const shiftMonth = (m: string, n: number) => {
+  const [y, mo] = m.split("-").map(Number);
+  return new Date(Date.UTC(y, mo - 1 + n, 1)).toISOString().slice(0, 7);
+};
+export const monthName = (m: string) => new Intl.DateTimeFormat("id-ID", { timeZone: "UTC", month: "long", year: "numeric" }).format(new Date(`${m}-01T00:00:00Z`));

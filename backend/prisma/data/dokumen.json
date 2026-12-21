@@ -1,0 +1,6949 @@
+[
+ {
+  "id": "s_bar_op",
+  "kind": "sop",
+  "group": "Bar",
+  "title": "Bar, Opening",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kelistrikan bar",
+     "items": [
+      {
+       "text": "Saklar 1 dan 4 ON",
+       "hint": "Neon box 'Order Here' dan lampu pojok halaman (selalu nyala)"
+      },
+      {
+       "text": "Saklar 2 dan 3 ON jika mendung atau mulai gelap",
+       "hint": "Lampu depan bar dan lampu halaman"
+      },
+      {
+       "text": "PCB 2 dan 3 ON",
+       "hint": "Kelistrikan AC"
+      },
+      {
+       "text": "PCB 4, 5, dan 7 ON",
+       "hint": "Lampu bar, kelistrikan bar, kelistrikan joglo"
+      },
+      {
+       "text": "PCB 6 ON hanya saat menyiram tanaman",
+       "hint": "Pompa air depan"
+      }
+     ]
+    },
+    {
+     "title": "AC, mesin espresso, musik",
+     "items": [
+      {
+       "text": "Ambil remote AC dari laci bar no. 2",
+       "hint": ""
+      },
+      {
+       "text": "AC 18°C, kipas full, remote kembali ke laci",
+       "hint": ""
+      },
+      {
+       "text": "Isi boiler espresso",
+       "hint": "Putar knop ke (1)"
+      },
+      {
+       "text": "Panaskan boiler",
+       "hint": "Putar knop ke (2)"
+      },
+      {
+       "text": "Knop steam wand tertutup",
+       "hint": "Putar ke kanan"
+      },
+      {
+       "text": "Kalibrasi espresso dan grinder",
+       "hint": "Shot pertama sebagai uji rasa: dose, waktu ekstraksi, yield"
+      },
+      {
+       "text": "Catat hasil kalibrasi di log harian",
+       "hint": "Di luar toleransi: sesuaikan gilingan, uji ulang"
+      },
+      {
+       "text": "Musik bar ON",
+       "hint": "Ampli, tab dengan kabel jack, power ampli, subwoofer"
+      },
+      {
+       "text": "Playlist dan volume sesuai waktu (Pagi)",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Meja bar",
+     "items": [
+      {
+       "text": "Lap meja bar depan dan belakang",
+       "hint": "Lap abu-abu + chemical, cek pojok dari debu"
+      },
+      {
+       "text": "Bersihkan remah di showcase pastry",
+       "hint": "Kuas atau tisu kering"
+      },
+      {
+       "text": "Lap kaca showcase dalam dan luar",
+       "hint": "Dalam: tisu air panas. Luar: lap hijau + chemical"
+      },
+      {
+       "text": "Lap baking rack tray, set up pastry sesuai label",
+       "hint": ""
+      },
+      {
+       "text": "Set up bar belakang",
+       "hint": "Bar mat, temper, distribution tools, tamper mat, timbangan dekat grinder"
+      },
+      {
+       "text": "Siapkan 2 gelas takar",
+       "hint": "Satu untuk espresso sisa, satu untuk susu sisa"
+      },
+      {
+       "text": "Pasang gasket group dan screen shower",
+       "hint": ""
+      },
+      {
+       "text": "Tata gelas di atas mesin sesuai layout",
+       "hint": ""
+      },
+      {
+       "text": "Knockbox terpasang trash bag",
+       "hint": ""
+      },
+      {
+       "text": "Set up 2 porong di barmat",
+       "hint": "Porong 1 sisa espresso, porong 2 sisa susu latte art"
+      },
+      {
+       "text": "Set up lap kerja sesuai warna",
+       "hint": "Hitam+plester samping knockbox, oranye di atas saucer, hitam di atas mesin (lihat 4.8)"
+      },
+      {
+       "text": "Set up meja bar depan",
+       "hint": "Menu, tablet kasir, print checker (cek kertas nota), saucer ice dan hot, tea spoon, bell"
+      },
+      {
+       "text": "Refill straw dan tisu kotak bar jika sisa setengah",
+       "hint": ""
+      },
+      {
+       "text": "Timbangan terpasang",
+       "hint": "V60 pojok kiri, Blackbird 2 di washer tengah, Blackbird 1 dekat grinder"
+      },
+      {
+       "text": "Tempat sampah bar terpasang trash bag",
+       "hint": ""
+      },
+      {
+       "text": "Kursi depan bar sejajar dari kanan ke kiri",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Prepare bahan bar",
+     "items": [
+      {
+       "text": "Cek sticky note prepare dari closing kemarin",
+       "hint": ""
+      },
+      {
+       "text": "Prepare bahan baku sesuai resep",
+       "hint": "Alat bersih dan tidak beraroma, bilas air panas"
+      },
+      {
+       "text": "Refill tisu, straw panjang dan pendek, cup dan tutup",
+       "hint": ""
+      },
+      {
+       "text": "Refill gula sachet dan dried fruit",
+       "hint": "Lemon, nanas, apple"
+      },
+      {
+       "text": "Refill kebutuhan croissant",
+       "hint": "Paper, kertas minyak, paper bag, tisu origami, garpu dan pisau"
+      },
+      {
+       "text": "Refill air",
+       "hint": "Galon espresso, galon Cleo dispenser, water jug dan ketel manual brew"
+      },
+      {
+       "text": "Refill beans",
+       "hint": "Manual brew pack. Espresso oleh head bar"
+      },
+      {
+       "text": "Siapkan es batu kotak dan bulat",
+       "hint": ""
+      },
+      {
+       "text": "Cek kertas nota, baterai timbangan, kabel ties",
+       "hint": ""
+      },
+      {
+       "text": "Cek chemical",
+       "hint": "Pel 1/4 : 3/4 air, cuci piring 1/2 : 1/2, kaca 1/4 : 3/4, spray meja bar"
+      },
+      {
+       "text": "Catat log inventaris bahan baku pagi",
+       "hint": "Wajib selesai sebelum gerbang dibuka"
+      }
+     ]
+    },
+    {
+     "title": "Gelas, manual brew, pastry tools",
+     "items": [
+      {
+       "text": "Gelas di atas mesin sesuai standar",
+       "hint": "Latte cup 8 unit, tumpuk maks 3. Piccolo di sudut kanan"
+      },
+      {
+       "text": "Gelas di freezer",
+       "hint": "8 gelas mocktail, 4 Japanese ceramic cup"
+      },
+      {
+       "text": "Set up manual brew",
+       "hint": "Min. 2 dripper V60 + 2 server, cupping cup di samping timbangan"
+      },
+      {
+       "text": "Kettle elektrik penuh dan air panas stabil",
+       "hint": ""
+      },
+      {
+       "text": "Display beans manual brew",
+       "hint": "Refill jika sisa 1/4, kartu flavor notes terpasang"
+      },
+      {
+       "text": "Rak mini perkakas manual brew bersih",
+       "hint": ""
+      },
+      {
+       "text": "Alat pastry siap",
+       "hint": "Paper pastry di wadah akrilik, garpu dan pisau, tisu origami di holder"
+      }
+     ]
+    },
+    {
+     "title": "Sampah dan awareness",
+     "items": [
+      {
+       "text": "Kantong plastik terpasang di sampah bar",
+       "hint": ""
+      },
+      {
+       "text": "Showcase, body kulkas, mesin espresso, grinder bersih",
+       "hint": "Interior kulkas bebas noda syrup"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 10
+ },
+ {
+  "id": "s_bar_sw",
+  "kind": "sop",
+  "group": "Bar",
+  "title": "Bar, Switch dan Closing pagi",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kesiapan dasar",
+     "items": [
+      {
+       "text": "Kalibrasi espresso dan manual brew",
+       "hint": "Shot pertama uji rasa, catat di log"
+      }
+     ]
+    },
+    {
+     "title": "Bar",
+     "items": [
+      {
+       "text": "Cek dan prepare ulang bahan",
+       "hint": "Sandikala, teh, dll jika mendekati habis"
+      },
+      {
+       "text": "Refill water jug dan ketel manual brew",
+       "hint": "Ketel tetap panas"
+      },
+      {
+       "text": "Lap meja bar, cuci dan lap alat yang menumpuk",
+       "hint": ""
+      },
+      {
+       "text": "Lap body mesin espresso",
+       "hint": "Depan, atas, bawah"
+      },
+      {
+       "text": "Rapikan kulkas dan chiller",
+       "hint": "Lap sekat kaca, tata ulang FIFO"
+      },
+      {
+       "text": "Refill non-baku",
+       "hint": "Sedotan, tisu, cup, dried garnish"
+      },
+      {
+       "text": "Cek es batu kotak dan bulat",
+       "hint": "Buat baru jika menipis"
+      },
+      {
+       "text": "Prepare garpu dan pisau croissant",
+       "hint": ""
+      },
+      {
+       "text": "Lap showcase croissant dan kaca bar jika ada noda",
+       "hint": ""
+      },
+      {
+       "text": "Cuci asbak",
+       "hint": "Air mengalir, tanpa spons piring, lap coklat, set di rak asbak guest area"
+      }
+     ]
+    },
+    {
+     "title": "Awareness switch",
+     "items": [
+      {
+       "text": "Showcase, body kulkas, mesin espresso, grinder dilap",
+       "hint": ""
+      },
+      {
+       "text": "Interior kulkas bebas noda dan tumpahan",
+       "hint": ""
+      },
+      {
+       "text": "Area manual brew bersih dan tertata",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 20
+ },
+ {
+  "id": "s_bar_cl",
+  "kind": "sop",
+  "group": "Bar",
+  "title": "Bar, Closing",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Bar: bersihkan dan simpan",
+     "items": [
+      {
+       "text": "Lap semua timbangan",
+       "hint": "Air hangat"
+      },
+      {
+       "text": "Lap meja bar depan",
+       "hint": "Chemical"
+      },
+      {
+       "text": "Bersihkan semua washer",
+       "hint": "Air hangat, lap sampai kering"
+      },
+      {
+       "text": "Masukkan alat kotor ke wastafel",
+       "hint": ""
+      },
+      {
+       "text": "Lap alat espresso",
+       "hint": "Tamper, bodi mesin, grinder, distribution tools"
+      },
+      {
+       "text": "Simpan sisa susu dan espresso di kulkas",
+       "hint": ""
+      },
+      {
+       "text": "Lap meja bar belakang",
+       "hint": "Lap abu-abu + chemical"
+      },
+      {
+       "text": "Lap area belakang grinder dan bawah mesin espresso",
+       "hint": ""
+      },
+      {
+       "text": "Cuci asbak",
+       "hint": "Air mengalir, tanpa spons piring, lap coklat, set di rak asbak guest area"
+      }
+     ]
+    },
+    {
+     "title": "Mesin espresso",
+     "items": [
+      {
+       "text": "Cuci semua alat dan gelas, lap dengan lap hitam",
+       "hint": ""
+      },
+      {
+       "text": "Kosongkan hopper grinder",
+       "hint": "Biji tidak bermalam di hopper"
+      },
+      {
+       "text": "Matikan mesin espresso, lap drip tray",
+       "hint": ""
+      },
+      {
+       "text": "Backflush dan rendam tools (tiap 3 hari)",
+       "hint": "Portafilter, basket, shower screen. Cek jadwal di sticky note"
+      }
+     ]
+    },
+    {
+     "title": "Lap dan stok",
+     "items": [
+      {
+       "text": "Cuci lap sesuai urutan warna",
+       "hint": "Hitam, lalu coklat, lalu oranye. Bilas sampai jernih"
+      },
+      {
+       "text": "Sikat barmat karet, jemur lap di gantungan outdoor",
+       "hint": ""
+      },
+      {
+       "text": "Lap interior kulkas sebelum masukkan stok",
+       "hint": ""
+      },
+      {
+       "text": "Catat stok bahan baku di Drive Form Stok Operasional",
+       "hint": "Refill yang habis untuk shift pagi"
+      },
+      {
+       "text": "Catat persiapan shift berikutnya di sticky notes",
+       "hint": ""
+      },
+      {
+       "text": "Bersihkan V60 dan area grinder",
+       "hint": "Grinder kuning, kettle, sisa giling, noda basah"
+      },
+      {
+       "text": "Refill non-baku untuk besok",
+       "hint": "Sedotan, tisu, cup, tisu garpu/pisau, gula sachet, dried fruit, paper croissant, kertas nota, galon Cleo, kabel ties"
+      }
+     ]
+    },
+    {
+     "title": "Bar: pembersihan akhir",
+     "items": [
+      {
+       "text": "Sapu seluruh area bar",
+       "hint": ""
+      },
+      {
+       "text": "Pel area bar",
+       "hint": "Pel abu-abu + chemical, mulai dari depan sambil mundur"
+      },
+      {
+       "text": "Keluarkan semua sampah bar",
+       "hint": ""
+      },
+      {
+       "text": "Lap body kulkas, mesin espresso, showcase croissant",
+       "hint": ""
+      },
+      {
+       "text": "Cuci tray oven dan capit",
+       "hint": ""
+      },
+      {
+       "text": "Lap kering wastafel belakang",
+       "hint": "Pakai kanebo"
+      },
+      {
+       "text": "Kembalikan alat ke spot masing-masing",
+       "hint": ""
+      },
+      {
+       "text": "Barang non-bahan baku ke rak no. 2",
+       "hint": "Solasi, kertas, gunting, obeng, bolpoin"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 30
+ },
+ {
+  "id": "s_bar_ru",
+  "kind": "sop",
+  "group": "Bar",
+  "title": "Bar, Rutin",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Setiap membuat minuman",
+     "items": [
+      {
+       "text": "Meja bar dilap; noda bandel dilap pakai chemical",
+       "hint": "Clean As You Go"
+      },
+      {
+       "text": "Bersihkan steam wand, bilas milk jug",
+       "hint": "Lap oranye setengah basah"
+      },
+      {
+       "text": "Semua alat dan bahan kembali ke spot masing-masing",
+       "hint": ""
+      },
+      {
+       "text": "Gramasi pakai timbangan, test rasa dengan cup tester",
+       "hint": "Target di bawah 5 menit per minuman"
+      },
+      {
+       "text": "Timbangan clear dan bersih",
+       "hint": ""
+      },
+      {
+       "text": "Area espresso bersih: bubuk kopi dan noda espresso dilap",
+       "hint": ""
+      },
+      {
+       "text": "Bahan berubah bau, warna, atau rasa: lapor head bar",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Bar dan kebersihan",
+     "items": [
+      {
+       "text": "Rak bawah bar dicek dan dibersihkan minimal 1x",
+       "hint": ""
+      },
+      {
+       "text": "Alat dan bahan kembali ke station asal",
+       "hint": ""
+      },
+      {
+       "text": "Porong 1 dan 2 dikosongkan dan dicuci",
+       "hint": "Cegah genangan berbau"
+      },
+      {
+       "text": "Cucian tidak menumpuk",
+       "hint": "Pilah wadah besar dulu, bantu rekan mengeringkan"
+      },
+      {
+       "text": "Daun kering atau menguning dipotong",
+       "hint": "Gunakan pisau gagang oranye atau stick knife"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 40
+ },
+ {
+  "id": "s_gst_op",
+  "kind": "sop",
+  "group": "Guest area",
+  "title": "Guest area, Opening",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "AC, mesin espresso, musik",
+     "items": [
+      {
+       "text": "Musik guest area ON",
+       "hint": "HP bluetooth ke speaker"
+      }
+     ]
+    },
+    {
+     "title": "Bersih guest area",
+     "items": [
+      {
+       "text": "Lap meja dan kursi guest area",
+       "hint": "Lap abu-abu setengah basah: a-c, atas 1-4, bawah 1-4, F1-F5"
+      },
+      {
+       "text": "Sapu dari pojok depan bar sampai kanan bar",
+       "hint": "Termasuk bawah meja dan kursi"
+      },
+      {
+       "text": "Sapu joglo dari depan ke belakang",
+       "hint": "Kumpulkan ke tangga belakang joglo, angkut dengan kukupan"
+      },
+      {
+       "text": "Geser set up a-b-c dan atas 1-4, sapu, tata ulang",
+       "hint": ""
+      },
+      {
+       "text": "Angkut puntung rokok dan plastik",
+       "hint": "Pakai serokan"
+      },
+      {
+       "text": "Sapu depan kamar mandi 1 dan sudut kamar mandi 2",
+       "hint": ""
+      },
+      {
+       "text": "Bersihkan sarang laba-laba",
+       "hint": "Sapu panjang, luar dan dalam kamar mandi"
+      },
+      {
+       "text": "Refill non-baku guest area",
+       "hint": "Tisu kotak (2 spot), sedotan panjang, gula sachet, tusuk gigi, tisu roll, sabun wastafel depan"
+      }
+     ]
+    },
+    {
+     "title": "Re-set meja dan kursi",
+     "items": [
+      {
+       "text": "Set up a, b, c",
+       "hint": "Satu garis lurus dengan ubin, kursi masuk, simetris ujung ke ujung"
+      },
+      {
+       "text": "Set up atas 4 ke 1",
+       "hint": "Kursi 4 mepet ubin merah, 2 dan 3 depan pilar (anchor). 1 meja lipat bulat + 2 stool coklat, jarak 2 ubin"
+      },
+      {
+       "text": "Set up bawah 1-4",
+       "hint": "Depan blok kayu. 1 meja bulat lipat + 3 stool hitam, masuk kolong simetris"
+      },
+      {
+       "text": "Set up F1-F5",
+       "hint": "F1 mepet bar. F2-F5: stool hitam + 2 stool trailtop. Tidak ada F6"
+      },
+      {
+       "text": "Set up Side Bar 1 dan 2",
+       "hint": "Pola sama dengan F2-F5, warna pasangan stool seragam"
+      },
+      {
+       "text": "Cek ulang kerapian dari sudut ke sudut",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Lampu, kipas, olor",
+     "items": [
+      {
+       "text": "Saklar lampu depan bar dan samping joglo",
+       "hint": "Saklar 1 dan 2 di samping pegboard, saklar 3 di sudut kanan atas joglo"
+      },
+      {
+       "text": "Saklar joglo dan lampu tembak",
+       "hint": "Lampu area atas joglo, lampu tembak di sudut kiri bawah"
+      },
+      {
+       "text": "Nyalakan kipas 1-4",
+       "hint": "Kiri bawah, kiri atas, kanan atas, kanan bawah joglo"
+      },
+      {
+       "text": "Cek wastafel 2 (guest area)",
+       "hint": "Tisu roll, sabun (refill jika <1/2), kantong sampah"
+      }
+     ]
+    },
+    {
+     "title": "Sampah dan awareness",
+     "items": [
+      {
+       "text": "Kantong plastik terpasang di sampah guest area",
+       "hint": "Termasuk rak asbak dan sudut duduk"
+      },
+      {
+       "text": "Layout stasiun dan guest area sesuai standar",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 50
+ },
+ {
+  "id": "s_gst_sw",
+  "kind": "sop",
+  "group": "Guest area",
+  "title": "Guest area, Switch dan Closing pagi",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kesiapan dasar",
+     "items": [
+      {
+       "text": "Cek saklar dan PCB",
+       "hint": "Nyalakan yang belum menyala. AC jangan dimatikan"
+      }
+     ]
+    },
+    {
+     "title": "Guest area",
+     "items": [
+      {
+       "text": "Sapu seluruh guest area",
+       "hint": "Termasuk sudut dan bawah meja kosong"
+      },
+      {
+       "text": "Lap semua meja dan kursi kosong",
+       "hint": ""
+      },
+      {
+       "text": "Refine posisi meja dan kursi ke standar",
+       "hint": "Merapikan, bukan susun dari nol"
+      },
+      {
+       "text": "Bersihkan sudut jarang terjangkau",
+       "hint": "Belakang subwoofer, depan bar, tangga joglo"
+      },
+      {
+       "text": "Cek rak asbak, refill tisu, straw, gula sachet",
+       "hint": ""
+      },
+      {
+       "text": "Wastafel siap pakai",
+       "hint": "Trash bag, sabun, tisu"
+      },
+      {
+       "text": "Nyalakan lampu sesuai situasi",
+       "hint": "Joglo, depan bar, tembak belakang"
+      },
+      {
+       "text": "Ganti playlist sesuai shift baru",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Awareness switch",
+     "items": [
+      {
+       "text": "Layout stasiun dan guest area sesuai standar",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 60
+ },
+ {
+  "id": "s_gst_cl",
+  "kind": "sop",
+  "group": "Guest area",
+  "title": "Guest area, Closing",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Guest area",
+     "items": [
+      {
+       "text": "Clean up semua meja dan piring kosong",
+       "hint": ""
+      },
+      {
+       "text": "Cek bawah meja dan kursi bebas sampah",
+       "hint": ""
+      },
+      {
+       "text": "Buang sampah dapur, bar, dan depan bar",
+       "hint": ""
+      },
+      {
+       "text": "Cuci tempat sampah operasional dan pel",
+       "hint": ""
+      },
+      {
+       "text": "Susun kursi dan meja depan bar ke pojok dekat wastafel",
+       "hint": ""
+      },
+      {
+       "text": "Cek kamar mandi dan refill yang kosong",
+       "hint": "Tisu, sabun, kapur barus, air bak, tempat sampah"
+      },
+      {
+       "text": "Siram kamar mandi, tutup bak, gayung di atas bak",
+       "hint": ""
+      },
+      {
+       "text": "Ganti trash bag jika bau atau setengah penuh",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 70
+ },
+ {
+  "id": "s_gst_ru",
+  "kind": "sop",
+  "group": "Guest area",
+  "title": "Guest area, Rutin",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Guest area dan serve",
+     "items": [
+      {
+       "text": "Ambil gelas dan piring kosong dengan izin",
+       "hint": ""
+      },
+      {
+       "text": "Scan area, meja berantakan segera dibersihkan",
+       "hint": ""
+      },
+      {
+       "text": "Tisu lipat ikut diantar bersama snack",
+       "hint": ""
+      },
+      {
+       "text": "Kamar mandi dan layout meja dicek berkala",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 80
+ },
+ {
+  "id": "s_km_op",
+  "kind": "sop",
+  "group": "Kamar mandi",
+  "title": "Kamar mandi, Opening",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kamar mandi 1 dan 2",
+     "items": [
+      {
+       "text": "Nyalakan lampu kamar mandi",
+       "hint": "Saklar kanan atas pintu masuk"
+      },
+      {
+       "text": "Cek air bak",
+       "hint": "Isi jika tinggal 3/4"
+      },
+      {
+       "text": "Cek kapur barus dan stella",
+       "hint": "Ganti barus jika sisa 1/4, stella jika tidak harum"
+      },
+      {
+       "text": "Cek tempat sampah",
+       "hint": "Ganti plastik jika setengah penuh atau bau"
+      },
+      {
+       "text": "Cek tisu dan sabun",
+       "hint": "Tisu ganti jika habis/basah, sabun refill jika sisa 1/2"
+      },
+      {
+       "text": "Siram area kotor dan closet berbau",
+       "hint": ""
+      },
+      {
+       "text": "Bersihkan sarang laba-laba di dalam",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Lampu, kipas, olor",
+     "items": [
+      {
+       "text": "Saklar lampu mushola",
+       "hint": "Saklar 4 dan 5 lampu luar, saklar 6 lampu tanaman depan mushola"
+      },
+      {
+       "text": "Cek wastafel 1 (dekat kamar mandi)",
+       "hint": "Tisu roll, sabun (refill jika <1/2), kantong sampah"
+      }
+     ]
+    },
+    {
+     "title": "Sampah dan awareness",
+     "items": [
+      {
+       "text": "Kantong plastik terpasang di sampah kamar mandi",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 90
+ },
+ {
+  "id": "s_km_sw",
+  "kind": "sop",
+  "group": "Kamar mandi",
+  "title": "Kamar mandi, Switch dan Closing pagi",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kamar mandi dan mushola",
+     "items": [
+      {
+       "text": "Sapu dan set up sesuai standar opening",
+       "hint": "Kapur barus, stella, chemical"
+      },
+      {
+       "text": "Cek trash bag, tisu, sabun",
+       "hint": "Ganti jika penuh, basah, atau sisa <1/2"
+      },
+      {
+       "text": "Siram area kotor atau bau, bersihkan laba-laba",
+       "hint": ""
+      },
+      {
+       "text": "Mushola bersih dari debu dan bau",
+       "hint": ""
+      },
+      {
+       "text": "Nyalakan lampu kamar mandi, mushola, pot tanaman",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Awareness switch",
+     "items": [
+      {
+       "text": "Kamar mandi bersih dan tidak berbau",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 100
+ },
+ {
+  "id": "s_km_cl",
+  "kind": "sop",
+  "group": "Kamar mandi",
+  "title": "Kamar mandi, Closing",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kamar mandi: tutup",
+     "items": [
+      {
+       "text": "Mengganti tempat sampah jika penuh",
+       "hint": ""
+      },
+      {
+       "text": "Menyiram dan membersihkan semua area kamar mandi",
+       "hint": ""
+      },
+      {
+       "text": "Membersihkan sawang kamar mandi",
+       "hint": ""
+      },
+      {
+       "text": "Menjemur keset kamar mandi",
+       "hint": ""
+      },
+      {
+       "text": "Refil bak mandi",
+       "hint": ""
+      },
+      {
+       "text": "Refil tissue",
+       "hint": ""
+      },
+      {
+       "text": "Refil sabun cuci tangan",
+       "hint": ""
+      },
+      {
+       "text": "Refil pengharum ruangan",
+       "hint": ""
+      },
+      {
+       "text": "Refil kapur barus",
+       "hint": ""
+      },
+      {
+       "text": "Mematikan lampu dan menutup pintu kamar mandi",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 110
+ },
+ {
+  "id": "s_dpr_op",
+  "kind": "sop",
+  "group": "Dapur",
+  "title": "Dapur, Opening",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Opening dapur",
+     "items": [
+      {
+       "text": "Set up alat dapur",
+       "hint": "Mangkok dan penyaring minyak, telenan, pisau, saringan + tisu dapur"
+      },
+      {
+       "text": "Set up bumbu dapur",
+       "hint": "Mangkok seasoning, oregano box, botol saus dan mayo, pepakan, garam, gula salju, chili oil, choco crunch"
+      },
+      {
+       "text": "Refill saus dan mayonnaise",
+       "hint": "Isi sampai 3/4 botol jika sisa 1/4"
+      },
+      {
+       "text": "Refill bumbu pepakan, gula halus churros, parsley",
+       "hint": "Jika sisa 1/4"
+      },
+      {
+       "text": "Cek tisu lipat snack",
+       "hint": "Ambil dari gudang jika sisa 5 pcs"
+      },
+      {
+       "text": "Cek minyak goreng deep fryer",
+       "hint": "Kuras dan ganti jika tidak bening atau mengental"
+      },
+      {
+       "text": "Tata piring saus di atas microwave, cup saus, plate saji",
+       "hint": ""
+      },
+      {
+       "text": "Cek stok chiller snack",
+       "hint": "French fries, pepakan, crinkle, tahu walik, churros"
+      },
+      {
+       "text": "Cek es batu chiller",
+       "hint": "Order jika sisa 2 bag"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 120
+ },
+ {
+  "id": "s_dpr_sw",
+  "kind": "sop",
+  "group": "Dapur",
+  "title": "Dapur, Switch dan Closing pagi",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Dapur",
+     "items": [
+      {
+       "text": "Set up ulang peralatan masak ke spot masing-masing",
+       "hint": ""
+      },
+      {
+       "text": "Cek minyak goreng",
+       "hint": "Kuras dan ganti jika tidak bening"
+      },
+      {
+       "text": "Set up ulang tisu pengering makanan",
+       "hint": ""
+      },
+      {
+       "text": "Cuci dan lap plate dan cup saus",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 130
+ },
+ {
+  "id": "s_dpr_cl",
+  "kind": "sop",
+  "group": "Dapur",
+  "title": "Dapur, Closing",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Dapur",
+     "items": [
+      {
+       "text": "Bahan baku ke rak atas",
+       "hint": "Saus, mayo, gula bubuk, oregano, coklat/matcha churros, garam"
+      },
+      {
+       "text": "Alat kotor ke wastafel belakang",
+       "hint": "Saringan dan bowl minyak, shaker bowl, pisau"
+      },
+      {
+       "text": "Lap kompor dari minyak",
+       "hint": "Chemical, spons + sunlight, lap oranye jika perlu"
+      },
+      {
+       "text": "Lap meja kompor biru dan coklat",
+       "hint": "Lap hijau + chemical"
+      },
+      {
+       "text": "Bersihkan microwave dan chiller preparasi",
+       "hint": "Dalam dan luar, lap basah khusus dapur"
+      },
+      {
+       "text": "Gosok sink stainless",
+       "hint": "Spons kawat + penghilang lemak, wiper karet ke lubang buang"
+      },
+      {
+       "text": "Seka meja semen area sumur",
+       "hint": "Perkakas non-operasional ke penyimpanan tertutup"
+      },
+      {
+       "text": "Cuci semua alat dan piring, tata miring di rak",
+       "hint": ""
+      },
+      {
+       "text": "Sapu dapur dan kukup sampah",
+       "hint": ""
+      },
+      {
+       "text": "Pel dapur dengan pel khusus dapur",
+       "hint": "Pastikan tidak bau dan tidak licin"
+      }
+     ]
+    },
+    {
+     "title": "Dapur: cek dan pindahkan",
+     "items": [
+      {
+       "text": "Alat bar di dapur kembali ke bar",
+       "hint": "Gelas mocktail, pourer, botol syrup, sendok bar, saucer, strainer"
+      },
+      {
+       "text": "Barang tak terpakai ke gudang",
+       "hint": "Galon kosong, kardus susu, botol kosong"
+      },
+      {
+       "text": "Sampah dan alat kebersihan ke depan",
+       "hint": "Pel biru, kotak cuci pel, tempat sampah"
+      },
+      {
+       "text": "Cek ulang wastafel dapur",
+       "hint": ""
+      },
+      {
+       "text": "Matikan listrik dapur",
+       "hint": "Dispenser, microwave, kipas pembuangan, lampu dapur, lampu taman"
+      },
+      {
+       "text": "Lapor stok menipis dan kerusakan ke grup",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 140
+ },
+ {
+  "id": "s_hlm_op",
+  "kind": "sop",
+  "group": "Halaman",
+  "title": "Halaman, Opening",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Lampu, kipas, olor",
+     "items": [
+      {
+       "text": "Gulung olor rapi, kembalikan ke tempatnya",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Halaman",
+     "items": [
+      {
+       "text": "Sapu halaman dengan sapu lidi",
+       "hint": "Sudut dekat bar, belakang dan depan gerbang, belakang tempat sampah halaman"
+      },
+      {
+       "text": "Angkut sampah, cek ulang sisa daun",
+       "hint": "Pengki dan keranjang anyam"
+      },
+      {
+       "text": "Nyalakan PCB 6 (pompa air)",
+       "hint": ""
+      },
+      {
+       "text": "Siram tanaman pot",
+       "hint": "Nozzle shower lembut ke tanah sampai air menetes dari drainase"
+      },
+      {
+       "text": "Siram pohon mangga dan tanaman rambat",
+       "hint": "Area perakaran minimal 2 menit"
+      },
+      {
+       "text": "Siram pot belakang joglo",
+       "hint": "3 gayung penuh per pot"
+      },
+      {
+       "text": "Siram tanaman luar pot, basahi halaman dan paving",
+       "hint": ""
+      },
+      {
+       "text": "Rapikan selang",
+       "hint": "Gulung mengikuti lekuk alami"
+      },
+      {
+       "text": "Cek tempat sampah besar",
+       "hint": "Ganti trash bag jika penuh"
+      }
+     ]
+    },
+    {
+     "title": "Sampah dan awareness",
+     "items": [
+      {
+       "text": "Area depan kantor dan depan kamar mandi tersapu",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 150
+ },
+ {
+  "id": "s_hlm_sw",
+  "kind": "sop",
+  "group": "Halaman",
+  "title": "Halaman, Switch dan Closing pagi",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Halaman",
+     "items": [
+      {
+       "text": "Bersih daun dan sampah di semua sudut",
+       "hint": "Pohon mangga, belakang gerbang, depan jalan, pojok sampah"
+      },
+      {
+       "text": "Tempat sampah besar terpasang trash bag",
+       "hint": ""
+      },
+      {
+       "text": "Nyalakan lampu halaman dan neon box",
+       "hint": ""
+      },
+      {
+       "text": "Siram tanaman depan dan belakang",
+       "hint": "Tambah jika kemarau ekstrem"
+      },
+      {
+       "text": "Potong daun kering atau menguning",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 160
+ },
+ {
+  "id": "s_hd_op",
+  "kind": "sop",
+  "group": "Head",
+  "title": "Head, Opening",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Cek akhir Opening",
+     "items": [
+      {
+       "text": "Serah terima shift sebelumnya sudah dibaca",
+       "hint": ""
+      },
+      {
+       "text": "Semua area Opening sudah dikirim dan diperiksa",
+       "hint": ""
+      },
+      {
+       "text": "Kasir sudah dibuka dan kas pas",
+       "hint": ""
+      },
+      {
+       "text": "Papan area dicek: tidak ada area yang tertinggal",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 170
+ },
+ {
+  "id": "s_hd_sw",
+  "kind": "sop",
+  "group": "Head",
+  "title": "Head, Switch",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Switch sore",
+     "items": [
+      {
+       "text": "Serah terima dari pagi sudah dibaca",
+       "hint": ""
+      },
+      {
+       "text": "Papan area sore dicek: semua area punya penanggung jawab",
+       "hint": ""
+      },
+      {
+       "text": "Buka kasir sore sudah diperiksa",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 180
+ },
+ {
+  "id": "s_hd_cp",
+  "kind": "sop",
+  "group": "Head",
+  "title": "Head, Closing pagi",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Laporan shift pagi",
+     "items": [
+      {
+       "text": "Laporan operasional pagi sudah dikirim ke grup WA",
+       "hint": "Foto dan format yang disediakan. Batas 15.00"
+      },
+      {
+       "text": "Closing pagi semua area sudah diperiksa",
+       "hint": ""
+      },
+      {
+       "text": "Tutup kasir pagi sudah diperiksa",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 190
+ },
+ {
+  "id": "s_hd_cl",
+  "kind": "sop",
+  "group": "Head",
+  "title": "Head, Closing",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Final checking",
+     "items": [
+      {
+       "text": "Cas tablet, HP musik, timbangan",
+       "hint": "Layar dimatikan"
+      },
+      {
+       "text": "Refill air mineral mesin espresso",
+       "hint": "Jika kurang dari 3/4"
+      },
+      {
+       "text": "Semua wastafel kering dan bersih",
+       "hint": ""
+      },
+      {
+       "text": "Matikan speaker, lampu, listrik non-esensial",
+       "hint": "Lampu kamar mandi, guest area, taman, joglo"
+      },
+      {
+       "text": "Semua siap untuk besok, masalah sudah dilaporkan",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 200
+ },
+ {
+  "id": "s_hd_ru",
+  "kind": "sop",
+  "group": "Head",
+  "title": "Head, Rutin",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kasir dan layanan",
+     "items": [
+      {
+       "text": "Pesanan diulang, pembayaran clear sebelum lanjut",
+       "hint": ""
+      },
+      {
+       "text": "Kembalian dicocokkan dengan nota",
+       "hint": ""
+      },
+      {
+       "text": "Checker order lengkap dan diteruskan ke bar/dapur",
+       "hint": ""
+      },
+      {
+       "text": "Atur tempo order saat rush hour",
+       "hint": "Urutan FIFO sesuai checker"
+      },
+      {
+       "text": "Kas kembalian tetap di atas Rp300.000",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Setelah rush hour",
+     "items": [
+      {
+       "text": "Reset area",
+       "hint": "Kursi meja outdoor, barmat, blender jar"
+      },
+      {
+       "text": "Restock mandiri",
+       "hint": "Sedotan, cup, gula cair, tisu origami, paper filter"
+      },
+      {
+       "text": "General cleaning terjadwal",
+       "hint": "4 staf shift pagi, 2 staf jam 14.00"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 210
+ },
+ {
+  "id": "s_ksr_bk",
+  "kind": "sop",
+  "group": "Kasir",
+  "title": "Kasir, Buka kasir",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Cek buka kasir",
+     "items": [
+      {
+       "text": "Kas di laci dihitung dan pas sesuai modal",
+       "hint": "Isi jumlah kas di kolom atas. Kalau tidak pas, tulis alasannya di catatan."
+      },
+      {
+       "text": "Pecahan kembalian cukup (atau sudah ditukar)",
+       "hint": ""
+      },
+      {
+       "text": "EDC sudah logon",
+       "hint": ""
+      },
+      {
+       "text": "Kasir (POS) sudah dibuka",
+       "hint": ""
+      },
+      {
+       "text": "Baterai kasir, EDC, dan HP aman (sudah dicas bila perlu)",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 220
+ },
+ {
+  "id": "s_ksr_tk",
+  "kind": "sop",
+  "group": "Kasir",
+  "title": "Kasir, Tutup kasir",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Tutup kasir",
+     "items": [
+      {
+       "text": "Kas fisik di laci dihitung dan modal dipisahkan",
+       "hint": ""
+      },
+      {
+       "text": "Pecahan untuk shift berikutnya aman (atau perlu tukar sudah dicatat)",
+       "hint": ""
+      },
+      {
+       "text": "Pembelian selama operasional sudah dicatat (es batu, dll, dengan bukti bila ada)",
+       "hint": ""
+      },
+      {
+       "text": "Kalau ada selisih atau kas kurang, alasannya sudah ditulis di catatan",
+       "hint": ""
+      },
+      {
+       "text": "EDC sudah settlement",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Laporan",
+     "items": [
+      {
+       "text": "Laporan tutup kasir dan foto sudah dikirim ke grup WA",
+       "hint": "Pakai tombol Salin teks laporan, lalu kirim bersama foto."
+      }
+     ]
+    },
+    {
+     "title": "Laporan supplier",
+     "items": [
+      {
+       "text": "Stok pastry (Buttersome) sudah dilaporkan",
+       "hint": ""
+      },
+      {
+       "text": "Stok tiramisu (Manhattan Sweet) sudah dilaporkan",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 230
+ },
+ {
+  "id": "s_kl_all",
+  "kind": "sop",
+  "group": "Kelistrikan",
+  "title": "Kelistrikan semua area",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Bar · Opening",
+     "items": [
+      {
+       "text": "Saklar 1 dan 4 ON",
+       "hint": "Neon box 'Order Here' dan lampu pojok halaman (selalu nyala)"
+      },
+      {
+       "text": "Saklar 2 dan 3 ON jika mendung atau mulai gelap",
+       "hint": "Lampu depan bar dan lampu halaman"
+      },
+      {
+       "text": "PCB 2 dan 3 ON",
+       "hint": "Kelistrikan AC"
+      },
+      {
+       "text": "PCB 4, 5, dan 7 ON",
+       "hint": "Lampu bar, kelistrikan bar, kelistrikan joglo"
+      },
+      {
+       "text": "PCB 6 ON hanya saat menyiram tanaman",
+       "hint": "Pompa air depan"
+      },
+      {
+       "text": "AC 18°C, kipas full, remote kembali ke laci",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kamar mandi · Opening",
+     "items": [
+      {
+       "text": "Nyalakan lampu kamar mandi",
+       "hint": "Saklar kanan atas pintu masuk"
+      },
+      {
+       "text": "Saklar lampu mushola",
+       "hint": "Saklar 4 dan 5 lampu luar, saklar 6 lampu tanaman depan mushola"
+      }
+     ]
+    },
+    {
+     "title": "Guest area · Opening",
+     "items": [
+      {
+       "text": "Saklar lampu depan bar dan samping joglo",
+       "hint": "Saklar 1 dan 2 di samping pegboard, saklar 3 di sudut kanan atas joglo"
+      },
+      {
+       "text": "Saklar joglo dan lampu tembak",
+       "hint": "Lampu area atas joglo, lampu tembak di sudut kiri bawah"
+      },
+      {
+       "text": "Nyalakan kipas 1-4",
+       "hint": "Kiri bawah, kiri atas, kanan atas, kanan bawah joglo"
+      }
+     ]
+    },
+    {
+     "title": "Halaman · Opening",
+     "items": [
+      {
+       "text": "Nyalakan PCB 6 (pompa air)",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Guest area · Switch",
+     "items": [
+      {
+       "text": "Cek saklar dan PCB",
+       "hint": "Nyalakan yang belum menyala. AC jangan dimatikan"
+      },
+      {
+       "text": "Nyalakan lampu sesuai situasi",
+       "hint": "Joglo, depan bar, tembak belakang"
+      }
+     ]
+    },
+    {
+     "title": "Kamar mandi · Switch",
+     "items": [
+      {
+       "text": "Nyalakan lampu kamar mandi, mushola, pot tanaman",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Halaman · Switch",
+     "items": [
+      {
+       "text": "Nyalakan lampu halaman dan neon box",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dapur · Closing",
+     "items": [
+      {
+       "text": "Matikan listrik dapur",
+       "hint": "Dispenser, microwave, kipas pembuangan, lampu dapur, lampu taman"
+      }
+     ]
+    },
+    {
+     "title": "Head · Closing",
+     "items": [
+      {
+       "text": "Matikan speaker, lampu, listrik non-esensial",
+       "hint": "Lampu kamar mandi, guest area, taman, joglo"
+      }
+     ]
+    },
+    {
+     "title": "Kamar mandi · Closing",
+     "items": [
+      {
+       "text": "Mematikan lampu dan menutup pintu kamar mandi",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 240
+ },
+ {
+  "id": "s_sr_all",
+  "kind": "sop",
+  "group": "Siram tanaman",
+  "title": "Siram tanaman",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Opening",
+     "items": [
+      {
+       "text": "Nyalakan PCB 6 (pompa air)",
+       "hint": ""
+      },
+      {
+       "text": "Siram tanaman pot",
+       "hint": "Nozzle shower lembut ke tanah sampai air menetes dari drainase"
+      },
+      {
+       "text": "Siram pohon mangga dan tanaman rambat",
+       "hint": "Area perakaran minimal 2 menit"
+      },
+      {
+       "text": "Siram pot belakang joglo",
+       "hint": "3 gayung penuh per pot"
+      },
+      {
+       "text": "Siram tanaman luar pot, basahi halaman dan paving",
+       "hint": ""
+      },
+      {
+       "text": "Rapikan selang",
+       "hint": "Gulung mengikuti lekuk alami"
+      }
+     ]
+    },
+    {
+     "title": "Switch",
+     "items": [
+      {
+       "text": "Siram tanaman depan dan belakang",
+       "hint": "Tambah jika kemarau ekstrem"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 250
+ },
+ {
+  "id": "b_star",
+  "kind": "bean",
+  "group": "Flight 1: Origin dan proses klasik",
+  "title": "Star Blend",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Melati dan bunga putih, persik, manis, seimbang"
+    },
+    {
+     "label": "Karakter",
+     "value": "Floral dan jernih (melati, bunga, citrus)"
+    },
+    {
+     "label": "Asal",
+     "value": "Konga, Yirgacheffe (Ethiopia) × Tarrazú (Costa Rica)"
+    },
+    {
+     "label": "Proses",
+     "value": "Washed × Natural Anaerob"
+    },
+    {
+     "label": "Varietas",
+     "value": "Heirloom × Caturra"
+    },
+    {
+     "label": "Acidity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Seimbang: wangi bunga dan manis persik. Aman buat yang baru coba filter.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Floral dan clean paling jelas saat panas; seimbang dan aman untuk yang baru coba filter.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Fragrance dan aroma: cari floral (melati, bunga putih).",
+       "hint": ""
+      },
+      {
+       "text": "Flavor: manis dan persik.",
+       "hint": ""
+      },
+      {
+       "text": "Poin utama: balance. Nggak ada rasa yang menonjol sendirian.",
+       "hint": ""
+      },
+      {
+       "text": "Permainan kecil: minta peserta menebak rasa mana yang datang dari Ethiopia dan mana dari Costa Rica.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun (dua jalur): Konga: kebun kecil milik petani di dataran tinggi Yirgacheffe, sering di bawah naungan pohon lain, dengan varietas heirloom. Tarrazú: kebun Caturra di lereng curam, dengan musim hujan dan kemarau yang tegas.",
+       "hint": "Efek ke rasa: Konga membawa floral dan asam tinggi, Tarrazú membawa manis dan struktur."
+      },
+      {
+       "text": "Panen: Di Konga, petani menjual buah merah ke washing station setempat. Di Tarrazú, buah dipetik dan diolah di micro-mill milik petani.",
+       "hint": ""
+      },
+      {
+       "text": "Jalur washed (kemungkinan Konga): Buah dikupas, gabah berlendir difermentasi di bak sekitar 1–3 hari sampai lendir terurai, dicuci di kanal air, lalu dijemur di rak sekitar 1–2 minggu.",
+       "hint": "Efek ke rasa: floral yang jernih dan asam cerah."
+      },
+      {
+       "text": "Jalur natural anaerob (kemungkinan Tarrazú): Buah utuh difermentasi di tangki tertutup beberapa hari, lalu dijemur utuh 3–5 minggu.",
+       "hint": "Efek ke rasa: persik, manis, dan body."
+      },
+      {
+       "text": "Istirahat, hulling, ekspor: Kedua kopi dikupas di negara asal, lalu dikirim sebagai green bean dalam karung, sering berlapis plastik kedap udara untuk menjaga kesegaran.",
+       "hint": ""
+      },
+      {
+       "text": "Blending: Ada dua cara: dicampur sebelum roasting (pre-blend), atau di-roasting terpisah lalu dicampur (post-blend). Karena kepadatan biji dan prosesnya beda, post-blend memberi kontrol lebih. Cara yang dipakai perlu dikonfirmasi.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang, supaya floral Ethiopia nggak tertutup.",
+       "hint": "Efek ke rasa: gula dari komponen natural membentuk kesan manis dan persik matang."
+      },
+      {
+       "text": "Di cangkir: Floral di aroma, persik dan manis di rasa, semua seimbang.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Data dan artinya",
+     "items": [
+      {
+       "text": "Konga adalah area di distrik Yirgacheffe, Ethiopia selatan. Kopinya dikumpulkan dari banyak petani kecil lalu diolah di washing station. Yirgacheffe washed adalah salah satu patokan kopi floral di dunia.",
+       "hint": ""
+      },
+      {
+       "text": "Tarrazú ada di selatan ibu kota San José, Costa Rica. Costa Rica terkenal dengan micro-mill, yaitu pengolahan skala kecil milik petani yang jadi motor eksperimen proses.",
+       "hint": ""
+      },
+      {
+       "text": "Blend berarti gabungan beberapa origin dalam satu kopi. Tujuannya menggabungkan kelebihan masing-masing.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Pembagian peran yang paling masuk akal",
+     "items": [
+      {
+       "text": "Label nggak menyebut origin mana yang pakai proses apa. Pola paling umum: Konga washed (memberi floral, kejernihan, dan struktur asam), Tarrazú natural anaerob (memberi buah persik, manis, dan body). Ini sedikit berbeda dari catatan lama yang menyebut floral datang dari komponen anaerob.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa jadi pembuka",
+     "items": [
+      {
+       "text": "Ethiopia adalah tanah asal arabika, Costa Rica adalah salah satu pionir proses modern. Dengan membuka dari sini, peserta punya \"penggaris\" untuk mengukur kopi lokal sesudahnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Origin mana yang washed, mana yang natural anaerob, dan berapa rasio blend-nya.",
+       "hint": ""
+      },
+      {
+       "text": "Notes di label sama persis dengan Rancabali Lactic Honey. Pakai notes dari hasil cupping kalian sendiri.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 260
+ },
+ {
+  "id": "b_kawi",
+  "kind": "bean",
+  "group": "Flight 1: Origin dan proses klasik",
+  "title": "Kawi Honey Anaerob",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Stroberi dan apel, gula merah di aftertaste"
+    },
+    {
+     "label": "Karakter",
+     "value": "Manis lembut (gula merah, creamy)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Kawi, Malang, Jawa Timur"
+    },
+    {
+     "label": "Proses",
+     "value": "Honey Anaerob"
+    },
+    {
+     "label": "Varietas",
+     "value": "Mix Variety"
+    },
+    {
+     "label": "Acidity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Manis, fruity, gampang diminum. Ada stroberi dan apel, dan gula merah di akhir.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Manis dan ramah, enak panas maupun es.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Gula di lendir dimakan ragi dan bakteri di wadah tertutup, menghasilkan senyawa rasa buah seperti stroberi dan apel. Sisa gula yang ikut kering bersama biji jadi karamel saat roasting, itu sumber rasa gula merah di aftertaste.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Stroberi dan apel di awal seruputan.",
+       "hint": ""
+      },
+      {
+       "text": "Gula merah di aftertaste.",
+       "hint": ""
+      },
+      {
+       "text": "Posisinya sebagai jembatan dari patokan internasional ke kopi lokal: gampang dinikmati siapa saja.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Lereng Gunung Kawi, Malang, dengan campuran beberapa varietas dari kebun rakyat. Ketinggian belum tercatat di label.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, lalu flotasi untuk membuang buah kopong.",
+       "hint": "Efek ke rasa: buah yang matang merata memberi gula cukup untuk fermentasi."
+      },
+      {
+       "text": "Pulping: Kulit dan daging buah dikupas mesin, lendir sengaja disisakan. Tebal lendir yang tersisa diatur lewat setelan mesin.",
+       "hint": "Efek ke rasa: lendir adalah sumber manis sekaligus \"bahan bakar\" fermentasi."
+      },
+      {
+       "text": "Fermentasi anaerob: Gabah berlendir dimasukkan ke drum atau tangki tertutup dengan katup satu arah. Ragi dan bakteri alami memakan gula lendir, dan CO2 yang terbentuk mendorong oksigen keluar.",
+       "hint": "Efek ke rasa: terbentuk ester buah, sumber stroberi dan apel."
+      },
+      {
+       "text": "Pengeringan honey: Gabah berlendir dijemur di rak kira-kira 2–3 minggu sampai kadar air 10–12%. Karena lengket, harus sering dibalik supaya nggak menggumpal dan berjamur.",
+       "hint": "Efek ke rasa: sisa gula lendir ikut mengering menempel di biji."
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah beberapa minggu, lalu dikupas jadi green bean dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Sisa gula dari lendir mengalami karamelisasi.",
+       "hint": "Efek ke rasa: di sinilah rasa gula merah di aftertaste terbentuk."
+      },
+      {
+       "text": "Di cangkir: Stroberi dan apel di depan, gula merah di belakang, body sedang.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Data dan artinya",
+     "items": [
+      {
+       "text": "Gunung Kawi berada di perbatasan Kabupaten Malang dan Blitar. Namanya lebih dikenal lewat wisata ziarah di Pesarean Gunung Kawi.",
+       "hint": ""
+      },
+      {
+       "text": "Jawa Timur di dunia kopi identik dengan robusta Dampit (Malang) dan arabika Ijen-Raung. Arabika Kawi jarang terdengar, jadi ini unsur kejutan.",
+       "hint": ""
+      },
+      {
+       "text": "Satu-satunya wakil Jawa Timur di line up.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Ketinggian kebun dan nama petani atau kelompok taninya.",
+       "hint": ""
+      },
+      {
+       "text": "Durasi fermentasi anaerob dan varietas apa saja di dalam mix.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 270
+ },
+ {
+  "id": "b_rlac",
+  "kind": "bean",
+  "group": "Flight 1: Origin dan proses klasik",
+  "title": "Rancabali Lactic Honey",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Creamy, bunga putih manis, persik matang, gula aren di aftertaste"
+    },
+    {
+     "label": "Karakter",
+     "value": "Manis lembut (gula merah, creamy)"
+    },
+    {
+     "label": "Asal",
+     "value": "Rancabali, Jawa Barat"
+    },
+    {
+     "label": "Proses",
+     "value": "Lactic Honey"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Kartika"
+    },
+    {
+     "label": "Acidity",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Creamy dan lembut, asamnya halus. Ada persik matang dan manis gula aren di akhir.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Tekstur creamy dan asam halus paling terasa saat panas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Asam laktat terasa bulat dan lembut, beda dengan asam sitrat (jeruk) yang menusuk. Hasilnya mouthfeel creamy dan asam yang \"halus\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Rasakan tekstur dulu: creamy dan lembut.",
+       "hint": ""
+      },
+      {
+       "text": "Aroma elder flower. Bunga ini asing bagi kebanyakan orang Indonesia; padanan yang lebih akrab: aroma bunga putih manis, sedikit seperti leci atau anggur muscat.",
+       "hint": ""
+      },
+      {
+       "text": "Persik matang di rasa.",
+       "hint": ""
+      },
+      {
+       "text": "Maple syrup di aftertaste. Padanan lokal: sirup gula aren atau karamel cair.",
+       "hint": ""
+      },
+      {
+       "text": "Tips umum: descriptor asing (elder flower, maple, blackcurrant) sebaiknya selalu diberi padanan lokal, supaya peserta nggak merasa \"lidahnya salah\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Rancabali, kawasan kebun teh yang sejuk, dengan varietas Line S dan Kartika.",
+       "hint": "Efek ke rasa: buah matang pelan, gula dan asamnya terbentuk dengan baik."
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, flotasi, dan sortir manual.",
+       "hint": ""
+      },
+      {
+       "text": "Pulping: Kulit dan daging dikupas, lendir disisakan sebagai dasar proses honey.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi lactic: Gabah berlendir difermentasi di wadah tertutup. Suhu dan waktu diatur supaya bakteri asam laktat unggul, kadang dibantu kultur bakteri tambahan. Processor memantau pH yang turun karena asam laktat menumpuk.",
+       "hint": "Efek ke rasa: asam laktat membuat mouthfeel creamy dan asam terasa lembut."
+      },
+      {
+       "text": "Pengeringan honey: Dijemur bersama lendirnya sekitar 2–3 minggu, dibalik rutin sampai kadar air 10–12%.",
+       "hint": "Efek ke rasa: gula dan asam laktat terkunci di permukaan biji."
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang. Roast gelap akan menutup kelembutan asam laktat dan aroma bunga.",
+       "hint": "Efek ke rasa: gula lendir membentuk kesan maple atau sirup gula aren."
+      },
+      {
+       "text": "Di cangkir: Elder flower di aroma, persik matang di rasa, maple di aftertaste, tekstur creamy.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Data dan artinya",
+     "items": [
+      {
+       "text": "Rancabali adalah kecamatan di Kabupaten Bandung, satu kawasan dengan Ciwidey, Situ Patenggang, dan hamparan kebun teh.",
+       "hint": ""
+      },
+      {
+       "text": "Iklimnya sejuk, jadi buah kopi matang pelan dan gulanya terbentuk dengan baik.",
+       "hint": ""
+      },
+      {
+       "text": "Line S dan Kartika sama-sama varietas tahan karat yang umum di Jawa Barat.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Ketinggian kebun Rancabali.",
+       "hint": ""
+      },
+      {
+       "text": "Apakah pakai kultur bakteri tambahan atau fermentasi spontan.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 280
+ },
+ {
+  "id": "b_rnit",
+  "kind": "bean",
+  "group": "Flight 1: Origin dan proses klasik",
+  "title": "Rancabali Nitro Natural",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Anggur hitam (blackcurrant), jeruk sunkist, belimbing"
+    },
+    {
+     "label": "Karakter",
+     "value": "Buah segar dan juicy (berry, jeruk, apel)"
+    },
+    {
+     "label": "Asal",
+     "value": "Rancabali, Jawa Barat"
+    },
+    {
+     "label": "Proses",
+     "value": "Nitro Natural"
+    },
+    {
+     "label": "Varietas",
+     "value": "Mix Variety"
+    },
+    {
+     "label": "Acidity",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Terang dan juicy: jeruk sunkist dan anggur hitam. Segar banget kalau pakai es.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Terang dan juicy, rasa buahnya tetap hidup saat dingin.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Tanpa oksigen, jamur dan bakteri asam asetat (penyebab rasa cuka dan apek) tertekan. Ragi dan sebagian bakteri tetap bekerja, jadi fermentasi tetap berjalan tapi lebih terarah. Kontak lama dengan kulit dan daging buah memberi rasa buah yang intens dan asam yang lebih terang. Koreksi kecil dari catatan lama: bukan \"mikroba nggak bisa berkembang\", tapi mikroba yang butuh oksigen yang tertekan. Fermentasinya sendiri tetap jalan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Minta peserta langsung bolak-balik ke bean 3.",
+       "hint": ""
+      },
+      {
+       "text": "Blackcurrant: padanan lokal anggur hitam atau buah juwet.",
+       "hint": ""
+      },
+      {
+       "text": "Jeruk sunkist (asam sitrat, terang).",
+       "hint": ""
+      },
+      {
+       "text": "Belimbing (segar, sedikit tajam).",
+       "hint": ""
+      },
+      {
+       "text": "Kontras yang dicari: bean 3 lembut dan creamy, bean 4 terang dan juicy.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Rancabali, iklim sejuk yang sama dengan bean 3, dengan campuran varietas.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi ketat: Karena buah difermentasi dan dijemur utuh, satu buah cacat akan ikut sampai akhir. Sortasi natural harus lebih ketat dari washed atau honey.",
+       "hint": ""
+      },
+      {
+       "text": "Tanpa pulping: Buah utuh langsung masuk tangki, kulit dan daging tetap menempel.",
+       "hint": ""
+      },
+      {
+       "text": "Flush nitrogen: Gas nitrogen dialirkan ke tangki untuk mendorong oksigen keluar, lalu tangki ditutup.",
+       "hint": "Efek ke rasa: sejak menit pertama nggak ada oksigen, jadi jamur dan bakteri asam asetat (penyebab rasa cuka dan apek) nggak dapat kesempatan."
+      },
+      {
+       "text": "Fermentasi: Ragi dan bakteri alami bekerja pada gula di daging buah dan lendir. Kulit yang masih utuh menahan aroma buah di dalam. Durasi dan suhu perlu dikonfirmasi.",
+       "hint": "Efek ke rasa: terbentuk karakter blackcurrant, jeruk, dan belimbing."
+      },
+      {
+       "text": "Pengeringan natural: Buah utuh dijemur 3–5 minggu dan dibalik rutin. Kulit berubah dari merah jadi coklat kehitaman dan keriput.",
+       "hint": "Efek ke rasa: gula dan hasil fermentasi dari kulit dan daging buah meresap ke biji."
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan dalam bentuk buah kering. Saat hulling, kulit buah kering dan kulit tanduk dibuang sekaligus. Kulit buah kering ini disebut cascara, dan bisa diseduh jadi teh.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang supaya asam yang terang tetap hidup. Biji natural kaya gula cenderung lebih cepat berubah warna, jadi perlu hati-hati.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Blackcurrant, jeruk sunkist, belimbing, asam terang dan juicy.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa ini momen terpenting Flight 1",
+     "items": [
+      {
+       "text": "Origin sama dengan bean 3, jadi ini semacam eksperimen terkontrol: variabel tanah hampir sama, variabel tangan beda total. Perbedaan rasa yang besar membuktikan peran processor.",
+       "hint": ""
+      },
+      {
+       "text": "Catatan kejujuran: label bean 3 menyebut Line S dan Kartika, sementara bean 4 menyebut Mix Variety. Jadi perbedaannya \"hampir sepenuhnya\" proses, bukan 100%. Lebih aman bilang begitu ke peserta.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Apakah dua lot ini benar dari kebun atau petani yang sama.",
+       "hint": ""
+      },
+      {
+       "text": "Varietas apa saja di dalam Mix Variety.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 290
+ },
+ {
+  "id": "b_punt",
+  "kind": "bean",
+  "group": "Flight 1: Origin dan proses klasik",
+  "title": "Puntang Harum Natural",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Berry dan anggur, body tebal"
+    },
+    {
+     "label": "Karakter",
+     "value": "Buah gelap dan tropis (anggur, blackcurrant, melon)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Puntang–Haruman, Bandung, Jawa Barat"
+    },
+    {
+     "label": "Proses",
+     "value": "Natural Anaerob"
+    },
+    {
+     "label": "Varietas",
+     "value": "Mix Variety"
+    },
+    {
+     "label": "Acidity",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Body tebal, berisi di mulut. Rasa berry dan anggur yang manis.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Body tebal dan berisi, nyaman diminum panas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Selama buah utuh mengering, gula dan hasil fermentasi dari kulit dan daging buah meresap ke biji. Hasilnya body tebal dan manis yang \"berisi\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Fokus ke body. Ini salah satu yang paling tebal di meja.",
+       "hint": ""
+      },
+      {
+       "text": "Berry dan anggur.",
+       "hint": ""
+      },
+      {
+       "text": "Bandingkan dengan bean 4: sama-sama natural tanpa oksigen, tapi Rancabali Nitro lebih terang, Puntang lebih berat.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Lereng Gunung Puntang di Cimaung, Kabupaten Bandung, dengan campuran varietas. Ketinggian perlu dikonfirmasi.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi ketat: Petik merah dan sortasi ketat, karena buah akan difermentasi dan dijemur utuh.",
+       "hint": ""
+      },
+      {
+       "text": "Tanpa pulping: Buah utuh langsung masuk tangki.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi anaerob: Buah ditutup rapat di tangki dengan katup satu arah. Bedanya dengan nitro: oksigen dibuang pelan-pelan oleh CO2 hasil fermentasi sendiri, bukan disingkirkan sejak awal.",
+       "hint": "Efek ke rasa: fermentasi berjalan lebih alami, dan rasa buah berkembang ke arah berry dan anggur."
+      },
+      {
+       "text": "Pengeringan natural: Buah utuh dijemur 3–5 minggu, dibalik rutin.",
+       "hint": "Efek ke rasa: kontak panjang dengan kulit dan daging buah membuat body tebal dan manis yang \"berisi\"."
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai buah kering, lalu kulit buah dan kulit tanduk dikupas sekaligus.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang. Karakter buah gelap dan body tebal cukup tahan di rentang ini.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Body paling tebal di Flight 1, berry dan anggur.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Data dan artinya",
+     "items": [
+      {
+       "text": "Gunung Puntang ada di Kecamatan Cimaung, Kabupaten Bandung, masih satu kompleks dengan pegunungan Malabar.",
+       "hint": ""
+      },
+      {
+       "text": "Kawasan ini juga dikenal lewat reruntuhan Stasiun Radio Malabar era kolonial, yang dulu menghubungkan Hindia Belanda dengan Belanda.",
+       "hint": ""
+      },
+      {
+       "text": "Kopi Puntang sempat jadi sorotan di SCAA Expo 2016 di Amerika Serikat, dan sejak itu jadi salah satu nama besar kopi Jawa Barat.",
+       "hint": ""
+      },
+      {
+       "text": "\"Harum\" di nama produk merujuk ke Haruman.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Haruman merujuk ke kawasan mana. Ada Gunung Haruman di Garut, jadi pastikan apakah ini lot campuran dua lokasi atau nama kawasan di sekitar Puntang.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 300
+ },
+ {
+  "id": "b_mala",
+  "kind": "bean",
+  "group": "Flight 1: Origin dan proses klasik",
+  "title": "Malabar Tropical Fruity",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Melon dan markisa, tekstur sirupy"
+    },
+    {
+     "label": "Karakter",
+     "value": "Buah gelap dan tropis (anggur, blackcurrant, melon)"
+    },
+    {
+     "label": "Asal",
+     "value": "Malabar, Pangalengan, Jawa Barat"
+    },
+    {
+     "label": "Proses",
+     "value": "Anaerob Honey + Mix Fruit Fermentation"
+    },
+    {
+     "label": "Varietas",
+     "value": "Mix Variety"
+    },
+    {
+     "label": "Acidity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Tropis banget: melon dan markisa dengan tekstur sirupy. Difermentasi bersama buah asli, bukan perisa.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Rasa tropisnya eksplisit dan segar saat dingin.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Buah tambahan menyumbang gula, mikroba, dan senyawa aroma ke dalam fermentasi. Sebagian aroma itu terserap ke biji, sehingga karakter tropisnya jauh lebih \"eksplisit\" dari fermentasi biasa.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Melon dan passion fruit (markisa).",
+       "hint": ""
+      },
+      {
+       "text": "Tekstur sirupy.",
+       "hint": ""
+      },
+      {
+       "text": "Bandingkan dengan Puntang: sama-sama fruity, tapi Puntang berry-anggur yang \"gelap\", Malabar tropis yang \"terang\".",
+       "hint": ""
+      },
+      {
+       "text": "Posisinya sebagai penutup Flight 1: paling eksplisit, jembatan ke dunia eksperimen di Flight 2 dan 3.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Lereng Gunung Malabar, Pangalengan, dengan campuran varietas.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, flotasi, sortir manual.",
+       "hint": ""
+      },
+      {
+       "text": "Pulping: Kulit dan daging dikupas, lendir disisakan (dasar honey).",
+       "hint": ""
+      },
+      {
+       "text": "Persiapan buah pendamping: Buah pendamping dicuci, lalu dipotong atau dihancurkan supaya gula dan aromanya mudah keluar. Jenis dan bentuk buahnya perlu dikonfirmasi.",
+       "hint": ""
+      },
+      {
+       "text": "Co-fermentation anaerob: Gabah berlendir dan buah pendamping dimasukkan ke tangki tertutup bersama. Mikroba dari kulit buah ikut bekerja, dan gula buah jadi bahan bakar tambahan.",
+       "hint": "Efek ke rasa: senyawa aroma tropis terserap ke biji."
+      },
+      {
+       "text": "Pemisahan: Sebelum dijemur, buah pendamping biasanya dipisahkan dari gabah. Perlu dikonfirmasi apakah ada yang ikut dijemur.",
+       "hint": ""
+      },
+      {
+       "text": "Pengeringan honey: Dijemur bersama lendirnya 2–3 minggu, dibalik rutin.",
+       "hint": "Efek ke rasa: manis dari lendir memperkuat kesan sirupy."
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang, supaya aroma tropis yang mudah menguap tetap bertahan.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Melon dan markisa, tekstur sirupy, karakter tropis yang eksplisit.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Data dan artinya",
+     "items": [
+      {
+       "text": "Gunung Malabar di Pangalengan, Kabupaten Bandung, adalah kawasan perkebunan bersejarah. Nama K.A.R. Bosscha, administratur kebun teh Malabar di era kolonial, melekat di sini.",
+       "hint": ""
+      },
+      {
+       "text": "Jawa Barat (Priangan) adalah asal nama \"Java Preanger\", salah satu kopi Jawa yang paling tua dikenal pasar dunia.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Soal transparansi",
+     "items": [
+      {
+       "text": "Co-fermentation masih diperdebatkan di dunia specialty. Sebagian orang menganggapnya sah sebagai inovasi, sebagian menganggapnya mendekati \"infused\" karena rasa datang dari bahan luar. Kuncinya kejujuran: sebutkan terang-terangan bahwa ada buah yang ikut difermentasi.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Buah apa saja yang dipakai, dan dalam bentuk apa (utuh, potong, jus).",
+       "hint": ""
+      },
+      {
+       "text": "Apakah buahnya melon dan markisa. Kalau iya, siap-siap menjawab \"berarti rasanya dari buahnya dong?\" dengan jujur: sebagian iya, dan itu memang konsepnya.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 310
+ },
+ {
+  "id": "b_hyb",
+  "kind": "bean",
+  "group": "Seri Prau (filter)",
+  "title": "Hybrid Mosto Washed",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Melati, jeruk nipis, belimbing; finish bersih"
+    },
+    {
+     "label": "Karakter",
+     "value": "Floral dan jernih (melati, bunga, citrus)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Prau, Temanggung"
+    },
+    {
+     "label": "Proses",
+     "value": "Brew Yeast Oxigenium (label menulis Natural)"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "1 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Ringan dan wangi melati, finish-nya bersih.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Ringan dan wangi, paling jernih saat panas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Pencucian membuang lendir, jadi gula yang ikut ke biji lebih sedikit. Hasilnya body ringan dan rasa yang jernih. Aroma melati datang dari senyawa floral (seperti linalool) yang lebih mudah tertangkap ketika rasa lain nggak \"menutupi\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Melati di fragrance.",
+       "hint": ""
+      },
+      {
+       "text": "Jeruk nipis dan belimbing di rasa.",
+       "hint": ""
+      },
+      {
+       "text": "Body ringan, finish bersih.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Lereng Gunung Prau sisi Temanggung, 1.200–1.300 mdpl, varietas Line S dan Typica.",
+       "hint": "Efek ke rasa: ketinggian menengah memberi asam bawaan yang moderat."
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, flotasi, sortir manual.",
+       "hint": ""
+      },
+      {
+       "text": "Persiapan starter: Mosto dari batch sebelumnya disaring dan disiapkan, ragi Oxigenium diaktifkan.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi tahap buah (hipotesis \"hybrid\"): Buah utuh difermentasi singkat bersama mosto dan ragi.",
+       "hint": "Efek ke rasa: mikroba mulai membentuk aroma bunga dan citrus. Tahap ini yang kemungkinan membuat label menulis \"Natural\"."
+      },
+      {
+       "text": "Pulping: Buah dikupas, gabah berlendir dipisahkan.",
+       "hint": ""
+      },
+      {
+       "text": "Pencucian: Lendir dibilas dengan air bersih sampai gabah terasa kesat.",
+       "hint": "Efek ke rasa: body ringan dan finish bersih."
+      },
+      {
+       "text": "Pengeringan washed: Dijemur sekitar 1–2 minggu sampai kadar air 10–12%.",
+       "hint": ""
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang. Aroma melati mudah menguap dan cepat hilang kalau roast terlalu gelap.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Melati di fragrance, jeruk nipis dan belimbing di rasa, body ringan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Proses sebenarnya: washed, natural, atau hybrid seperti hipotesis di atas.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 320
+ },
+ {
+  "id": "b_hdf",
+  "kind": "bean",
+  "group": "Seri Prau (filter)",
+  "title": "Honey Double Fermentation",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Leci, mawar, manggis; menang di aroma"
+    },
+    {
+     "label": "Karakter",
+     "value": "Floral dan jernih (melati, bunga, citrus)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Prau, Temanggung"
+    },
+    {
+     "label": "Proses",
+     "value": "Brew Yeast Oxigenium (label menulis Natural)"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Wangi leci dan mawar. Cium dulu sebelum diminum.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Aromanya paling kuat saat panas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Fermentasi dua tahap memberi ragi waktu lebih panjang untuk menghasilkan senyawa aroma. Leci dan mawar sering muncul bersamaan karena memang berbagi senyawa aroma yang mirip (seperti geraniol dan rose oxide). Jadi kalau peserta menangkap satu, biasanya yang lain ikut.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Fokus ke aroma. Minta peserta mencium bubuk kering agak lama sebelum disiram.",
+       "hint": ""
+      },
+      {
+       "text": "Leci dan mawar harusnya jelas sejak fragrance.",
+       "hint": ""
+      },
+      {
+       "text": "Manggis biasanya muncul saat kopi mulai hangat, bukan panas. Minta peserta kembali ke cangkir ini di akhir.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Gunung Prau, 1.200–1.300 mdpl, Line S dan Typica.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, flotasi, sortir manual.",
+       "hint": ""
+      },
+      {
+       "text": "Aktivasi ragi: Ragi Oxigenium diaktifkan sebelum dipakai di tahap kedua.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi tahap 1: Kemungkinan buah utuh difermentasi di wadah tertutup untuk membangun rasa dasar.",
+       "hint": "Efek ke rasa: gula dan asam buah mulai berubah jadi fondasi rasa buah."
+      },
+      {
+       "text": "Pulping: Buah dikupas, lendir disisakan sebagai dasar honey.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi tahap 2 dengan ragi: Gabah berlendir diberi ragi. Enzim ragi melepaskan senyawa bunga yang tadinya \"terkunci\" di dalam buah.",
+       "hint": "Efek ke rasa: leci dan mawar di aroma."
+      },
+      {
+       "text": "Pengeringan honey: Dijemur bersama lendirnya 2–3 minggu, dibalik rutin.",
+       "hint": ""
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang, karena kekuatan kopi ini ada di aroma yang mudah hilang.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Leci dan mawar sejak fragrance, manggis saat kopi mulai hangat.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Proses sebenarnya honey atau natural.",
+       "hint": ""
+      },
+      {
+       "text": "Tahap mana yang pakai ragi, dan berapa lama tiap tahap.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 330
+ },
+ {
+  "id": "b_hsn",
+  "kind": "bean",
+  "group": "Seri Prau (filter)",
+  "title": "Prau HSN",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Raspberry dan jambu biji, juicy"
+    },
+    {
+     "label": "Karakter",
+     "value": "Buah segar dan juicy (berry, jeruk, apel)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Prau, Temanggung"
+    },
+    {
+     "label": "Proses",
+     "value": "Natural Experimental Brew Yeast Oxigenium"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Juicy: raspberry dan jambu biji, segar.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Juicy dan terang, enak jadi minuman dingin.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Senyawa aroma yang biasanya menguap tertahan di dalam wadah dan ikut terserap buah. Ditambah gula dari buah utuh, hasilnya rasa buah yang padat. Soal \"juicy\": kesan juicy muncul dari kombinasi asam yang segar dan manis yang cukup, sampai bikin air liur keluar. Itu yang membuat kopi terasa \"basah\" di mulut seperti jus.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Raspberry dan jambu biji (guava).",
+       "hint": ""
+      },
+      {
+       "text": "Tekstur juicy.",
+       "hint": ""
+      },
+      {
+       "text": "Bandingkan dengan bean 8: dari aroma-sentris ke rasa-sentris.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Gunung Prau, 1.200–1.300 mdpl, Line S dan Typica.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi ketat: Buah akan disegel dan dijemur utuh, jadi buah cacat harus dibuang sejak awal.",
+       "hint": ""
+      },
+      {
+       "text": "Aktivasi ragi: Ragi Oxigenium diaktifkan.",
+       "hint": ""
+      },
+      {
+       "text": "Inokulasi: Buah utuh dicampur ragi aktif sampai merata.",
+       "hint": ""
+      },
+      {
+       "text": "Penyegelan hermetik: Buah masuk wadah kedap udara total. Tanpa katup, gas dan aroma tertahan di dalam, sehingga tekanan harus diawasi. Jenis wadah perlu dikonfirmasi.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi tertutup: Ragi memakan gula di daging buah dalam ruang yang sepenuhnya tertutup.",
+       "hint": "Efek ke rasa: senyawa aroma yang biasanya menguap terserap kembali ke buah, membentuk raspberry dan jambu."
+      },
+      {
+       "text": "Pengeringan natural: Buah utuh dijemur 3–5 minggu, dibalik rutin.",
+       "hint": ""
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai buah kering, lalu kulit buah dan kulit tanduk dikupas sekaligus.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang, supaya kesan juicy dan asam segar tetap hidup.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Raspberry dan jambu biji, tekstur juicy seperti jus.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Wadahnya pakai katup atau benar-benar tertutup, dan berapa lama disegel.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 340
+ },
+ {
+  "id": "b_nmd",
+  "kind": "bean",
+  "group": "Seri Prau (filter)",
+  "title": "Natural Mosto Double Anaerob",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Apel merah, semangka, berry"
+    },
+    {
+     "label": "Karakter",
+     "value": "Buah segar dan juicy (berry, jeruk, apel)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Prau, Temanggung"
+    },
+    {
+     "label": "Proses",
+     "value": "Natural Experimental Brew Yeast Oxigenium"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Segar seperti jus semangka, ada apel merah dan berry.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Segar seperti jus, cocok dingin.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Rasa boozy muncul kalau alkohol dan asam asetat menumpuk karena fermentasi kebablasan. Kalau suhu, durasi, dan dominasi ragi terkontrol, yang terbentuk justru ester buah yang segar. Jadi kompleksnya proses nggak otomatis berarti berat, yang menentukan adalah kontrolnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Apel merah, semangka, dan berry.",
+       "hint": ""
+      },
+      {
+       "text": "Semangka itu descriptor yang halus: segar, berair, manis tipis. Arahkan peserta ke kesan itu, bukan mencari rasa semangka yang kuat.",
+       "hint": ""
+      },
+      {
+       "text": "Ini sering mengejutkan, karena orang mengira proses serumit ini pasti menghasilkan rasa alkohol.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Gunung Prau, 1.200–1.300 mdpl, Line S dan Typica.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi ketat: Petik merah dan sortasi ketat untuk proses natural.",
+       "hint": ""
+      },
+      {
+       "text": "Persiapan starter: Mosto dari batch sebelumnya disiapkan, ragi Oxigenium diaktifkan.",
+       "hint": ""
+      },
+      {
+       "text": "Anaerob tahap 1: Buah utuh difermentasi di tangki tertutup.",
+       "hint": "Efek ke rasa: membangun dasar rasa buah."
+      },
+      {
+       "text": "Anaerob tahap 2: Mosto dan ragi ditambahkan, lalu tangki ditutup lagi.",
+       "hint": "Efek ke rasa: mikroba \"terlatih\" dari mosto dan ragi menambah lapisan ester buah seperti apel merah dan berry."
+      },
+      {
+       "text": "Kontrol ketat: pH, suhu, dan durasi dipantau supaya tiga lapis teknik ini nggak berujung rasa boozy.",
+       "hint": ""
+      },
+      {
+       "text": "Pengeringan natural: Buah utuh dijemur 3–5 minggu, dibalik rutin.",
+       "hint": ""
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai buah kering, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang, menjaga karakter segar.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Apel merah, semangka, dan berry, segar dan nggak berat.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Kalau \"Oxigenium\" berarti fermentasi dengan oksigen, bagaimana itu cocok dengan \"Double Anaerob\".",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 350
+ },
+ {
+  "id": "b_supe",
+  "kind": "bean",
+  "group": "Exotic: Temanggung",
+  "title": "Sumbing Supernova",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Fruit punch terang, manis bersih, finish crisp"
+    },
+    {
+     "label": "Karakter",
+     "value": "Floral dan jernih (melati, bunga, citrus)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Sumbing, Temanggung"
+    },
+    {
+     "label": "Ketinggian",
+     "value": "1.200–1.400"
+    },
+    {
+     "label": "Proses",
+     "value": "Wash Experimental Brew Yeast"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Kartika, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "1 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Bersih dan terang, rasa seperti es buah, finish segar.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Paling clean di kelas Exotic, jernih saat panas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Ragi tunggal memberi karakter buah yang fokus, sementara pencucian memberi kejernihan. Hasilnya rasa buah yang terang tanpa body berat.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Fruit punch yang terang. Padanan lokal: es buah atau sirup campur buah.",
+       "hint": ""
+      },
+      {
+       "text": "Manis yang bersih.",
+       "hint": ""
+      },
+      {
+       "text": "Finish crisp, cepat hilang dan meninggalkan mulut bersih.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Lereng Gunung Sumbing, Temanggung, 1.200–1.400 mdpl, dengan Line S, Kartika, dan Typica.",
+       "hint": "Efek ke rasa: kebun sedikit lebih tinggi dari Prau, membantu kejernihan asam."
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, flotasi, sortir manual.",
+       "hint": ""
+      },
+      {
+       "text": "Aktivasi ragi: Satu strain ragi diaktifkan.",
+       "hint": ""
+      },
+      {
+       "text": "Pulping: Kulit dan daging dikupas, gabah berlendir masuk bak atau tangki fermentasi.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi dengan satu ragi: Ragi tunggal memakan gula lendir dan menguraikannya.",
+       "hint": "Efek ke rasa: karakter buah yang fokus, seperti fruit punch terang."
+      },
+      {
+       "text": "Pencucian: Lendir dibilas bersih.",
+       "hint": "Efek ke rasa: rasa jernih, manis bersih, finish crisp."
+      },
+      {
+       "text": "Pengeringan washed: Dijemur 1–2 minggu sampai kadar air 10–12%.",
+       "hint": ""
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang, menjaga keterangan rasa buah.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Fruit punch terang, manis bersih, finish renyah.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Nama strain ragi yang dipakai.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 360
+ },
+ {
+  "id": "b_kinv",
+  "kind": "bean",
+  "group": "Exotic: Temanggung",
+  "title": "Prau Kinva",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Melati, apel, delima, berry, persik di akhir"
+    },
+    {
+     "label": "Karakter",
+     "value": "Floral dan jernih (melati, bunga, citrus)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Prau, Temanggung"
+    },
+    {
+     "label": "Ketinggian",
+     "value": "1.200–1.300"
+    },
+    {
+     "label": "Proses",
+     "value": "Wash Experimental Triple Yeast Combination"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Kartika, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Ramai tapi bersih: melati, apel, delima, dan persik di akhir.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Lapisan rasanya ramai tapi bersih, jelas saat panas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Tiap strain ragi punya \"spesialisasi\": ada yang kuat menghasilkan ester buah, ada yang kuat di aroma bunga, ada yang lebih efisien memakan gula. Kombinasi tiga strain menghasilkan lapisan rasa yang lebih banyak, mirip orkestra dibanding solo.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Bandingkan langsung dengan Supernova.",
+       "hint": ""
+      },
+      {
+       "text": "Kinva lebih \"ramai\": melati, apel, delima, berry, lalu sedikit persik di akhir.",
+       "hint": ""
+      },
+      {
+       "text": "Catatan jujur: gunungnya juga beda (Sumbing vs Prau), jadi nggak semua perbedaan datang dari jumlah ragi.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Gunung Prau, 1.200–1.300 mdpl, Line S, Kartika, dan Typica.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, flotasi, sortir manual.",
+       "hint": ""
+      },
+      {
+       "text": "Aktivasi tiga ragi: Tiga strain ragi diaktifkan. Perlu dikonfirmasi apakah dimasukkan bersamaan atau bertahap.",
+       "hint": ""
+      },
+      {
+       "text": "Pulping: Kulit dan daging dikupas, gabah berlendir masuk tangki.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi triple yeast: Tiga strain bekerja bersama, masing-masing dengan \"spesialisasi\" senyawa aroma berbeda.",
+       "hint": "Efek ke rasa: lapisan melati, apel, delima, berry, dan persik."
+      },
+      {
+       "text": "Pencucian: Lendir dibilas bersih.",
+       "hint": "Efek ke rasa: kompleksitas tetap terbaca jelas karena body ringan."
+      },
+      {
+       "text": "Pengeringan washed: Dijemur 1–2 minggu.",
+       "hint": ""
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang, supaya lapisan aroma nggak saling tertutup.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Lebih \"ramai\" dari Supernova: melati di depan, persik di akhir.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Tiga strain apa saja yang dipakai, dan apakah dimasukkan bersamaan atau bertahap.",
+       "hint": ""
+      },
+      {
+       "text": "Arti nama Kinva menurut processor.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 370
+ },
+ {
+  "id": "b_amri",
+  "kind": "bean",
+  "group": "Exotic: Temanggung",
+  "title": "Sindoro Amrita",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Permen kapas, bunga putih, fruit punch"
+    },
+    {
+     "label": "Karakter",
+     "value": "Manis permen (permen kapas, stroberi)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Sindoro, Temanggung"
+    },
+    {
+     "label": "Ketinggian",
+     "value": "1.200–1.400"
+    },
+    {
+     "label": "Proses",
+     "value": "Honey Experimental Triple Yeast Combination"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Kartika, Ateng Super"
+    },
+    {
+     "label": "Acidity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Sangat cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Rasanya seperti jajanan pasar malam: permen kapas, bunga putih, fruit punch.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Permen kapas makin jelas saat mendingin, tetap manis saat es.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Lendir yang manis jadi \"makanan\" berlimpah untuk tiga strain ragi, dan sisa gulanya ikut kering bersama biji. Saat roasting, gula membentuk senyawa seperti furaneol dan maltol yang memberi kesan karamel dan permen kapas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Cotton candy (permen kapas), makin jelas saat kopi mendingin.",
+       "hint": ""
+      },
+      {
+       "text": "Bunga putih.",
+       "hint": ""
+      },
+      {
+       "text": "Fruit punch.",
+       "hint": ""
+      },
+      {
+       "text": "Minta peserta kembali ke cangkir ini di akhir flight.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Lereng Gunung Sindoro, Temanggung, 1.200–1.400 mdpl, dengan Line S, Kartika, dan Ateng Super.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi: Petik merah, flotasi, sortir manual.",
+       "hint": ""
+      },
+      {
+       "text": "Aktivasi tiga ragi: Tiga strain ragi diaktifkan.",
+       "hint": ""
+      },
+      {
+       "text": "Pulping: Kulit dan daging dikupas, lendir disisakan tebal sebagai dasar honey.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi triple yeast: Tiga strain memakan gula lendir yang berlimpah.",
+       "hint": "Efek ke rasa: aroma bunga putih dan fruit punch."
+      },
+      {
+       "text": "Pengeringan honey tanpa dicuci: Gabah dijemur bersama lendirnya 2–3 minggu, dibalik rutin.",
+       "hint": "Efek ke rasa: sisa gula lendir ikut mengering di permukaan biji."
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai gabah, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Gula lendir membentuk senyawa seperti furaneol dan maltol.",
+       "hint": "Efek ke rasa: kesan karamel dan permen kapas."
+      },
+      {
+       "text": "Di cangkir: Permen kapas yang makin jelas saat mendingin, bunga putih, fruit punch.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Data dan artinya",
+     "items": [
+      {
+       "text": "Satu-satunya kopi dari Sindoro di line up.",
+       "hint": ""
+      },
+      {
+       "text": "Satu-satunya yang memakai Ateng Super, varietas yang lebih banyak ditanam di Aceh dan Sumatra Utara. Keberadaannya di Sindoro menarik untuk ditanyakan.",
+       "hint": ""
+      },
+      {
+       "text": "Amrita dalam mitologi Hindu adalah minuman keabadian yang diperebutkan dewa dan asura saat pengadukan lautan susu.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Asal bibit Ateng Super di Sindoro.",
+       "hint": ""
+      },
+      {
+       "text": "Apakah tiga strain ragi sama dengan yang dipakai Kinva.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 380
+ },
+ {
+  "id": "b_rasa",
+  "kind": "bean",
+  "group": "Exotic: Temanggung",
+  "title": "Prau Rasayana",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Permen stroberi, bunga putih, fruit punch; juicy"
+    },
+    {
+     "label": "Karakter",
+     "value": "Manis permen (permen kapas, stroberi)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Prau, Temanggung"
+    },
+    {
+     "label": "Ketinggian",
+     "value": "1.200–1.300"
+    },
+    {
+     "label": "Proses",
+     "value": "Natural Experimental Brew Yeast Oxigenium"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Manis seperti permen buah, tebal dan juicy. Versi manis-tebal dari seri Prau.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Tebal dan manis seperti permen buah, enak dingin.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Buah utuh memberi body dan manis, ragi memberi aroma seperti permen. Kombinasi keduanya menghasilkan kesan \"permen buah\", bukan buah segar.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Permen stroberi, bunga putih, fruit punch.",
+       "hint": ""
+      },
+      {
+       "text": "Tekstur juicy.",
+       "hint": ""
+      },
+      {
+       "text": "Bandingkan dengan Kinva (gunung sama, washed): Rasayana jauh lebih tebal dan manis.",
+       "hint": ""
+      },
+      {
+       "text": "Lalu simpan kesan ini, karena Kosma adalah \"saudara\" terdekatnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Gunung Prau, 1.200–1.300 mdpl, Line S dan Typica.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi ketat: Sortasi ketat karena buah difermentasi dan dijemur utuh.",
+       "hint": ""
+      },
+      {
+       "text": "Aktivasi ragi: Ragi Oxigenium diaktifkan.",
+       "hint": ""
+      },
+      {
+       "text": "Inokulasi buah utuh: Buah utuh dicampur ragi aktif secara merata.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi: Ragi bekerja pada gula daging buah dan lendir, sementara kulit masih utuh.",
+       "hint": "Efek ke rasa: aroma seperti permen buah, bukan buah segar."
+      },
+      {
+       "text": "Pengeringan natural: Buah utuh dijemur 3–5 minggu, dibalik rutin.",
+       "hint": "Efek ke rasa: body tebal dan manis dari kontak panjang dengan buah."
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai buah kering, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang, perhatikan biji kaya gula yang cepat berubah warna.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Permen stroberi, bunga putih, fruit punch, juicy dan tebal.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Apa beda ragi Oxigenium di Rasayana dengan yang dipakai di seri Prau Flight 2.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 390
+ },
+ {
+  "id": "b_kosm",
+  "kind": "bean",
+  "group": "Exotic: Temanggung",
+  "title": "Prau Kosma",
+  "body": {
+   "info": [
+    {
+     "label": "Rasa",
+     "value": "Blackcurrant, berry campur, delima; sensasi dingin seperti mint di finish"
+    },
+    {
+     "label": "Karakter",
+     "value": "Buah gelap dan tropis (anggur, blackcurrant, melon)"
+    },
+    {
+     "label": "Asal",
+     "value": "Gunung Prau, Temanggung"
+    },
+    {
+     "label": "Ketinggian",
+     "value": "1.200–1.300"
+    },
+    {
+     "label": "Proses",
+     "value": "Natural Experimental (Oxigenium & Mosto)"
+    },
+    {
+     "label": "Varietas",
+     "value": "Line S, Typica"
+    },
+    {
+     "label": "Acidity",
+     "value": "3 dari 5"
+    },
+    {
+     "label": "Sweetness",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Body",
+     "value": "5 dari 5"
+    },
+    {
+     "label": "Clarity",
+     "value": "2 dari 5"
+    },
+    {
+     "label": "Fruity",
+     "value": "4 dari 5"
+    },
+    {
+     "label": "Panas",
+     "value": "Cocok"
+    },
+    {
+     "label": "Es",
+     "value": "Sangat cocok"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalimat untuk tamu",
+     "items": [
+      {
+       "text": "Buah gelap dan berry, ada sensasi dingin seperti permen mint di akhir.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa panas atau es",
+     "items": [
+      {
+       "text": "Buah gelap dan sensasi mint di finish terasa segar saat dingin.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa rasanya begitu",
+     "items": [
+      {
+       "text": "Mosto membawa mikroba dan senyawa rasa dari batch sebelumnya, sehingga fermentasi lebih intens dan karakter buah bergeser ke arah buah gelap (blackcurrant, berry, delima). Soal sensasi mint: ini descriptor untuk kesan \"dingin\" di finish, bukan berarti ada mentol. Kesan ini muncul dari kombinasi senyawa aroma yang tertangkap di akhir, dan nggak semua orang peka terhadapnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Yang dicari saat mencicip",
+     "items": [
+      {
+       "text": "Blackcurrant, berry campur, delima.",
+       "hint": ""
+      },
+      {
+       "text": "Paling khas: sensasi permen mint di finish.",
+       "hint": ""
+      },
+      {
+       "text": "Minta peserta menelan, lalu diam 5–10 detik. Mint-nya muncul di akhir.",
+       "hint": ""
+      },
+      {
+       "text": "Bandingkan dengan Rasayana untuk menunjukkan efek mosto.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perjalanan dari kebun ke cangkir",
+     "items": [
+      {
+       "text": "Kebun: Gunung Prau, 1.200–1.300 mdpl, Line S dan Typica. Sama persis dengan Rasayana.",
+       "hint": ""
+      },
+      {
+       "text": "Panen dan sortasi ketat: Sortasi ketat untuk proses natural.",
+       "hint": ""
+      },
+      {
+       "text": "Persiapan starter ganda: Ragi Oxigenium diaktifkan dan mosto dari batch sebelumnya disiapkan.",
+       "hint": ""
+      },
+      {
+       "text": "Inokulasi buah utuh: Buah utuh dicampur ragi dan mosto sekaligus.",
+       "hint": ""
+      },
+      {
+       "text": "Fermentasi: Ragi dan mikroba dari mosto bekerja bersama.",
+       "hint": "Efek ke rasa: karakter buah bergeser ke arah buah gelap seperti blackcurrant, berry, dan delima."
+      },
+      {
+       "text": "Pengeringan natural: Buah utuh dijemur 3–5 minggu, dibalik rutin.",
+       "hint": ""
+      },
+      {
+       "text": "Istirahat dan hulling: Disimpan sebagai buah kering, lalu dikupas dan disortir.",
+       "hint": ""
+      },
+      {
+       "text": "Roasting: Terang sampai sedang.",
+       "hint": ""
+      },
+      {
+       "text": "Di cangkir: Blackcurrant, berry campur, delima, dan sensasi dingin seperti mint di finish.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Perlu dipastikan ke pemasok",
+     "items": [
+      {
+       "text": "Pastikan nggak ada bahan tambahan (misalnya daun mint atau rempah) di fermentasi. Karena Malabar di Flight 1 memakai co-fermentation, peserta kritis pasti bertanya.",
+       "hint": ""
+      },
+      {
+       "text": "Arti nama Kosma menurut processor.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 400
+ },
+ {
+  "id": "k_pilih",
+  "kind": "learn",
+  "group": "Melayani tamu",
+  "title": "Bantu tamu memilih beans",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Kalau tamu suka",
+     "items": [
+      {
+       "text": "Teh, kopi Ethiopia, rasa ringan dan wangi: Hybrid Mosto Washed",
+       "hint": "Pilihan lain: Sumbing Supernova, Prau Kinva. Washed, body ringan, floral dan citrus yang jernih"
+      },
+      {
+       "text": "Aroma bunga dan parfum (leci, mawar): Honey Double Fermentation",
+       "hint": "Pilihan lain: Prau Kinva, Star Blend. Ragi melepas senyawa bunga; kopi yang menang di aroma"
+      },
+      {
+       "text": "Kopi manis yang gampang dinikmati: Kawi Honey Anaerob",
+       "hint": "Pilihan lain: Rancabali Lactic Honey. Honey memberi manis gula merah dan asam lembut"
+      },
+      {
+       "text": "Tekstur lembut seperti susu atau yogurt: Rancabali Lactic Honey",
+       "hint": "Pilihan lain: Kawi Honey Anaerob. Asam laktat membuat mouthfeel creamy"
+      },
+      {
+       "text": "Buah segar, jus, asam yang hidup: Prau HSN",
+       "hint": "Pilihan lain: Rancabali Nitro Natural, Natural Mosto Double Anaerob. Natural dalam wadah tertutup, juicy dan terang"
+      },
+      {
+       "text": "Dessert dan permen: Sindoro Amrita",
+       "hint": "Pilihan lain: Prau Rasayana. Gula lendir atau buah ditambah ragi menghasilkan kesan permen"
+      },
+      {
+       "text": "Kopi berat dan \"berisi\", seperti wine: Puntang Harum Natural",
+       "hint": "Pilihan lain: Prau Kosma, Prau Rasayana. Natural anaerob, body tebal, buah gelap"
+      },
+      {
+       "text": "Sesuatu yang eksotis dan mengejutkan: Malabar Tropical Fruity",
+       "hint": "Pilihan lain: Prau Kosma. Co-fermentation tropis, dan mint di finish Kosma"
+      },
+      {
+       "text": "Biasa minum kopi susu atau gula aren (pemula): Kawi Honey Anaerob",
+       "hint": "Pilihan lain: Sindoro Amrita, Puntang Harum Natural. Manis dan body cukup, asamnya nggak mengagetkan"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 410
+ },
+ {
+  "id": "k_faq",
+  "kind": "learn",
+  "group": "Melayani tamu",
+  "title": "Pertanyaan yang sering muncul",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Rasa buahnya dari perisa ya?",
+     "items": [
+      {
+       "text": "Bukan. Rasa buah datang dari senyawa alami hasil fermentasi dan roasting. Satu-satunya yang melibatkan bahan luar adalah Malabar, dan itu buah asli yang ikut difermentasi, bukan perisa. Kejujuran soal ini justru membangun kepercayaan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kopi fermentasi ada alkoholnya?",
+     "items": [
+      {
+       "text": "Fermentasi memang menghasilkan sedikit alkohol, tapi sebagian besar hilang saat penjemuran berminggu-minggu dan roasting di suhu di atas 200°C. Kopi yang diseduh praktis bebas alkohol.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kok saya nggak nemu rasa leci?",
+     "items": [
+      {
+       "text": "Tasting notes adalah petunjuk arah, bukan kunci jawaban. Kepekaan dan memori rasa tiap orang berbeda. Tanyakan balik: \"Kalau menurut kamu, rasanya mirip apa?\" Jawaban customer sering lebih menarik dari label.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Apa itu specialty coffee?",
+     "items": [
+      {
+       "text": "Di sistem penilaian SCA yang lama, kopi disebut specialty kalau skornya minimal 80 dari 100 dan cacatnya sangat sedikit. SCA sekarang juga punya sistem baru bernama Coffee Value Assessment, tapi patokan 80 poin masih sering dipakai sebagai bahasa umum.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa kopi lokal harus dieksperimen, nggak dijual apa adanya?",
+     "items": [
+      {
+       "text": "Kebun di ketinggian menengah punya keasaman bawaan yang lebih moderat. Proses memberi lapisan rasa tambahan dan membuat kopi punya pembeda di pasar. Buat petani dan processor, nilai jualnya juga naik.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kenapa harganya lebih mahal dari kopi biasa?",
+     "items": [
+      {
+       "text": "Proses eksperimen butuh tenaga dan waktu lebih banyak, ragi dan peralatan tambahan, serta ada risiko satu batch gagal karena fermentasi kebablasan. Biaya dan risiko itu masuk ke harga.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kafeinnya beda-beda nggak?",
+     "items": [
+      {
+       "text": "Proses hampir nggak mengubah kadar kafein. Perbedaan kafein yang besar ada di jenis kopi: robusta kira-kira dua kali lipat arabika. Semua bean di line up ini arabika.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Aman buat lambung?",
+     "items": [
+      {
+       "text": "\"Acidity\" di cupping adalah istilah rasa (kesan segar), bukan ukuran keasaman yang langsung berdampak ke lambung. Tapi respons tiap orang berbeda, jadi jangan beri janji; sarankan customer dengan keluhan lambung untuk mencicipi sedikit saja.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Gimana nyeduhnya di rumah?",
+     "items": [
+      {
+       "text": "Titik awal aman untuk pour-over: rasio 1:15 sampai 1:16 (misalnya 15 g kopi untuk 225–240 ml air), suhu air 90–94°C. Untuk kopi natural yang body-nya tebal, rasio sedikit lebih encer biasanya lebih enak.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 420
+ },
+ {
+  "id": "m_l1-1",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Dari buah ke biji",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Kopi itu biji atau buah?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Kuat"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Kopi adalah biji di dalam buah yang disebut cherry. Dari luar ke dalam: kulit buah, daging buah (pulp), lendir (mucilage), kulit tanduk (parchment), kulit ari, lalu biji. Semua \"proses\" pada dasarnya menjawab dua hal: lapisan mana dilepas kapan, dan bagaimana airnya dikurangi. Cherry segar berair sekitar 60–65%, dan harus dikeringkan sampai sekitar 12%.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Rasa kopi dibentuk sejak dari buah sampai roasting, bukan cuma di roasting.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Sebagian aktivitas fermentasi terjadi di lendir sekitar biji. Seberapa jauh hasilnya masuk ke biji tidak sesederhana \"semua rasa pindah ke biji\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "\"Gula di dalam biji yang difermentasi.\"",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Minta head menunjukkan foto atau contoh cherry dan green bean, lalu sebutkan urutan lapisannya dari luar ke dalam.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Pedoman pascapanen Kementan (Permentan 52/2012) menyebut kadar air cherry 60–65%, lapisan buah, dan target kering maksimal 12,5%. Review ilmiah tentang fermentasi kopi (Ferreira 2023) memakai gambaran yang sama.",
+       "hint": ""
+      },
+      {
+       "text": "Permentan 52/2012",
+       "hint": "https://jdih.pertanian.go.id/sources/files/Lampiran_Pascapanen_Kopi.pdf"
+      },
+      {
+       "text": "Ferreira 2023",
+       "hint": "https://www.pubmed.gov/37254380/"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 430
+ },
+ {
+  "id": "m_l1-2",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Tiga pertanyaan untuk membaca label beans",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Ini prosesnya apa sih, kok namanya panjang?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sedang"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Nama proses di label biasanya menggabungkan beberapa hal yang berbeda. Pecah jadi tiga pertanyaan:",
+       "hint": ""
+      },
+      {
+       "text": "Bagian buah mana yang ikut dikeringkan bersama biji? (natural, washed, honey, wet-hulled)",
+       "hint": ""
+      },
+      {
+       "text": "Ada yang sengaja ditambahkan? (ragi atau bakteri, buah, gula, perisa)",
+       "hint": ""
+      },
+      {
+       "text": "Bagaimana oksigen dan airnya? (terbuka, tertutup, terendam)",
+       "hint": ""
+      },
+      {
+       "text": "Contoh: \"Natural Anaerobic Inoculated\" berarti buah utuh dikeringkan, fermentasi dengan oksigen dibatasi, dan ada kultur mikroba yang ditambahkan. Label itu belum bilang berapa lama, suhunya, atau jenis kulturnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Dari labelnya aku baca begini. Detail lengkapnya aku cek dulu ke supplier.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Satu istilah bisa dipakai berbeda oleh produsen berbeda.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "Menebak proses dari rasa di cangkir.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Ambil satu beans di line up, jawab tiga pertanyaan itu dari kartu proses beans-nya. Tandai mana yang \"belum diketahui\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Tiga pertanyaan ini kerangka kerja Kopi Parang, bukan standar resmi. Isinya selaras dengan laporan SCA 2026, yang memetakan praktik industri dan menandai banyak istilah yang dipakai longgar, dan dengan review Ferreira 2023 yang membedakan protokol menurut media fermentasi dan penggunaan starter.",
+       "hint": ""
+      },
+      {
+       "text": "Laporan SCA 2026",
+       "hint": "https://static1.squarespace.com/static/635bc3f95a682269ebfb7751/t/699dc315b8929b4475925e9f/1771946773802/WhatsInMyCoffee-Green+Coffee+Identity+19.01.2026+EN2_SECURED.pdf"
+      },
+      {
+       "text": "Ferreira 2023",
+       "hint": "https://www.pubmed.gov/37254380/"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 440
+ },
+ {
+  "id": "m_l1-3",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Washed, natural, honey, wet-hulled",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Bedanya washed sama natural apa?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Kuat untuk definisi"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Keempatnya menjawab satu pertanyaan: bagian buah mana yang masih menempel saat biji dikeringkan.",
+       "hint": ""
+      },
+      {
+       "text": "Washed: kulit dan daging buah dikupas, biji difermentasi untuk melepas lendir, dicuci, lalu dikeringkan. Pedoman Kementan: fermentasi 12–36 jam.",
+       "hint": ""
+      },
+      {
+       "text": "Natural: buah utuh dijemur sampai kering, baru dikupas. Pedoman Kementan: 2–3 minggu, kadar air maksimal 12,5%.",
+       "hint": ""
+      },
+      {
+       "text": "Honey: kulit dan daging buah dikupas, sebagian lendir sengaja dibiarkan menempel saat dikeringkan. Bukan madu. Istilah warna (yellow, red, black) tidak seragam antar produsen.",
+       "hint": ""
+      },
+      {
+       "text": "Wet-hulled (giling basah): kulit tanduk dikupas saat biji masih basah, lalu biji dikeringkan lagi sampai sekitar 12%. Kadar air saat dikupas disebut 30–40%, beda antar sumber dan wilayah.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Washed cenderung terasa bersih, natural cenderung fruity dan body-nya lebih tebal. Tapi itu kecenderungan, bukan aturan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Sumber pemerintah sendiri menyebut proses semi basah \"umumnya\" berkeasaman lebih rendah dan body lebih kuat. Kata \"umumnya\" itu penting.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "\"Honey itu dikasih madu.\" Atau \"wet-hulled sama dengan honey.\" Alur fisiknya berbeda.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Ambil tiga beans di line up dengan proses dasar berbeda, tulis dalam satu kalimat apa yang menempel pada biji saat dijemur.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Definisi dan angka dari Permentan 52/2012. Kecenderungan rasa washed dan natural masih pengetahuan umum, belum dicek ke sumber. Dokumen Kementan memakai istilah \"semi basah\" dan tidak memuat kata \"giling basah\", jadi angka kadar air wet-hulled memakai kisaran.",
+       "hint": ""
+      },
+      {
+       "text": "Permentan 52/2012",
+       "hint": "https://jdih.pertanian.go.id/sources/files/Lampiran_Pascapanen_Kopi.pdf"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 450
+ },
+ {
+  "id": "m_l1-4",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Fermentasi itu apa, dan wild lawan inoculated",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Kopi fermentasi itu kopi dikasih ragi ya?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Kuat untuk mekanisme, Sedang untuk efek rasa"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Fermentasi terjadi karena mikroba (ragi, bakteri asam laktat, dan lainnya) memakan gula di lendir dan daging buah, lalu menghasilkan asam, alkohol, gas CO₂, dan senyawa aroma. Di washed, tugas utama fermentasi adalah menguraikan lendir. Ada dua jalur:",
+       "hint": ""
+      },
+      {
+       "text": "Wild: tidak ada kultur yang sengaja ditambahkan. Mikroba asli yang bekerja. \"Wild\" bukan berarti dibiarkan: waktu, suhu, wadah, dan kebersihan tetap diatur.",
+       "hint": ""
+      },
+      {
+       "text": "Inoculated: kultur terpilih (misalnya ragi atau bakteri) sengaja ditambahkan untuk mengarahkan fermentasi.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Beans ini memakai kultur yang ditambahkan produsen untuk mengarahkan fermentasinya. Itu informasi, bukan aib.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Efek ke rasa bergantung strain, dosis, suhu, dan mikroba asli yang tetap ada. Satu studi Kolombia 2025 menemukan kopi inoculated mengungguli yang spontan di semua atribut sensori, tapi itu satu varietas, dan perlakuan inoculated-nya juga ditambah natural flavors menurut ringkasan penelitinya. Jangan diterapkan ke semua beans.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "\"Fermentasi pasti bikin kopi lebih enak\" atau \"ragi itu bahan buatan\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Di catatan beans kita, cari dua beans yang prosesnya menyebut ragi atau mosto. Jelaskan ke rekan dengan kata sendiri apa bedanya dengan beans tanpa itu.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Peran ragi dalam menguraikan lendir: Elhalis dkk. 2021. Pedoman Kementan menyebut fungsi fermentasi menguraikan lendir. Definisi wild dan inoculated mengikuti laporan SCA 2026, yang menyebut Saccharomyces dan Lactobacillus plantarum paling sering dipakai. Studi efek rasa: Madrid-Restrepo dkk. 2025.",
+       "hint": ""
+      },
+      {
+       "text": "Elhalis 2021",
+       "hint": "https://www.frontiersin.org/articles/10.3389/fmicb.2021.713969/full"
+      },
+      {
+       "text": "Laporan SCA 2026",
+       "hint": "https://static1.squarespace.com/static/635bc3f95a682269ebfb7751/t/699dc315b8929b4475925e9f/1771946773802/WhatsInMyCoffee-Green+Coffee+Identity+19.01.2026+EN2_SECURED.pdf"
+      },
+      {
+       "text": "Madrid-Restrepo 2025",
+       "hint": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12817937/"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 460
+ },
+ {
+  "id": "m_l1-5",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Anaerobic itu kondisi oksigen, bukan metode",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Anaerobic itu proses apa? Lebih enak ya?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sedang"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Anaerobic menjelaskan kondisi oksigen saat fermentasi: dibatasi, biasanya di wadah tertutup. Ia tidak menggantikan natural atau washed. Ada natural anaerobic, ada washed anaerobic. Wadah tertutup juga belum tentu bebas oksigen: oksigen awal masih ada di ruang kosong dan di sela buah. Airlock hanya melepas gas keluar dan menahan udara luar masuk, bukan alat yang membuang semua oksigen.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Anaerobic artinya oksigen dibatasi saat fermentasi. Rasanya bisa berbeda, dan itu yang kita cicip.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Istilah seperti carbonic maceration berasal dari dunia wine, dan di kopi dipakai longgar. Label saja tidak cukup untuk tahu protokolnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "\"Anaerobic pasti lebih enak\" atau \"pasti lebih asam\".",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Ambil satu beans anaerobic di line up. Tulis dua hal yang diketahui dari produsen dan dua hal yang belum diketahui (durasi, suhu, apakah CO₂ diinjeksi).",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Definisi kondisi oksigen konsisten di literatur. Efek rasanya tidak terbukti pasti. Di studi Cenicafé 2025 (Peñuela-Martínez dkk.), kualitas sensori tidak berbeda signifikan antara tangki terbuka dan tertutup (skor 80,75–85,00). Tangki tertutup unggul di indeks gabungan yang menghitung kesehatan biji dan viabilitas embrio untuk fermentasi di bawah 96 jam. Studi itu memakai satu varietas (Castillo), suhu terkontrol 20 °C, serta buah utuh dan kopi depulped, jadi tidak otomatis berlaku untuk natural di Indonesia. Laporan SCA 2026 menambahkan bahwa teknik yang dipasarkan sebagai carbonic maceration, thermal shock, must recirculation, dan inoculated tidak selalu menjadi penyebab rasa yang menonjol.",
+       "hint": ""
+      },
+      {
+       "text": "Peñuela-Martínez 2025",
+       "hint": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12427761/"
+      },
+      {
+       "text": "Laporan SCA 2026",
+       "hint": "https://static1.squarespace.com/static/635bc3f95a682269ebfb7751/t/699dc315b8929b4475925e9f/1771946773802/WhatsInMyCoffee-Green+Coffee+Identity+19.01.2026+EN2_SECURED.pdf"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 470
+ },
+ {
+  "id": "m_l1-6",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Yang ditambahkan: co-ferment, infused, flavored",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Ini rasa buahnya dari perisa ya?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sedang"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Kalau ada bahan yang ditambahkan, ada empat kategori dalam peta industri SCA:",
+       "hint": ""
+      },
+      {
+       "text": "Co-fermented: buah, pulp, atau jus ditambahkan ke fermentasi.",
+       "hint": ""
+      },
+      {
+       "text": "Supplemented: sumber gula (tebu, sukrosa, glukosa) ditambahkan.",
+       "hint": ""
+      },
+      {
+       "text": "Infused: perisa food-grade ditambahkan saat fermentasi.",
+       "hint": ""
+      },
+      {
+       "text": "Flavored: perisa ditambahkan di akhir, saat drying atau setelah hulling.",
+       "hint": ""
+      },
+      {
+       "text": "Batas antara infused dan flavored belum tegas, bahkan di laporan SCA sendiri. Yang pasti penting: staf harus tahu apa yang ditambahkan menurut produsen, dan jujur kalau tidak tahu.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Menurut info produsen, beans ini tidak memakai perisa. Kami tidak menguji di lab, jadi itu berdasarkan keterangan mereka. Atau, untuk yang memakai buah: Buah ikut difermentasi, produsen menyebutnya co-fermented.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Menambah buah tidak menjamin rasa buah itu muncul di cangkir, dan rasa buah bisa muncul tanpa ada buah yang ditambahkan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "\"Pasti alami, tidak ada perisa\" kalau kita hanya mengandalkan label.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Cek beans yang memakai buah di line up. Tulis kalimat jawaban ke tamu dengan kata sendiri, lalu minta rekan menilai: apakah ada yang melebihi info produsen?",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Empat kategori ini peta praktik industri dari wawancara SCA, bukan standar wajib untuk semua produsen. Laporan itu juga mencatat banyak kopi dipasarkan dengan nama proses yang tidak menjelaskan apa yang sebenarnya dilakukan. Ini kartu dengan satu sumber utama. Sumber kedua (regulasi pelabelan Indonesia atau penjelasan dari supplier kita) belum ada.",
+       "hint": ""
+      },
+      {
+       "text": "Laporan SCA 2026",
+       "hint": "https://static1.squarespace.com/static/635bc3f95a682269ebfb7751/t/699dc315b8929b4475925e9f/1771946773802/WhatsInMyCoffee-Green+Coffee+Identity+19.01.2026+EN2_SECURED.pdf"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 480
+ },
+ {
+  "id": "m_l1-7",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Asam: pH, rasa asam, dan jenis asam",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Kopi ini asam ya? Ini asam apa?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sedang sampai Kuat"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "\"Asam\" di kopi mencakup tiga hal berbeda:",
+       "hint": ""
+      },
+      {
+       "text": "pH: seberapa asam larutannya secara kimia.",
+       "hint": ""
+      },
+      {
+       "text": "Titratable acidity (TA): total asam yang ada di seduhan.",
+       "hint": ""
+      },
+      {
+       "text": "Rasa asam yang dirasakan (sourness, acidity di cupping).",
+       "hint": ""
+      },
+      {
+       "text": "Rasa asam lebih berkaitan dengan total asam (TA) daripada dengan pH. Dan menebak jenis asam dari lidah tidak terbukti bisa dilakukan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Kopi ini terasa segar dan cerah, acidity-nya medium. Itu deskripsi rasa yang jujur.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Soal lambung, jangan beri janji. Respons tiap orang berbeda.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "\"Ini malic acid, makanya rasa apel\" atau \"ini citric, makanya jeruk\". Studi sensori tidak mendukung klaim itu.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Cicip dua beans dan jelaskan acidity-nya dengan tiga kata sifat (misalnya cerah, lembut, tajam). Jangan sebut nama asamnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Temuan UC Davis: rasa asam yang dirasakan berkorelasi kuat dengan titratable acidity dan lemah dengan pH. Studi Rune dkk. 2023 (University of Southern Denmark): ambang rasa asam malic, acetic, dan lactic ada di atas konsentrasinya di kopi seduh, dan para ahli pun tidak bisa mengenali jenis asam, bahkan setelah asamnya ditambahkan. Santanatoglia dkk. 2024 menemukan konsentrasi asam organik bisa memprediksi perceived acidity pada specialty coffee. Ketiganya konsisten jika dibaca bersama: total asam memengaruhi rasa asam, tapi lidah tidak bisa menunjuk satu jenis asam. Kutipan Rune dan Santanatoglia berasal dari ringkasan dan abstrak, bukan dari membaca paper penuh.",
+       "hint": ""
+      },
+      {
+       "text": "UC Davis Coffee Center",
+       "hint": "https://coffeecenter.ucdavis.edu/news/grounds-discovery"
+      },
+      {
+       "text": "Ringkasan SDU (Rune 2023)",
+       "hint": "https://www.sdu.dk/en/om-sdu/fakulteterne/teknik/nyt_fra_det_tekniske_fakultet/forskere-punkterer-myte-om-kaffe"
+      },
+      {
+       "text": "Santanatoglia 2024",
+       "hint": "https://pubblicazioni.unicam.it/handle/11581/482223"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 490
+ },
+ {
+  "id": "m_l1-8",
+  "kind": "learn",
+  "group": "Level 1: dasar",
+  "title": "Rasa itu observasi, label itu hipotesis",
+  "body": {
+   "info": [
+    {
+     "label": "Tamu bertanya",
+     "value": "Kok saya nggak nemu rasa leci?"
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Kuat sebagai praktik, Sedang sebagai bukti"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Informasi proses dan tasting notes di label adalah petunjuk arah. Yang kamu cicip di cangkir adalah datanya. Kalau tujuan cupping adalah menguji persepsi, cicip dulu tanpa tahu prosesnya (blind), tulis catatan, baru buka labelnya. Tulis apa yang benar-benar kamu temukan, jangan memaksa notes dari label.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Notes itu arah, bukan kunci jawaban. Menurut kamu rasanya mirip apa?",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Memori rasa tiap orang berbeda. Perbedaan jawaban bukan salah.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Jangan bilang",
+     "items": [
+      {
+       "text": "\"Seharusnya kamu bisa rasa leci.\"",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Coba sendiri",
+     "items": [
+      {
+       "text": "Di Ngulik (di kartu beans), cicip dua beans blind, tulis tiga kata, lalu buka labelnya dan bandingkan. Tidak ada skor benar atau salah.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Memakai informasi proses sebagai hipotesis awal dan cupping blind adalah praktik standar cupping (belum dicek ke protokol SCA). Bukti bahwa label proses memprediksi rasa lemah: studi Cenicafé 2025 menemukan sensori tidak berbeda signifikan antar perlakuan oksigen, dan laporan SCA mencatat nama proses sering tidak menjelaskan apa yang sebenarnya dilakukan. Kartu ini hanya punya dasar praktik, belum ada sumber peer-reviewed khusus soal blind cupping yang kita baca.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 500
+ },
+ {
+  "id": "m_anaerobic",
+  "kind": "learn",
+  "group": "Level 2: proses",
+  "title": "Anaerobic: satu kata, banyak cara",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"anaerobic itu apa?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Bukti kuat"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Anaerobic menjelaskan kondisi oksigen di tangki, bukan satu resep.",
+       "hint": ""
+      },
+      {
+       "text": "Ada empat kondisi yang berguna dibedakan. Aerobic: kopi terbuka dan kena udara. Semi-anaerobic: wadah terbuka, tapi mikroba menghabiskan oksigen di sela-sela biji. Anaerobic: wadah tertutup, oksigen sangat terbatas. Anoxic: tidak ada oksigen yang tersedia, istilah paling ketat. Di industri \"anaerobic\" sering dipakai longgar tanpa pengukuran oksigen.",
+       "hint": ""
+      },
+      {
+       "text": "Label \"anaerobic\" tidak memberi tahu apakah cherry difermentasi utuh atau sudah dikupas, apakah ditambah air, atau apakah pakai kultur.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Kopinya sempat difermentasi di tempat yang oksigennya dibatasi. Caranya beda-beda tiap produsen, jadi rasanya tidak bisa ditebak dari kata itu saja.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Wadah tertutup belum tentu tanpa oksigen. Sisa oksigen awal masih ada di ruang kosong dan sela biji.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Cenicafé 2025, Ozone Coffee, panduan belajar.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 510
+ },
+ {
+  "id": "m_siaf",
+  "kind": "learn",
+  "group": "Level 2: proses",
+  "title": "SIAF dan airlock",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"SIAF itu apa?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Bukti kuat"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "SIAF: tangki ditutup, lalu mikroba sendiri yang menghabiskan oksigen dan membuat CO₂. Airlock: katup satu arah untuk gas.",
+       "hint": ""
+      },
+      {
+       "text": "Dalam studi Cenicafé 2025, tangki SIAF adalah tangki hermetic dengan katup airlock. Mikroba memakai oksigen yang tersisa, lalu menghasilkan CO₂ dan senyawa lain. Lingkungan tangki berubah dan lebih mendukung khamir serta bakteri asam laktat.",
+       "hint": ""
+      },
+      {
+       "text": "Airlock hanya melepas gas keluar dan membatasi udara luar masuk lagi. Dia bukan pompa yang menyedot oksigen.",
+       "hint": ""
+      },
+      {
+       "text": "Hasil studi itu: semua sampel masuk kategori specialty, rata-rata 83,14 poin, dan skor cupping tidak berbeda nyata antar perlakuan. Keunggulan SIAF terlihat di mutu fisik dan kemampuan hidup biji.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Tangkinya ditutup, lalu mikroba di dalamnya yang menghabiskan oksigen dan membuat gas CO₂. Katup satu arah cuma buat membuang gas, bukan buat menyedot oksigen.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Studinya satu varietas (Castillo), satu lokasi di Kolombia, suhu ruang dijaga 20 °C. Jangan dijadikan aturan untuk semua kopi. Dan tidak semua produsen memakai airlock.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Peñuela-Martínez 2025 (dibaca langsung), Vale 2023 (abstrak), Ozone Coffee.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 520
+ },
+ {
+  "id": "m_carbonic",
+  "kind": "learn",
+  "group": "Level 2: proses",
+  "title": "Carbonic maceration",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"carbonic itu beda dari anaerobic?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sebagian"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Cherry utuh di tangki tertutup yang sengaja diisi CO₂ dari luar. Namanya dipinjam dari pembuatan wine.",
+       "hint": ""
+      },
+      {
+       "text": "Dalam arti ketat, CO₂ disuntik ke tangki. Bedanya dengan SIAF: di SIAF, CO₂ dibuat sendiri oleh mikroba. Di kopi, istilah ini dipakai longgar. Ada kopi berlabel carbonic maceration yang sudah dikupas sebelum masuk tangki, jadi label saja tidak cukup untuk tahu apa yang terjadi.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Carbonic itu salah satu jenis anaerobic. Tangkinya sengaja diisi gas CO₂ dari luar. Tapi di kopi istilahnya sering dipakai longgar, jadi paling tepat tanya langsung ke produsen.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Riset yang membahas khusus istilah ini masih sedikit. Rujukan mini review 2024 di panduan belajar belum dibaca langsung.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Coffee Review, Ozone Coffee (cuplikan), panduan belajar.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 530
+ },
+ {
+  "id": "m_mosto",
+  "kind": "learn",
+  "group": "Level 2: proses",
+  "title": "Mosto dan backslopping",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"mosto itu apa?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sebagian"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Mosto adalah cairan fermentasi dari batch sebelumnya. Backslopping adalah cara memakainya untuk memulai batch berikutnya.",
+       "hint": ""
+      },
+      {
+       "text": "Mirip sourdough: sebagian hasil fermentasi lama dipakai sebagai starter. Kalau cairannya hanya diputar ulang di batch yang sama, itu recirculation, belum backslopping.",
+       "hint": ""
+      },
+      {
+       "text": "Karena membawa campuran mikroba, mosto bukan starter murni dan tidak otomatis aman. Kebersihan, umur cairan, suhu simpan, dan pH perlu dijaga. Jangan samakan mosto dengan semua limbah cair pengolahan kopi.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Cairan hasil fermentasi batch sebelumnya, dipakai lagi untuk memulai batch baru, mirip sourdough. Mikrobanya campuran, jadi produsen yang baik menjaganya bersih dan dipantau.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Satu sumber menyebut kira-kira 10% massa cherry dan sekitar 72 jam. Itu blog toko yang juga menjual kopi mosto, tanpa sumber primer. Anggap sebagai contoh, bukan angka baku. Klaim rasanya juga belum didukung data uji.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Ozone Coffee (dibaca langsung, sumber berkepentingan), panduan belajar.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 540
+ },
+ {
+  "id": "m_hsn",
+  "kind": "learn",
+  "group": "Level 2: proses",
+  "title": "HSN (Hermetic Sealed Natural)",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"HSN itu apa?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Label produsen"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "HSN adalah istilah dari produsen dan pasar, bukan kategori resmi SCA.",
+       "hint": ""
+      },
+      {
+       "text": "Kira-kira artinya natural yang melewati tahap di wadah kedap sebelum dijemur. \"Hermetic\" menjelaskan fungsi wadah, yaitu membatasi pertukaran gas. Bahannya bisa drum plastik food-grade, stainless, atau kantong hermetic. Bukan harus plastik.",
+       "hint": ""
+      },
+      {
+       "text": "Contoh betapa longgarnya label: koperasi Walida di Argopuro muncul dengan label \"anaerobic natural\" di Coffee Review dan Sustainable Harvest. Panduan belajar menyebut produsen yang sama memakai istilah hermetic natural di halaman FAQ-nya, yang tidak bisa dibuka dari sini.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Istilah dari produsen untuk natural yang sempat disimpan di wadah kedap sebelum dijemur. Detailnya beda tiap produsen, jadi kita lihat deskripsi dari yang jual.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Jangan perlakukan sebagai standar. Pertanyaan yang perlu diajukan ada di daftar supplier di bawah.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Coffee Review, Sustainable Harvest (cuplikan), panduan belajar. Halaman Argopuro Walida belum terbaca.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 550
+ },
+ {
+  "id": "m_kering",
+  "kind": "learn",
+  "group": "Level 2: proses",
+  "title": "Pengeringan: kadar air bukan water activity",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"kopi itu kering sampai berapa?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Bukti kuat"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Kadar air itu total air di biji. Water activity (aw) itu seberapa banyak air tadi yang bebas bereaksi.",
+       "hint": ""
+      },
+      {
+       "text": "Keduanya cenderung naik turun bareng, tapi tidak selalu. Dua lot bisa punya kadar air sama dengan kestabilan beda. Moisture meter berguna memantau pengeringan, aw memberi gambaran stabilitas.",
+       "hint": ""
+      },
+      {
+       "text": "Angka acuan, dengan siapa yang bilang:",
+       "hint": ""
+      },
+      {
+       "text": "Kadar air green coffee umumnya 10–12% (tesis UC Davis). ITC 2021 menyarankan 11–12% dan memperingatkan kualitas turun di bawah 10% (dikutip Royal Coffee).",
+       "hint": ""
+      },
+      {
+       "text": "aw: satu studi Sustainable Harvest, dikutip Daily Coffee News, menyebut 0,45–0,55, paling stabil sekitar 0,50. Itu bukan angka SCA.",
+       "hint": ""
+      },
+      {
+       "text": "Royal Coffee menulis bahasa SCA saat ini memakai batas atas aw 0,7. Dokumen SCA-nya belum kami cek langsung.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Biasanya kadar air biji hijau sekitar 10–12%. Selain itu ada ukuran lain, water activity, yang menunjukkan seberapa stabil kopinya buat disimpan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Angka target bisa beda menurut standar, kontrak, metode ukur, dan pembeli. Jangan sebut satu angka sebagai universal.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Daily Coffee News (dibaca langsung), UC Davis, Royal Coffee (cuplikan), panduan belajar.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 560
+ },
+ {
+  "id": "m_tanya-supplier",
+  "kind": "learn",
+  "group": "Level 2: proses",
+  "title": "Tanya apa ke supplier",
+  "body": {
+   "info": [
+    {
+     "label": "Keyakinan",
+     "value": "Alat bantu"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Satu daftar pendek yang membuat label seperti anaerobic, HSN, atau carbonic jadi bisa dibandingkan.",
+       "hint": ""
+      },
+      {
+       "text": "Cherry utuh atau sudah dikupas?",
+       "hint": ""
+      },
+      {
+       "text": "Berapa lama di wadah tertutup, pada suhu berapa?",
+       "hint": ""
+      },
+      {
+       "text": "O₂ dan CO₂ diukur? CO₂ disuntik atau terbentuk sendiri?",
+       "hint": ""
+      },
+      {
+       "text": "Ada tambahan air, mosto, kultur, buah, gula, atau flavoring?",
+       "hint": ""
+      },
+      {
+       "text": "Pengeringan bagaimana, dan kadar air akhir berapa?",
+       "hint": ""
+      },
+      {
+       "text": "Cara penyimpanannya?",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kalau jawabannya tidak ada",
+     "items": [
+      {
+       "text": "Catat sebagai \"belum diketahui\". Jangan diisi tebakan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: panduan belajar bagian 9.3 dan 13.1. Isinya masuk akal dan sejalan dengan sumber lain, tapi ini checklist, bukan hasil riset.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 570
+ },
+ {
+  "id": "m_brix",
+  "kind": "learn",
+  "group": "Level 3: lanjutan",
+  "title": "Brix",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"Brix itu apa?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Bukti kuat"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Brix menaksir zat terlarut, dikalibrasi seperti sukrosa. Bukan alat ukur glukosa.",
+       "hint": ""
+      },
+      {
+       "text": "1 °Bx berarti 1 gram sukrosa dalam 100 gram larutan. Petani meneteskan cairan lendir (mucilage) cherry ke refractometer untuk tahu kapan panen, biasanya di kisaran 15–25. Yang terbaca adalah campuran gula, pektin, asam organik, dan asam amino, bukan satu jenis gula. Untuk gula spesifik perlu uji enzimatik atau kromatografi.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Perkiraan seberapa banyak zat terlarut, kebanyakan gula, di cairan buahnya. Itu alat petani buat tahu kematangan, bukan angka manis kopi di gelas.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Jangan baca Brix cairan fermentasi sebagai kadar glukosa murni.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Barista Hustle, OSU Extension (cuplikan), panduan belajar.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 580
+ },
+ {
+  "id": "m_asam",
+  "kind": "learn",
+  "group": "Level 3: lanjutan",
+  "title": "pH, TA, jenis asam, dan rasa asam",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"kenapa kopi ini asam?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sebagian"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "\"Keasaman\" itu empat hal berbeda yang sering dicampur.",
+       "hint": ""
+      },
+      {
+       "text": "pH: aktivitas ion hidrogen di larutan. Bukan ukuran total semua asam.",
+       "hint": ""
+      },
+      {
+       "text": "Titratable acidity (TA): berapa banyak basa untuk menetralkan asam sampai titik akhir tertentu.",
+       "hint": ""
+      },
+      {
+       "text": "Profil asam organik: jenis asamnya, seperti sitrat, malat, laktat, asetat.",
+       "hint": ""
+      },
+      {
+       "text": "Rasa asam yang dirasakan lidah: dipengaruhi roast, ekstraksi, dan orangnya.",
+       "hint": ""
+      },
+      {
+       "text": "Hubungan keempatnya tidak lurus. Asam tertentu juga tidak otomatis memberi satu rasa, jadi \"laktat = creamy\" terlalu sederhana.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Asam di kopi ada beberapa macam: angka pH, jenis asamnya, dan rasa yang kita tangkap. Di cupping kita catat rasanya, bukan menebak asam apa penyebabnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hati-hati",
+     "items": [
+      {
+       "text": "Cupping memberi observasi rasa. Untuk tahu komposisi asam perlu analisis kimia. Dua studi yang dirujuk panduan belajar (Rune 2023, Santanatoglia 2024) belum kami baca langsung.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: panduan belajar.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 590
+ },
+ {
+  "id": "m_gas",
+  "kind": "learn",
+  "group": "Level 3: lanjutan",
+  "title": "Oksigen, CO₂, dan keselamatan",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau tamu tanya \"oksigen dikurangi biar rasanya fruity?\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sebagian"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Oksigen mengubah komunitas mikroba, tapi efeknya ke asam dan rasa tidak satu arah.",
+       "hint": ""
+      },
+      {
+       "text": "Sebagian bakteri asam asetat, seperti Acetobacter, memakai oksigen untuk mengubah etanol jadi asam asetat. Bakteri asam laktat tertentu bisa membuat asam laktat tanpa oksigen. Jadi mengurangi oksigen tidak berarti semua asam naik atau turun seragam.",
+       "hint": ""
+      },
+      {
+       "text": "Di studi Cenicafé 2025, Acetobacter lebih banyak muncul di fermentasi semi-anaerobic daripada SIAF. Itu hasil untuk varietas, bahan, dan kondisi studi tersebut, bukan hukum umum.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Oksigen mengubah siapa saja mikroba yang hidup di tangki. Efeknya ke rasa tidak bisa dijanjikan satu arah dari nama prosesnya.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Keselamatan",
+     "items": [
+      {
+       "text": "Wadah kaku yang menghasilkan gas tidak boleh ditutup rapat tanpa pelepasan tekanan. CO₂ pekat berbahaya di ruang tanpa ventilasi. Poin ini dari panduan belajar dan prinsip umum, belum kami cek ke standar keselamatan.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: Peñuela-Martínez 2025, panduan belajar.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 600
+ },
+ {
+  "id": "m_adil",
+  "kind": "learn",
+  "group": "Level 3: lanjutan",
+  "title": "72 jam di raised bed vs 72 jam di tangki",
+  "body": {
+   "info": [
+    {
+     "label": "Pertanyaan",
+     "value": "Kalau ada yang bilang \"72 jam ya sama aja\""
+    },
+    {
+     "label": "Keyakinan",
+     "value": "Sebagian"
+    }
+   ],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Penjelasan",
+     "items": [
+      {
+       "text": "Durasi yang sama bukan perlakuan yang sama.",
+       "hint": ""
+      },
+      {
+       "text": "Di raised bed, pengeringan berjalan bersamaan. Di tangki, tahapnya fokus ke fermentasi baru dikeringkan. Perbandingan yang adil menunggu keduanya sama-sama kering dan disimpan dalam kondisi sebanding. Setelah itu cicip buta dengan roast, grind, rasio, dan suhu air yang sama, dan lihat variasi antar ulangan, bukan cuma skor rata-rata.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Boleh bilang",
+     "items": [
+      {
+       "text": "Tahapnya beda. Bandingnya setelah dua-duanya kering dan dicicip buta.",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Dasar",
+     "items": [
+      {
+       "text": "Dasar: logika desain percobaan dari panduan belajar, bukan klaim dari satu studi.",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 610
+ },
+ {
+  "id": "m_klaim",
+  "kind": "learn",
+  "group": "Level 3: lanjutan",
+  "title": "Memeriksa klaim tentang proses kopi",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Tekanan CO₂ mendorong rasa masuk ke dalam biji.",
+     "items": [
+      {
+       "text": "Yang didukung sumber: metabolit hasil mikroba bisa berpindah ke biji dan memengaruhi rasa. Bagian \"tekanan yang mendorong\" muncul di tulisan pemasaran dan situs belajar, tapi tidak kami temukan di jurnal yang kami baca.",
+       "hint": ""
+      },
+      {
+       "text": "Belum terbukti. Jawab: \"Katanya begitu, tapi yang jelas terbukti adalah senyawa dari mikroba bisa masuk ke biji.\"",
+       "hint": "Kesimpulan"
+      }
+     ]
+    },
+    {
+     "title": "Anaerobic pasti lebih fruity dan lebih tinggi skornya.",
+     "items": [
+      {
+       "text": "Di studi Cenicafé 2025, perlakuan tidak menghasilkan perbedaan skor cupping yang nyata. Deskriptor memang bergeser, misalnya lebih ke buah tropis pada SIAF, tapi tidak ada jaminan.",
+       "hint": ""
+      },
+      {
+       "text": "Sebagian benar. Rasa bisa bergeser, hasilnya tidak pasti.",
+       "hint": "Kesimpulan"
+      }
+     ]
+    },
+    {
+     "title": "Tangki tertutup berarti tanpa oksigen.",
+     "items": [
+      {
+       "text": "Oksigen awal tertinggal di ruang kosong dan sela biji. Mikroba menghabiskannya seiring waktu.",
+       "hint": ""
+      },
+      {
+       "text": "Keliru. Tutup tidak sama dengan nol oksigen.",
+       "hint": "Kesimpulan"
+      }
+     ]
+    },
+    {
+     "title": "Airlock membuang oksigen dari tangki.",
+     "items": [
+      {
+       "text": "Airlock melepas gas keluar dan membatasi udara luar masuk. Dia tidak menyedot oksigen.",
+       "hint": ""
+      },
+      {
+       "text": "Keliru. Fungsinya mengelola aliran gas.",
+       "hint": "Kesimpulan"
+      }
+     ]
+    },
+    {
+     "title": "Gentong tertutup memekatkan glukosa.",
+     "items": [
+      {
+       "text": "Tutup wadah tidak menambah glukosa. Yang berubah adalah lingkungan: gas, kelembapan, suhu, dan mikroba. Glukosa justru dikonsumsi mikroba.",
+       "hint": ""
+      },
+      {
+       "text": "Keliru. Koreksi dari panduan belajar.",
+       "hint": "Kesimpulan"
+      }
+     ]
+    },
+    {
+     "title": "Mosto itu starter murni dan aman.",
+     "items": [
+      {
+       "text": "Komunitas mikrobanya campuran dan belum tentu dikenali. Perlu kebersihan, pantauan pH dan suhu.",
+       "hint": ""
+      },
+      {
+       "text": "Keliru. Bukan starter murni dan tidak otomatis aman.",
+       "hint": "Kesimpulan"
+      }
+     ]
+    },
+    {
+     "title": "HSN harus pakai wadah plastik.",
+     "items": [
+      {
+       "text": "Hermetic menjelaskan fungsi wadah, bukan bahan. Drum food-grade, stainless, atau kantong hermetic bisa dipakai.",
+       "hint": ""
+      },
+      {
+       "text": "Keliru. Yang penting seal, sanitasi, dan pelepasan tekanan.",
+       "hint": "Kesimpulan"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 620
+ },
+ {
+  "id": "k_label",
+  "kind": "learn",
+  "group": "Kamus",
+  "title": "Membaca label",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Origin / region",
+     "items": [
+      {
+       "text": "Artinya: Lokasi kebun",
+       "hint": ""
+      },
+      {
+       "text": "Pengaruh ke rasa: Menentukan iklim, jenis tanah, curah hujan",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Ketinggian (mdpl)",
+     "items": [
+      {
+       "text": "Artinya: Tinggi kebun dari permukaan laut",
+       "hint": ""
+      },
+      {
+       "text": "Pengaruh ke rasa: Makin tinggi, makin dingin, buah matang lebih lama, biji lebih padat, asam lebih kompleks",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Proses",
+     "items": [
+      {
+       "text": "Artinya: Cara buah kopi diolah jadi green bean",
+       "hint": ""
+      },
+      {
+       "text": "Pengaruh ke rasa: Kontributor terbesar untuk body, manis, dan karakter buah di line up ini",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Varietas",
+     "items": [
+      {
+       "text": "Artinya: Genetika tanaman kopi",
+       "hint": ""
+      },
+      {
+       "text": "Pengaruh ke rasa: Menentukan potensi rasa, hasil panen, dan ketahanan penyakit",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Tasting notes",
+     "items": [
+      {
+       "text": "Artinya: Deskripsi rasa yang terdeteksi saat cupping",
+       "hint": ""
+      },
+      {
+       "text": "Pengaruh ke rasa: Bukan perisa tambahan; tiap lidah bisa menangkap berbeda",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": "Semua bean di line up ini bisa dijelaskan lewat tiga variabel: tanah (origin dan ketinggian), tanaman (varietas), dan tangan (proses dan ragi). Kalau tiga hal ini dipahami, tasting notes bisa kamu jelaskan asal-usulnya, bukan cuma dihafal. Di line up ini, variabel \"tangan\" yang paling dominan, karena 9 dari 15 bean datang dari satu kabupaten (Temanggung)."
+  },
+  "order": 630
+ },
+ {
+  "id": "k_proses",
+  "kind": "learn",
+  "group": "Kamus",
+  "title": "Proses",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Washed",
+     "items": [
+      {
+       "text": "Yang dilakukan: Kulit dan daging dikupas, lendir dihilangkan lewat fermentasi lalu dicuci",
+       "hint": ""
+      },
+      {
+       "text": "Saat dijemur: Parchment bersih",
+       "hint": ""
+      },
+      {
+       "text": "Karakter: Clean, asam jelas, body ringan",
+       "hint": ""
+      },
+      {
+       "text": "Di line up: Hybrid Mosto Washed, Supernova, Kinva, salah satu komponen Star Blend",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Honey",
+     "items": [
+      {
+       "text": "Yang dilakukan: Kulit dan daging dikupas, lendir dibiarkan menempel",
+       "hint": ""
+      },
+      {
+       "text": "Saat dijemur: Parchment + lendir",
+       "hint": ""
+      },
+      {
+       "text": "Karakter: Manis, body sedang, asam lebih lembut",
+       "hint": ""
+      },
+      {
+       "text": "Di line up: Kawi, Rancabali Lactic, Malabar, Honey Double Fermentation, Amrita",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Natural",
+     "items": [
+      {
+       "text": "Yang dilakukan: Buah utuh langsung dijemur",
+       "hint": ""
+      },
+      {
+       "text": "Saat dijemur: Buah utuh",
+       "hint": ""
+      },
+      {
+       "text": "Karakter: Body tebal, fruity, manis; risiko fermentasi berlebih paling tinggi",
+       "hint": ""
+      },
+      {
+       "text": "Di line up: Rancabali Nitro, Puntang, HSN, Mosto Double Anaerob, Rasayana, Kosma, salah satu komponen Star Blend",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": "Catatan honey: nama \"honey\" datang dari tekstur lendir yang lengket seperti madu, bukan karena ada madu. Proses ini populer lewat Costa Rica (disebut *miel*). Ada varian yellow, red, dan black honey, bedanya di seberapa banyak lendir yang disisakan dan seberapa lambat penjemurannya. Makin gelap, makin banyak lendir, makin manis dan tebal."
+  },
+  "order": 640
+ },
+ {
+  "id": "k_eksp",
+  "kind": "learn",
+  "group": "Kamus",
+  "title": "Lapisan eksperimen",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Anaerob",
+     "items": [
+      {
+       "text": "Cara kerja: Fermentasi di wadah tertutup. CO2 hasil fermentasi mendorong oksigen keluar, biasanya lewat katup satu arah",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Jamur dan bakteri asam asetat (penyebab rasa cuka) tertekan; ragi dan bakteri asam laktat tetap bekerja. Rasa buah lebih intens, bisa winey kalau terlalu lama",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Nitro",
+     "items": [
+      {
+       "text": "Cara kerja: Tangki diisi gas nitrogen supaya oksigen hilang sejak awal",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Versi anaerob yang lebih terkontrol; nggak perlu menunggu CO2 terbentuk sendiri",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Lactic",
+     "items": [
+      {
+       "text": "Cara kerja: Kondisi diarahkan supaya bakteri asam laktat dominan (lewat suhu, waktu, atau kultur tambahan)",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Mouthfeel creamy, asam lembut seperti yogurt",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Inokulasi ragi",
+     "items": [
+      {
+       "text": "Cara kerja: Ragi pilihan (strain tertentu) ditambahkan ke fermentasi",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Ragi memakan gula dan menghasilkan senyawa aroma buah dan bunga. Hasil antar batch lebih konsisten",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Triple yeast",
+     "items": [
+      {
+       "text": "Cara kerja: Tiga strain ragi dipakai bersamaan",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Tiap strain menghasilkan senyawa berbeda, aromanya lebih berlapis",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Mosto",
+     "items": [
+      {
+       "text": "Cara kerja: Cairan fermentasi dari batch sebelumnya dipakai sebagai starter",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Mikroba yang sudah \"terlatih\" langsung aktif, rasa lebih intens dan terarah",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Double fermentation",
+     "items": [
+      {
+       "text": "Cara kerja: Fermentasi dua tahap, misalnya buah utuh dulu, lalu setelah dikupas",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Tahap pertama membangun rasa dasar, tahap kedua mempertajam aroma",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Hermetically sealed",
+     "items": [
+      {
+       "text": "Cara kerja: Wadah kedap udara total selama fermentasi",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Bentuk paling ketat dari anaerob; senyawa aroma tertahan di dalam",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Co-fermentation",
+     "items": [
+      {
+       "text": "Cara kerja: Bahan lain (buah, rempah, bunga) ikut dalam tangki fermentasi",
+       "hint": ""
+      },
+      {
+       "text": "Efek ke rasa: Bahan tambahan menyumbang gula, mikroba, dan aroma ke kopi",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": "Asal kata mosto: bahasa Spanyol untuk *must*, yaitu sari buah anggur yang sedang difermentasi dalam pembuatan wine. Teknik ini banyak dikembangkan processor di Kolombia. Analogi paling gampang untuk peserta: biang sourdough atau biang kombucha."
+  },
+  "order": 650
+ },
+ {
+  "id": "k_varietas",
+  "kind": "learn",
+  "group": "Kamus",
+  "title": "Varietas",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Heirloom (Ethiopia)",
+     "items": [
+      {
+       "text": "Asal-usul: Istilah payung untuk ribuan varietas lokal Ethiopia yang nggak dikatalogkan satu per satu. Ethiopia adalah tanah asal arabika",
+       "hint": ""
+      },
+      {
+       "text": "Tanaman: Keragaman genetik tertinggi di dunia",
+       "hint": ""
+      },
+      {
+       "text": "Rasa: Floral, citrus, tea-like",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Caturra",
+     "items": [
+      {
+       "text": "Asal-usul: Mutasi alami varietas Bourbon, ditemukan di Brasil awal abad ke-20",
+       "hint": ""
+      },
+      {
+       "text": "Tanaman: Pohon pendek, hasil tinggi, butuh perawatan dan pupuk yang baik",
+       "hint": ""
+      },
+      {
+       "text": "Rasa: Asam cerah, body sedang; tulang punggung kopi Amerika Tengah",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Typica",
+     "items": [
+      {
+       "text": "Asal-usul: Salah satu varietas arabika tertua. Dibawa Belanda ke Jawa akhir abad ke-17",
+       "hint": ""
+      },
+      {
+       "text": "Tanaman: Pohon tinggi, hasil rendah, rentan karat daun",
+       "hint": ""
+      },
+      {
+       "text": "Rasa: Manis, bersih, elegan",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Line S (Lini S)",
+     "items": [
+      {
+       "text": "Asal-usul: Kelompok seleksi dari India. Yang paling dikenal S795, yang di Indonesia sering disebut \"Jember\". Membawa gen dari Coffea liberica",
+       "hint": ""
+      },
+      {
+       "text": "Tanaman: Tahan karat daun, adaptif di ketinggian menengah",
+       "hint": ""
+      },
+      {
+       "text": "Rasa: Manis, body baik, cenderung aman dan seimbang",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kartika",
+     "items": [
+      {
+       "text": "Asal-usul: Varietas katai rilisan Puslitkoka Jember, turunan Catimor",
+       "hint": ""
+      },
+      {
+       "text": "Tanaman: Pohon pendek, hasil tinggi, tahan karat",
+       "hint": ""
+      },
+      {
+       "text": "Rasa: Cenderung sederhana, tapi responsif terhadap proses",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Ateng Super",
+     "items": [
+      {
+       "text": "Asal-usul: Nama lokal untuk tipe Catimor katai yang banyak ditanam di Aceh dan Sumatra Utara. Konon \"Ateng\" diambil dari nama pelawak Ateng karena pohonnya pendek",
+       "hint": ""
+      },
+      {
+       "text": "Tanaman: Produktif, tahan karat",
+       "hint": ""
+      },
+      {
+       "text": "Rasa: Body tebal, manis; sangat bergantung pada proses",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Mix variety",
+     "items": [
+      {
+       "text": "Asal-usul: Lot campuran beberapa varietas dari kebun yang sama",
+       "hint": ""
+      },
+      {
+       "text": "Tanaman: Umum di kebun rakyat, petani menanam apa yang tersedia",
+       "hint": ""
+      },
+      {
+       "text": "Rasa: Rasa lebih ditentukan origin dan proses",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 660
+ },
+ {
+  "id": "k_origin",
+  "kind": "learn",
+  "group": "Kamus",
+  "title": "Origin",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Konga, Yirgacheffe",
+     "items": [
+      {
+       "text": "Wilayah: Ethiopia",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Salah satu area kopi paling terkenal di dunia, identik dengan washed floral",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Star Blend",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Tarrazú",
+     "items": [
+      {
+       "text": "Wilayah: Costa Rica",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Region paling terkenal di Costa Rica, dikenal manis dan bersih",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Star Blend",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Gunung Kawi",
+     "items": [
+      {
+       "text": "Wilayah: Malang, Jawa Timur",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Lebih dikenal sebagai tujuan wisata religi",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Kawi Honey Anaerob",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Rancabali",
+     "items": [
+      {
+       "text": "Wilayah: Ciwidey, Kab. Bandung, Jawa Barat",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Kawasan kebun teh dataran tinggi",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Rancabali Lactic Honey, Rancabali Nitro Natural",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Puntang",
+     "items": [
+      {
+       "text": "Wilayah: Kab. Bandung, Jawa Barat",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Nama besar kopi Jawa Barat",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Puntang Harum Natural",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Malabar",
+     "items": [
+      {
+       "text": "Wilayah: Pangalengan, Kab. Bandung, Jawa Barat",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Kawasan perkebunan bersejarah sejak era kolonial",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Malabar Tropical Fruity",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Gunung Prau",
+     "items": [
+      {
+       "text": "Wilayah: Temanggung, Jawa Tengah (kawasan Dieng)",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Gunung populer untuk pendakian, kopinya belum banyak dikenal",
+       "hint": ""
+      },
+      {
+       "text": "Beans: 7 bean (Flight 2 dan sebagian Flight 3)",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Gunung Sumbing",
+     "items": [
+      {
+       "text": "Wilayah: Temanggung, Jawa Tengah",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: Gunung tertinggi kedua di Jawa Tengah setelah Slamet",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Supernova",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Gunung Sindoro",
+     "items": [
+      {
+       "text": "Wilayah: Temanggung, Jawa Tengah",
+       "hint": ""
+      },
+      {
+       "text": "Konteks: \"Kembaran\" Sumbing, dipisahkan dataran Kledung",
+       "hint": ""
+      },
+      {
+       "text": "Beans: Amrita",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": "Makin tinggi kebun, makin dingin suhunya, dan buah matang lebih lambat. Waktu pematangan yang panjang membuat biji lebih padat, dengan gula dan asam yang lebih kompleks."
+  },
+  "order": 670
+ },
+ {
+  "id": "k_nama",
+  "kind": "learn",
+  "group": "Kamus",
+  "title": "Arti nama",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Supernova",
+     "items": [
+      {
+       "text": "Asal kata: Astronomi",
+       "hint": ""
+      },
+      {
+       "text": "Arti: Ledakan bintang yang sangat terang",
+       "hint": ""
+      },
+      {
+       "text": "Status: Pasti",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kinva",
+     "items": [
+      {
+       "text": "Asal kata: Sanskerta (kiṇva)",
+       "hint": ""
+      },
+      {
+       "text": "Arti: Ragi atau biang fermentasi dalam teks India kuno",
+       "hint": ""
+      },
+      {
+       "text": "Status: Kemungkinan besar, konfirmasi ke processor",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Amrita",
+     "items": [
+      {
+       "text": "Asal kata: Sanskerta (amṛta)",
+       "hint": ""
+      },
+      {
+       "text": "Arti: Minuman keabadian para dewa; di Jawa dan Bali dikenal sebagai \"tirta amerta\"",
+       "hint": ""
+      },
+      {
+       "text": "Status: Pasti",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Rasayana",
+     "items": [
+      {
+       "text": "Asal kata: Sanskerta, tradisi Ayurveda",
+       "hint": ""
+      },
+      {
+       "text": "Arti: Cabang pengobatan untuk peremajaan dan umur panjang",
+       "hint": ""
+      },
+      {
+       "text": "Status: Pasti",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Kosma",
+     "items": [
+      {
+       "text": "Asal kata: Kemungkinan dari kosmos (Yunani)",
+       "hint": ""
+      },
+      {
+       "text": "Arti: Alam semesta yang teratur",
+       "hint": ""
+      },
+      {
+       "text": "Status: Dugaan, konfirmasi ke processor",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 680
+ },
+ {
+  "id": "k_istilah",
+  "kind": "learn",
+  "group": "Kamus",
+  "title": "Istilah rasa",
+  "body": {
+   "info": [],
+   "ingredients": [],
+   "sections": [
+    {
+     "title": "Fragrance",
+     "items": [
+      {
+       "text": "Artinya: Aroma bubuk kering sebelum disiram",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: \"Cium bubuknya dulu, ini kesan pertama.\"",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Aroma",
+     "items": [
+      {
+       "text": "Artinya: Aroma setelah disiram dan saat crust dipecah",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Uap panas membawa senyawa aroma yang berbeda dari bubuk kering",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Flavor",
+     "items": [
+      {
+       "text": "Artinya: Rasa di lidah ditambah aroma yang naik dari belakang mulut ke hidung (retronasal)",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Itu sebabnya kopi diseruput keras, supaya menyebar dan naik ke hidung",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Aftertaste",
+     "items": [
+      {
+       "text": "Artinya: Rasa yang tertinggal setelah kopi ditelan atau diludahkan",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Tunggu 5–10 detik, lalu tanya: masih ada rasa apa?",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Acidity",
+     "items": [
+      {
+       "text": "Artinya: Rasa segar dan \"terang\", bukan asam lambung",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Citric = jeruk, malic = apel, lactic = yogurt, tartaric = anggur",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Body / mouthfeel",
+     "items": [
+      {
+       "text": "Artinya: Berat dan tekstur kopi di mulut",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Tea-like (ringan), juicy, silky, creamy, syrupy (tebal)",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Sweetness",
+     "items": [
+      {
+       "text": "Artinya: Kesan manis alami",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Kopi tanpa gula bisa terasa manis karena gula dan senyawa aroma manis",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Balance",
+     "items": [
+      {
+       "text": "Artinya: Seberapa selaras semua unsur",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Nggak ada satu rasa yang \"teriak\" sendirian",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Clean cup",
+     "items": [
+      {
+       "text": "Artinya: Bebas dari rasa cacat",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Tanpa rasa tanah, apek, cuka tajam, atau alkohol berlebihan",
+       "hint": ""
+      }
+     ]
+    },
+    {
+     "title": "Finish",
+     "items": [
+      {
+       "text": "Artinya: Cara rasa berakhir",
+       "hint": ""
+      },
+      {
+       "text": "Cara menjelaskan: Crisp (cepat hilang, bersih) atau lingering (lama tertinggal)",
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "order": 690
+ }
+]

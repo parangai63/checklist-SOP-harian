@@ -1,6 +1,3 @@
 {
-  "version": 2,
-  "regions": ["sin1"],
-  "builds": [{ "src": "api/index.ts", "use": "@vercel/node" }],
-  "routes": [{ "src": "/(.*)", "dest": "api/index.ts" }]
+  "regions": ["sin1"]
 }
