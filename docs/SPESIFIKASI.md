@@ -67,6 +67,7 @@ Level akun dan posisi kerja adalah dua hal berbeda. Level melekat pada akun, pos
 | Membuka materi kopi Level 2 dan 3 untuk staf | Tidak | Ya | Ya |
 | Mengatur staf, tugas, dan jam | Tidak | Tidak | Ya |
 | Mengunduh cadangan data | Tidak | Tidak | Ya |
+| Memulihkan cadangan data | Tidak | Tidak | Ya, saat aplikasi kosong, dengan PIN |
 | Menghapus semua data | Tidak | Tidak | Ya, dengan cadangan, ketik ulang, dan PIN |
 
 Head pengganti hanya untuk akun yang diizinkan admin, dan hanya kalau belum ada head di shift itu.
@@ -251,7 +252,7 @@ Langkah pindah:
 
 - Repo Git bersifat Private. Data asli, PIN, dan `.env` tidak masuk Git.
 - Development memakai data contoh.
-- Admin bisa mengunduh seluruh data sebagai satu berkas. PIN, sesi, perangkat, dan foto nota tidak ikut. Pemulihannya hanya ke database kosong, dan setiap orang mendapat PIN baru.
+- Admin bisa mengunduh seluruh data sebagai satu berkas. PIN, sesi, perangkat, dan foto nota tidak ikut. Pemulihannya, dari website atau server, hanya saat datanya kosong. Setiap orang mendapat PIN baru, kecuali admin yang memulihkan dari website.
 - Cadangan database harian ke tempat terpisah harus aktif dan pernah diuji pemulihannya sebelum dipakai kedai.
 
 Batas paket gratis (dicek 17 Desember 2026):

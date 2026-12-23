@@ -10,6 +10,8 @@ import { tableOf, tablesInOrder } from "./backupService";
 
 /** Sama dengan RESET_PHRASE di frontend/src/pages/HapusData.tsx. */
 export const RESET_PHRASE = "HAPUS SEMUA";
+/** Kunci bersama hapus dan pulihkan, supaya keduanya tidak pernah berjalan bersamaan. */
+export const RESET_LOCK = 20261223;
 const BACKUP_MINUTES = 30;
 
 export async function resetAll(admin: Staff, deviceId: string, token: string, body: { phrase?: unknown; pin?: unknown }) {
@@ -24,7 +26,7 @@ export async function resetAll(admin: Staff, deviceId: string, token: string, bo
   // Semua terhapus atau tidak sama sekali. Lewat model Prisma, supaya selalu di skema database yang benar.
   await prisma.$transaction(async (tx) => {
     // Bergiliran: dua admin yang menghapus bersamaan tidak boleh saling menghapus sampai tidak ada admin tersisa.
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(20261223)`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${RESET_LOCK})`;
     if (!(await tx.staff.count({ where: { id: admin.id, active: true, level: "admin" } }))) throw new HttpError(409, "Data baru saja dihapus oleh admin lain.");
     // Anak lebih dulu. Foto setelah belanja dan laporan yang merujuknya.
     for (const t of tablesInOrder().reverse()) if (t !== "Staff") await tableOf(tx, t).deleteMany();

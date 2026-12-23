@@ -260,18 +260,19 @@ function readCopy<T>(path: string): T | undefined {
   return Date.now() - c.at < 12 * 3600_000 ? c.data : undefined;
 }
 
-async function request<T>(method: string, path: string, body?: unknown, read: "json" | "blob" = "json"): Promise<T> {
+async function request<T>(method: string, path: string, body?: unknown, read: "json" | "blob" = "json", extra: Record<string, string> = {}): Promise<T> {
   const session = sessionToken.get();
   let res: Response;
   try {
     res = await fetch(`${BASE}/api${path}`, {
       method,
       headers: {
-        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...(body !== undefined ? { "Content-Type": body instanceof Blob ? "application/gzip" : "application/json" } : {}),
+        ...extra,
         ...(deviceToken.get() ? { "X-Device-Token": deviceToken.get() } : {}),
         ...(session ? { Authorization: `Bearer ${session}` } : {}),
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body instanceof Blob ? body : body !== undefined ? JSON.stringify(body) : undefined,
       // Sinyal lemah jangan membuat layar menunggu terus. POST diberi waktu lebih karena bisa membawa foto.
       signal: AbortSignal.timeout?.(method === "POST" || read === "blob" ? 60_000 : 15_000),
     });
@@ -422,6 +423,11 @@ export const api = {
   devices: () => request<Device[]>("GET", "/admin/devices"),
   revokeDevice: (id: string) => request<void>("DELETE", `/admin/devices/${id}`),
   backup: () => request<Blob>("GET", "/admin/backup", undefined, "blob"),
+  restore: async (file: Blob, pin: string) => {
+    const r = await request<{ madeAt: string; rows: number; staff: number }>("POST", "/admin/restore", file, "json", { "X-Pin": pin });
+    forgetCopies();
+    return r;
+  },
   resetAll: async (phrase: string, pin: string) => {
     await request<void>("POST", "/admin/reset", { phrase, pin });
     forgetCopies();

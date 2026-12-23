@@ -28,7 +28,11 @@ export default function CadanganPage() {
         {error && <Notice>{error}</Notice>}
         {done && <Notice tone="ok">{done} sudah diunduh. Cek di folder unduhan.</Notice>}
         <button className="btn btn-main h-14 w-full text-lg" disabled={busy} onClick={() => { setDone(""); void run(async () => setDone(await downloadBackup())); }}>{busy ? "Menyiapkan…" : "Unduh cadangan"}</button>
-        <p className="text-sm text-muted">Mengembalikan cadangan dikerjakan dari server, ke database yang kosong. Caranya ada di README.</p>
+      </section>
+      <section className="card mt-4 space-y-4">
+        <h2 className="text-lg">Pulihkan data</h2>
+        <p className="text-muted">Masukkan berkas cadangan yang pernah diunduh. Hanya bisa saat aplikasi kosong.</p>
+        <Link to="/pulihkan-data" className="btn btn-quiet w-full">Pulihkan data…</Link>
       </section>
       <section className="card mt-8 space-y-4">
         <h2 className="text-lg">Hapus semua data</h2>

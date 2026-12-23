@@ -64,7 +64,13 @@ Memakai Bluetooth langsung dari Chrome (Android atau komputer) dan hanya jalan d
 
 Admin mengunduhnya dari Lainnya, lalu "Cadangan data". Berkasnya memuat nomor HP pelanggan dan data kas, jadi simpan di tempat yang aman dan jangan masukkan ke Git. PIN dan foto nota tidak ikut.
 
-Memulihkan ke database baru yang kosong:
+### Pulihkan data dari website
+
+Khusus admin: Lainnya, "Cadangan data", lalu "Pulihkan data". Pilih berkasnya dan masukkan PIN. Hanya bisa saat aplikasi kosong (setelah "Hapus semua data"), dan berkasnya paling besar 4 MB. Admin yang memulihkan tetap memakai PIN-nya. PIN staf lain, termasuk admin lain, direset lewat halaman Staf.
+
+### Pulihkan dari server
+
+Untuk database baru yang kosong, atau berkas di atas 4 MB:
 
 ```bash
 cd backend
@@ -78,7 +84,7 @@ Jangan menjalankan `db:bawaan`, `db:contoh`, atau `siapkan` sebelumnya. Perintah
 
 Khusus admin: Lainnya, "Cadangan data", lalu "Hapus semua data". Wajib mengunduh cadangan (paling lama 30 menit sebelumnya), mengetik `HAPUS SEMUA`, dan memasukkan PIN. Yang tersisa hanya akun admin itu, perangkatnya, dan satu catatan riwayat. Foto nota tidak ada di cadangan, jadi hilang permanen.
 
-Untuk mengisi lagi tugas, bahan, dan dokumen bawaan, jalankan `npm run db:bawaan`. Untuk memulihkan cadangan, pakai database baru yang kosong seperti di atas, karena akun admin masih tersisa di database ini.
+Untuk mengisi lagi tugas, bahan, dan dokumen bawaan, jalankan `npm run db:bawaan`. Kalau mau memulihkan cadangan, jangan jalankan itu dulu, karena pemulihan butuh aplikasi yang kosong.
 
 ## Tes
 

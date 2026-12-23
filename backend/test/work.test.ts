@@ -1179,6 +1179,44 @@ describe("cadangan data", () => {
     expect(await prisma.staff.count()).toBe(1);
   });
 
+  const pulih = async (who: Who, file: Buffer, pin = PIN) => {
+    const res = await fetch(base + "/admin/restore", { method: "POST", headers: { "Content-Type": "application/gzip", "X-Pin": pin, "X-Device-Token": "tablet", Authorization: `Bearer ${who}-tablet` }, body: file });
+    return { status: res.status, body: (await res.json()) as { message?: string; staff?: number } };
+  };
+  const isi = async (who: Who) => Buffer.from(await (await unduh(who)).arrayBuffer());
+
+  it("pulihkan dari website: unduh, hapus, lalu kembali utuh", async () => {
+    await masuk("juno"); await kirim("juno");
+    const file = await isi("admin");
+    const before = readBackup(file).tables;
+    expect((await pulih("hana", file)).status).toBe(403);
+    expect((await pulih("admin", file)).status).toBe(409); // masih ada isinya
+    expect((await hapus("admin")).status).toBe(204);
+    expect((await pulih("admin", file, "13571357")).body.message).toBe("PIN salah.");
+    expect(await pulih("admin", file)).toMatchObject({ status: 200, body: { staff: PEOPLE.length - 1 } });
+    expect((await ok("admin", "GET", "/auth/me")).mustChangePin).toBe(false);
+
+    const after = readBackup(await isi("admin")).tables;
+    const byKey = (rows: unknown[]) => rows.map((r) => JSON.stringify(r)).sort();
+    for (const t of Object.keys(before)) if (t !== "Staff" && t !== "ActivityLog") expect(byKey(after[t]), t).toEqual(byKey(before[t]));
+    const strip = (rows: typeof before.Staff) => byKey(rows.map(({ mustChangePin, updatedAt, ...s }) => s));
+    expect(strip(after.Staff)).toEqual(strip(before.Staff));
+    expect(byKey(after.ActivityLog)).toEqual(expect.arrayContaining(byKey(before.ActivityLog)));
+    expect((await call("juno", "POST", "/auth/login", { staffId: "juno", pin: PIN })).status).toBe(401);
+    expect((await pulih("admin", file)).status).toBe(409); // tidak bisa dua kali
+  });
+
+  it("pulihkan dari website: berkas rusak ditolak tanpa mengubah apa pun", async () => {
+    const b = readBackup(await isi("admin"));
+    await hapus("admin");
+    expect((await pulih("admin", Buffer.from("bukan cadangan"))).body.message).toContain("rusak");
+    expect((await pulih("admin", Buffer.alloc(5 * 1024 * 1024))).status).toBe(413);
+    const wrong = { ...b, tables: { ...b.tables, Task: [{ id: "x", kolomAsing: 1 }] } };
+    expect(await pulih("admin", Buffer.from(JSON.stringify(wrong)))).toMatchObject({ status: 400, body: { message: expect.stringContaining("tidak cocok") } });
+    expect(await prisma.staff.count()).toBe(1);
+    expect(await prisma.setting.count()).toBe(0);
+  });
+
   it("berkas lain ditolak", () => {
     expect(() => readBackup(Buffer.from("bukan cadangan"))).toThrow("rusak");
     expect(() => readBackup(Buffer.from("{}"))).toThrow("bukan cadangan");

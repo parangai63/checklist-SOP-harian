@@ -1,10 +1,11 @@
 // Semua route di sini khusus admin (dipasang di app.ts).
 
-import { Router, type Request } from "express";
+import express, { Router, type Request } from "express";
 import prisma from "../prismaClient";
 import { handle } from "../lib/httpError";
 import { makeBackup } from "../services/backupService";
 import { resetAll } from "../services/resetService";
+import { restoreOnline } from "../services/restoreService";
 import { listDevices, revokeDevice, setDeviceKind } from "../services/deviceService";
 import { createStaff, listStaff, resetPin, updateStaff } from "../services/staffService";
 import { getPlace, setPlace } from "../services/locationService";
@@ -78,6 +79,10 @@ r.get("/backup", handle(async (req, res) => {
 }));
 
 r.post("/reset", done((q) => resetAll(q.staff, q.device.id, q.token, q.body ?? {})));
+
+// Berkasnya dikirim mentah, PIN lewat header. Vercel menolak kiriman di atas 4,5 MB.
+const RESTORE_LIMIT = "4mb";
+r.post("/restore", express.raw({ type: "application/gzip", limit: RESTORE_LIMIT }), handle(async (req, res) => res.json(await restoreOnline(req.staff, req.body, req.header("x-pin")))));
 
 r.get("/activity", handle(async (_req, res) => res.json(await prisma.activityLog.findMany({ orderBy: { createdAt: "desc" }, take: 100 }))));
 

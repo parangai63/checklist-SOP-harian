@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api";
 import { useMe } from "../context/Auth";
 import { PinPad } from "../components/PinPad";
@@ -22,7 +23,8 @@ export default function HapusDataPage() {
         <PageHead title="Hapus semua data" back="/lainnya" />
         <section className="card space-y-4">
           <Notice tone="ok">Semua data sudah dihapus. Akun {me.name} tetap bisa dipakai dengan PIN yang sama.</Notice>
-          <p>Mulai lagi dari menu Lainnya: tambah staf, titik lokasi, tugas, dan bahan.</p>
+          <p>Mulai lagi dari menu Lainnya: tambah staf, titik lokasi, tugas, dan bahan. Atau kembalikan data dari berkas cadangan.</p>
+          <Link to="/pulihkan-data" className="btn btn-quiet w-full">Pulihkan data…</Link>
         </section>
       </>
     );
@@ -31,7 +33,7 @@ export default function HapusDataPage() {
     <>
       <PageHead title="Hapus semua data" back="/cadangan" />
       <section className="card space-y-5">
-        <Notice>Data yang dihapus tidak bisa dikembalikan dari aplikasi ini.</Notice>
+        <Notice>Setelah dihapus, data hanya bisa kembali dari berkas cadangan.</Notice>
         <ul className="list-disc space-y-1 pl-5">
           <li>Yang dihapus: semua staf lain, absensi, tugas, kasir, stok, belanja, laporan, foto nota, resep, SOP, pelanggan, riwayat, dan pengaturan.</li>
           <li>Yang tersisa: akun {me.name} dan perangkat ini.</li>
