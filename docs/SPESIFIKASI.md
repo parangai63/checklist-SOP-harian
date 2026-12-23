@@ -68,6 +68,7 @@ Level akun dan posisi kerja adalah dua hal berbeda. Level melekat pada akun, pos
 | Mengatur staf, tugas, dan jam | Tidak | Tidak | Ya |
 | Mengunduh cadangan data | Tidak | Tidak | Ya |
 | Memulihkan cadangan data | Tidak | Tidak | Ya, saat aplikasi kosong, dengan PIN |
+| Menghapus catatan harian | Tidak | Tidak | Ya, dengan cadangan, ketik ulang, dan PIN |
 | Menghapus semua data | Tidak | Tidak | Ya, dengan cadangan, ketik ulang, dan PIN |
 
 Head pengganti hanya untuk akun yang diizinkan admin, dan hanya kalau belum ada head di shift itu.
@@ -206,7 +207,7 @@ Belum termasuk: hitung gaji dalam rupiah, notifikasi HP, cabang kedua, dan foto 
 Aturan umum:
 
 - Uang disimpan sebagai bilangan bulat rupiah.
-- Data tidak dihapus permanen, hanya ditandai. Pengecualian: data pribadi pelanggan dikosongkan saat dihapus, dan admin bisa menghapus semua data sekaligus.
+- Data tidak dihapus permanen, hanya ditandai. Pengecualian: data pribadi pelanggan dikosongkan saat dihapus, dan admin bisa menghapus catatan harian atau semua data sekaligus.
 - Log aktivitas menyimpan nilai lama dan baru untuk absensi, kasir, belanja, approval, dan staf.
 - Dua orang mengubah catatan yang sama: simpanan kedua ditolak dengan pesan untuk memuat ulang. Centang tugas tidak terpengaruh karena disimpan per tugas.
 

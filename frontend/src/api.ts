@@ -428,8 +428,8 @@ export const api = {
     forgetCopies();
     return r;
   },
-  resetAll: async (phrase: string, pin: string) => {
-    await request<void>("POST", "/admin/reset", { phrase, pin });
+  reset: async (scope: "records" | "all", phrase: string, pin: string) => {
+    await request<void>("POST", scope === "all" ? "/admin/reset" : "/admin/reset-records", { phrase, pin });
     forgetCopies();
   },
   activity: () => request<Activity[]>("GET", "/admin/activity"),

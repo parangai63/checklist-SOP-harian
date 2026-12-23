@@ -43,7 +43,7 @@ const NAV = [
   { to: "/profil", label: "Profil", icon: UserRound },
 ];
 
-const SUBPAGES = ["/staf", "/perangkat", "/riwayat", "/cadangan", "/hapus-data", "/pulihkan-data", "/absensi", "/daftar-tugas", "/lokasi", "/kasir", "/jam", "/libur", "/qr", "/bahan", "/supplier", "/atur-keliling", "/pelanggan", "/raport"];
+const SUBPAGES = ["/staf", "/perangkat", "/riwayat", "/cadangan", "/hapus-data", "/hapus-catatan", "/pulihkan-data", "/absensi", "/daftar-tugas", "/lokasi", "/kasir", "/jam", "/libur", "/qr", "/bahan", "/supplier", "/atur-keliling", "/pelanggan", "/raport"];
 
 function Layout() {
   const { pathname } = useLocation();
@@ -133,7 +133,8 @@ export default function App() {
           <Route path="riwayat" element={<RiwayatPage />} />
           <Route path="cadangan" element={<CadanganPage />} />
           <Route path="pulihkan-data" element={<PulihkanDataPage />} />
-          <Route path="hapus-data" element={<HapusDataPage />} />
+          <Route path="hapus-data" element={<HapusDataPage key="all" scope="all" />} />
+          <Route path="hapus-catatan" element={<HapusDataPage key="records" scope="records" />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

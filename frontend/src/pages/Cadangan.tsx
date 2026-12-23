@@ -35,6 +35,11 @@ export default function CadanganPage() {
         <Link to="/pulihkan-data" className="btn btn-quiet w-full">Pulihkan data…</Link>
       </section>
       <section className="card mt-8 space-y-4">
+        <h2 className="text-lg">Hapus catatan harian</h2>
+        <p className="text-muted">Mengosongkan absensi, checklist, kasir, dan catatan lain. Staf, tugas, resep, dan pengaturan tetap ada.</p>
+        <Link to="/hapus-catatan" className="btn btn-danger w-full">Hapus catatan harian…</Link>
+      </section>
+      <section className="card mt-4 space-y-4">
         <h2 className="text-lg">Hapus semua data</h2>
         <p className="text-muted">Mengosongkan aplikasi seperti baru. Hanya akunmu yang tersisa.</p>
         <Link to="/hapus-data" className="btn btn-danger w-full">Hapus semua data…</Link>

@@ -7,7 +7,9 @@ import app from "../src/app";
 import prisma from "../src/prismaClient";
 import { gunzipSync } from "zlib";
 import { hashSecret, tokenId } from "../src/lib/secret";
+import { Prisma } from "@prisma/client";
 import { readBackup, restoreBackup } from "../src/services/backupService";
+import { KEPT_TABLES, RECORD_TABLES } from "../src/services/resetService";
 
 const PIN = "25802580";
 const D = "2026-12-17";
@@ -1184,6 +1186,54 @@ describe("cadangan data", () => {
     return { status: res.status, body: (await res.json()) as { message?: string; staff?: number } };
   };
   const isi = async (who: Who) => Buffer.from(await (await unduh(who)).arrayBuffer());
+
+  const hapusCatatan = (who: Who, phrase = "HAPUS CATATAN", pin = PIN) => call(who, "POST", "/admin/reset-records", { phrase, pin });
+
+  it("hapus catatan: setiap tabel jelas dihapus atau disimpan", () => {
+    expect([...RECORD_TABLES, ...KEPT_TABLES].sort()).toEqual(Prisma.dmmf.datamodel.models.map((m) => m.name).sort());
+  });
+
+  it("hapus catatan: pengamannya sama, dan kalimat hapus semua tidak berlaku", async () => {
+    await masuk("juno");
+    expect((await hapusCatatan("hana")).status).toBe(403);
+    expect((await hapusCatatan("admin")).body.message).toContain("Unduh cadangan dulu");
+    await unduh("admin");
+    expect((await hapusCatatan("admin", "HAPUS SEMUA")).status).toBe(400);
+    expect((await hapus("admin", "HAPUS CATATAN")).status).toBe(400);
+    expect((await hapusCatatan("admin", "HAPUS CATATAN", "13571357")).body.message).toBe("PIN salah.");
+    expect(await prisma.attendance.count()).toBe(1);
+  });
+
+  it("hapus catatan: catatan habis, yang lain utuh, jadwal selesai tidak ditagih lagi", async () => {
+    await masuk("juno"); await kirim("juno");
+    const who = { staffId: "juno", staffName: "juno" };
+    const now = new Date();
+    const photo = await prisma.photo.create({ data: { data: Buffer.from("foto"), staffId: "juno" } });
+    await prisma.purchase.create({ data: { key: "k1", bizDate: D, shift: "pg", at: now, item: "Gula", amount: 5000, photoId: photo.id, ...who } });
+    await prisma.walletEntry.create({ data: { bizDate: D, at: now, amount: 1000, ...who } });
+    await prisma.supplyEntry.create({ data: { supplierId: "bs", type: "in", bizDate: D, at: now, quantities: { cr: 3 }, source: "manual", ...who } });
+    await prisma.event.create({ data: { kind: "an", title: "Info", date: D, createdAt: now, ...who, reads: { create: { staffId: "juno", at: now } } } });
+    await prisma.customer.create({ data: { name: "Tamu", phone: "0812", consentAt: now, bizDate: D, ...who } });
+    await prisma.dayNote.create({ data: { date: "2026-12-25", closed: true } });
+    await prisma.doc.create({ data: { id: "dok", kind: "sop", title: "SOP", body: {}, notes: { create: { kind: "cp", text: "Manis", at: now, ...who } } } });
+    await prisma.coffeeLine.create({ data: { id: "biji", name: "Biji", type: "esp", calibrations: { create: { bizDate: D, shift: "pg", mode: "new", at: now, ...who } } } });
+    const jadwal = (id: string, every: number, firstDue: string, due?: string) =>
+      prisma.maintenance.create({ data: { id, kind: "mt", name: id, every, unit: every ? "d" : "", firstDue, since: firstDue, ...(due ? { logs: { create: { due, date: D, at: now, ...who } } } : {}) } });
+    await jadwal("rutin", 7, "2026-12-03", D); await jadwal("sekali", 0, "2026-12-10", "2026-12-10"); await jadwal("telat", 30, "2026-12-01");
+    const due = async () => ((await ok("admin", "GET", "/maintenance")).items as { id: string; due: string | null; state: string }[]).filter((i) => i.due).map((i) => [i.id, i.due, i.state]);
+    const dueBefore = await due();
+    expect(dueBefore).toEqual([["telat", "2026-12-01", "late"], ["rutin", "2026-12-24", "next"]]);
+
+    const count = async () => Object.fromEntries(await Promise.all(Prisma.dmmf.datamodel.models.map(async (m) => [m.name, await (prisma as unknown as Record<string, { count(): Promise<number> }>)[m.name[0].toLowerCase() + m.name.slice(1)].count()] as const)));
+    await unduh("admin");
+    const before = await count();
+    expect((await hapusCatatan("admin")).status).toBe(204);
+    const after = await count();
+    for (const t of RECORD_TABLES) expect(after[t], t).toBe(0);
+    for (const t of KEPT_TABLES) expect(after[t], t).toBe(before[t] + (t === "ActivityLog" ? 1 : 0));
+    expect(await due()).toEqual(dueBefore);
+    await masuk("juno"); // sesi dan akun staf tetap berlaku
+  });
 
   it("pulihkan dari website: unduh, hapus, lalu kembali utuh", async () => {
     await masuk("juno"); await kirim("juno");

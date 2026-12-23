@@ -4,7 +4,7 @@ import express, { Router, type Request } from "express";
 import prisma from "../prismaClient";
 import { handle } from "../lib/httpError";
 import { makeBackup } from "../services/backupService";
-import { resetAll } from "../services/resetService";
+import { resetAll, resetRecords } from "../services/resetService";
 import { restoreOnline } from "../services/restoreService";
 import { listDevices, revokeDevice, setDeviceKind } from "../services/deviceService";
 import { createStaff, listStaff, resetPin, updateStaff } from "../services/staffService";
@@ -78,6 +78,7 @@ r.get("/backup", handle(async (req, res) => {
   res.type("application/gzip").send(await makeBackup(req.staff));
 }));
 
+r.post("/reset-records", done((q) => resetRecords(q.staff, q.body ?? {})));
 r.post("/reset", done((q) => resetAll(q.staff, q.device.id, q.token, q.body ?? {})));
 
 // Berkasnya dikirim mentah, PIN lewat header. Vercel menolak kiriman di atas 4,5 MB.
