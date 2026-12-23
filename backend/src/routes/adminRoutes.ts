@@ -4,6 +4,7 @@ import { Router, type Request } from "express";
 import prisma from "../prismaClient";
 import { handle } from "../lib/httpError";
 import { makeBackup } from "../services/backupService";
+import { resetAll } from "../services/resetService";
 import { listDevices, revokeDevice, setDeviceKind } from "../services/deviceService";
 import { createStaff, listStaff, resetPin, updateStaff } from "../services/staffService";
 import { getPlace, setPlace } from "../services/locationService";
@@ -75,6 +76,8 @@ r.patch("/suppliers/:id", done((q) => updateSupplier(q.params.id, q.body ?? {}, 
 r.get("/backup", handle(async (req, res) => {
   res.type("application/gzip").send(await makeBackup(req.staff));
 }));
+
+r.post("/reset", done((q) => resetAll(q.staff, q.device.id, q.token, q.body ?? {})));
 
 r.get("/activity", handle(async (_req, res) => res.json(await prisma.activityLog.findMany({ orderBy: { createdAt: "desc" }, take: 100 }))));
 

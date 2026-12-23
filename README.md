@@ -23,6 +23,7 @@ App operasional kedai: login staf, absensi, checklist, kasir, dan stok. Penggant
 - [x] Cetak label prepare lewat printer thermal
 - [x] Pola kerja di raport, Ngulik, belajar kopi bertahap, dan kartu proses beans
 - [x] Unduh cadangan data dan pemulihannya
+- [x] Hapus semua data (khusus admin)
 - [ ] Uji coba di Vercel dan Supabase, lalu di HP dan tablet asli (setelah semua fitur selesai)
 
 ## Menjalankan di komputer
@@ -72,6 +73,12 @@ npm run db:pulihkan -- "C:/lokasi/cadangan-kopi-parang-2026-12-17.json.gz"
 ```
 
 Jangan menjalankan `db:bawaan`, `db:contoh`, atau `siapkan` sebelumnya. Perintah ini menampilkan PIN awal admin satu kali. PIN staf lain direset admin lewat halaman Staf.
+
+### Hapus semua data
+
+Khusus admin: Lainnya, "Cadangan data", lalu "Hapus semua data". Wajib mengunduh cadangan (paling lama 30 menit sebelumnya), mengetik `HAPUS SEMUA`, dan memasukkan PIN. Yang tersisa hanya akun admin itu, perangkatnya, dan satu catatan riwayat. Foto nota tidak ada di cadangan, jadi hilang permanen.
+
+Untuk mengisi lagi tugas, bahan, dan dokumen bawaan, jalankan `npm run db:bawaan`. Untuk memulihkan cadangan, pakai database baru yang kosong seperti di atas, karena akun admin masih tersisa di database ini.
 
 ## Tes
 

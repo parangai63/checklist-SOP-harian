@@ -1137,6 +1137,48 @@ describe("cadangan data", () => {
     expect((await prisma.staff.findUniqueOrThrow({ where: { id: "juno" } })).mustChangePin).toBe(true);
   });
 
+  const hapus = (who: Who, phrase = "HAPUS SEMUA", pin = PIN) => call(who, "POST", "/admin/reset", { phrase, pin });
+
+  it("hapus semua: ditolak tanpa hak, kalimat, cadangan baru, atau PIN", async () => {
+    expect((await hapus("hana")).status).toBe(403);
+    expect((await hapus("admin")).body.message).toContain("Unduh cadangan dulu");
+    await unduh("admin");
+    expect((await hapus("admin", "hapus")).status).toBe(400);
+    expect((await hapus("admin", "HAPUS SEMUA", "13571357")).body.message).toBe("PIN salah.");
+    // createdAt diisi jam asli, bukan jam tiruan, jadi dimundurkan langsung.
+    await prisma.activityLog.updateMany({ where: { entity: "backup" }, data: { createdAt: new Date(Date.now() - 31 * 60_000) } });
+    expect((await hapus("admin")).body.message).toContain("Unduh cadangan dulu");
+    expect(await prisma.staff.count()).toBe(PEOPLE.length);
+    expect(await prisma.task.count()).toBeGreaterThan(0);
+  });
+
+  it("hapus semua: hanya admin itu, perangkat, sesi, dan satu riwayat yang tersisa", async () => {
+    await masuk("juno"); await kirim("juno");
+    const photo = await prisma.photo.create({ data: { data: Buffer.from("foto"), staffId: "juno" } });
+    await prisma.purchase.create({ data: { key: "k1", bizDate: D, shift: "pg", at: new Date(), item: "Gula", amount: 5000, photoId: photo.id, staffId: "juno", staffName: "juno" } });
+    await prisma.staff.create({ data: { id: "admin2", name: "admin2", level: "admin", pinHash } });
+    await unduh("admin");
+    expect((await hapus("admin")).status).toBe(204);
+    const tables = await prisma.$queryRaw<{ t: string }[]>`SELECT tablename t FROM pg_tables WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`;
+    const left: Record<string, number> = {};
+    for (const { t } of tables) {
+      const [{ n }] = await prisma.$queryRawUnsafe<{ n: number }[]>(`SELECT count(*)::int n FROM "${t}"`);
+      if (n) left[t] = n;
+    }
+    expect(left).toEqual({ staff: 1, devices: 1, sessions: 1, activity_logs: 1 });
+    expect(await prisma.activityLog.findFirstOrThrow()).toMatchObject({ actorId: "admin", summary: "Menghapus semua data" });
+    expect((await ok("admin", "GET", "/auth/me")).name).toBe("admin");
+    expect((await call("juno", "GET", "/auth/me")).status).toBe(401);
+  });
+
+  it("hapus semua: dua admin bersamaan tetap menyisakan satu", async () => {
+    await prisma.staff.update({ where: { id: "hana" }, data: { level: "admin" } });
+    await unduh("admin"); await unduh("hana");
+    const codes = (await Promise.all([hapus("admin"), hapus("hana")])).map((r) => r.status);
+    expect(codes.filter((c) => c === 204)).toHaveLength(1);
+    expect(await prisma.staff.count()).toBe(1);
+  });
+
   it("berkas lain ditolak", () => {
     expect(() => readBackup(Buffer.from("bukan cadangan"))).toThrow("rusak");
     expect(() => readBackup(Buffer.from("{}"))).toThrow("bukan cadangan");

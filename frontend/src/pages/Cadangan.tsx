@@ -1,17 +1,20 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api";
 import { Notice, PageHead, today, useAction } from "../components/ui";
+
+/** Mengunduh cadangan dan mengembalikan nama berkasnya. */
+export async function downloadBackup() {
+  const url = URL.createObjectURL(await api.backup());
+  const name = `cadangan-kopi-parang-${today()}.json.gz`;
+  Object.assign(document.createElement("a"), { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  return name;
+}
 
 export default function CadanganPage() {
   const [done, setDone] = useState("");
   const { busy, error, run } = useAction();
-  const download = async () => {
-    const url = URL.createObjectURL(await api.backup());
-    const name = `cadangan-kopi-parang-${today()}.json.gz`;
-    Object.assign(document.createElement("a"), { href: url, download: name }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    setDone(name);
-  };
   return (
     <>
       <PageHead title="Cadangan data" back="/lainnya" />
@@ -24,8 +27,13 @@ export default function CadanganPage() {
         </ul>
         {error && <Notice>{error}</Notice>}
         {done && <Notice tone="ok">{done} sudah diunduh. Cek di folder unduhan.</Notice>}
-        <button className="btn btn-main h-14 w-full text-lg" disabled={busy} onClick={() => { setDone(""); void run(download); }}>{busy ? "Menyiapkan…" : "Unduh cadangan"}</button>
+        <button className="btn btn-main h-14 w-full text-lg" disabled={busy} onClick={() => { setDone(""); void run(async () => setDone(await downloadBackup())); }}>{busy ? "Menyiapkan…" : "Unduh cadangan"}</button>
         <p className="text-sm text-muted">Mengembalikan cadangan dikerjakan dari server, ke database yang kosong. Caranya ada di README.</p>
+      </section>
+      <section className="card mt-8 space-y-4">
+        <h2 className="text-lg">Hapus semua data</h2>
+        <p className="text-muted">Mengosongkan aplikasi seperti baru. Hanya akunmu yang tersisa.</p>
+        <Link to="/hapus-data" className="btn btn-danger w-full">Hapus semua data…</Link>
       </section>
     </>
   );

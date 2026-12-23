@@ -422,6 +422,10 @@ export const api = {
   devices: () => request<Device[]>("GET", "/admin/devices"),
   revokeDevice: (id: string) => request<void>("DELETE", `/admin/devices/${id}`),
   backup: () => request<Blob>("GET", "/admin/backup", undefined, "blob"),
+  resetAll: async (phrase: string, pin: string) => {
+    await request<void>("POST", "/admin/reset", { phrase, pin });
+    forgetCopies();
+  },
   activity: () => request<Activity[]>("GET", "/admin/activity"),
 };
 

@@ -42,6 +42,9 @@ type NewJob = Omit<TickJob, "at"> | Omit<StockJob, "at">;
 export const enqueue = (job: NewJob) => set({ jobs: [...state.jobs.filter((j) => j.key !== job.key), { ...job, at: Date.now() } as Job] });
 export const dismissFailed = (staffId: string) => set({ failed: state.failed.filter((f) => f.staffId !== staffId) });
 
+/** Setelah semua data dihapus, isian lama tidak punya tujuan lagi. */
+export const clearQueue = () => set({ jobs: [], failed: [] });
+
 async function send(j: Job) {
   if (j.type === "stock") return api.saveStock({ ...j.body, at: j.at });
   let id = j.runId;

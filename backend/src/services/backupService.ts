@@ -8,15 +8,15 @@ import { type Actor, logActivity } from "../lib/activity";
 import { hashSecret, randomPin } from "../lib/secret";
 
 type Row = Record<string, unknown>;
-type Table = { findMany(): Promise<Row[]>; count(): Promise<number>; createMany(a: { data: Row[] }): Promise<unknown> };
+type Table = { findMany(): Promise<Row[]>; count(): Promise<number>; createMany(a: { data: Row[] }): Promise<unknown>; deleteMany(): Promise<unknown> };
 type Backup = { app: string; format: number; madeAt: string; tables: Record<string, Row[]> };
 
 const APP = "operasional-kopi-parang";
 const SKIP = ["Session", "Device", "Throttle", "Photo"];
-const tableOf = (db: Prisma.TransactionClient, model: string) => (db as unknown as Record<string, Table>)[model[0].toLowerCase() + model.slice(1)];
+export const tableOf = (db: Prisma.TransactionClient, model: string) => (db as unknown as Record<string, Table>)[model[0].toLowerCase() + model.slice(1)];
 
 /** Tabel induk lebih dulu, supaya baris anak selalu menemukan rujukannya. */
-function tablesInOrder() {
+export function tablesInOrder() {
   const left = Prisma.dmmf.datamodel.models.filter((m) => !SKIP.includes(m.name));
   const out: string[] = [];
   while (left.length) {
