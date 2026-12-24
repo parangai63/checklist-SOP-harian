@@ -54,7 +54,7 @@ export function PhotoInput({ label, value, onChange }: { label: string; value: s
           <button type="button" className="btn btn-quiet absolute right-2 top-2 px-3" aria-label="Hapus foto" onClick={() => onChange("")}><X size={20} aria-hidden /></button>
         </div>
       ) : (
-        <label className={`btn btn-quiet w-full cursor-pointer focus-within:ring-4 focus-within:ring-leaf/40 ${busy ? "opacity-60" : ""}`}>
+        <label className={`btn btn-quiet w-full cursor-pointer focus-within:ring-4 focus-within:ring-accent/40 ${busy ? "opacity-60" : ""}`}>
           <Camera size={20} aria-hidden /> {busy ? "Menyiapkan foto…" : label}
           <input
             type="file" accept="image/*" className="sr-only" disabled={busy}

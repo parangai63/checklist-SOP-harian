@@ -101,13 +101,13 @@ export default function TugasPage() {
             </ul>
           </section>
           {data.learn && (
-            <Link to={`/dokumen/learn?id=${encodeURIComponent(data.learn.id)}`} className="flex items-center justify-between gap-3 rounded-2xl bg-leaf-soft p-4">
+            <Link to={`/dokumen/learn?id=${encodeURIComponent(data.learn.id)}`} className="flex items-center justify-between gap-3 glass rounded-2xl p-4 hover:border-accent/50">
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-leaf">Belajar kopi hari ini</span>
+                <span className="block text-sm font-semibold text-accent">Belajar kopi hari ini</span>
                 <span className="block text-lg font-bold">{data.learn.title}</span>
                 <span className="block text-sm">{data.learn.text}</span>
               </span>
-              <ChevronRight className="shrink-0 text-leaf" aria-hidden />
+              <ChevronRight className="shrink-0 text-accent" aria-hidden />
             </Link>
           )}
           <section className="space-y-3">
@@ -138,7 +138,7 @@ function AreaCard({ a, shift, minutes }: { a: AreaBoard; shift: string; minutes:
   const note = s.run ? s.run.ownerName : minutes < s.opensMin ? `dibuka ${s.opens}` : s.due ? `batas ${s.due}` : "";
   return (
     <li>
-      <Link to={`/tugas/${shift}/${s.stage}/${a.area}`} className="flex h-full flex-col justify-between gap-3 glass rounded-2xl p-4 hover:border-leaf active:bg-line">
+      <Link to={`/tugas/${shift}/${s.stage}/${a.area}`} className="flex h-full flex-col justify-between gap-3 glass rounded-2xl p-4 hover:border-accent/50 active:bg-line">
         <span className="flex items-start justify-between gap-2">
           <span>
             <span className="block text-lg font-bold leading-tight">{a.label}</span>
@@ -159,7 +159,7 @@ function AreaCard({ a, shift, minutes }: { a: AreaBoard; shift: string; minutes:
 
 const FreeCard = ({ to, title, p, sub }: { to: string; title: string; p?: Progress; sub?: string }) => (
   <li>
-    <Link to={to} className="flex min-h-[72px] items-center justify-between gap-3 glass rounded-2xl px-4 py-3 hover:border-leaf active:bg-line">
+    <Link to={to} className="flex min-h-[72px] items-center justify-between gap-3 glass rounded-2xl px-4 py-3 hover:border-accent/50 active:bg-line">
       <span>
         <span className="block font-bold">{title}</span>
         <span className="block text-sm text-muted">{p ? `${p.done} dari ${p.total} selesai` : sub}</span>

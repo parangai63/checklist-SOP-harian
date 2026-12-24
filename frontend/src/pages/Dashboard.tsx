@@ -166,9 +166,9 @@ function Jump({ to, label, n, alert }: { to: string; label: string; n: number; a
       type="button"
       disabled={!n}
       onClick={() => document.getElementById(to)?.scrollIntoView({ block: "start" })}
-      className={`flex min-h-[72px] flex-col justify-center glass rounded-2xl px-4 py-3 text-left ${n && alert ? "border-gold/40 bg-gold-soft text-gold" : ""} ${n ? "hover:border-leaf" : ""}`}
+      className={`flex min-h-[72px] flex-col justify-center glass kpi rounded-2xl py-3 pl-5 pr-4 text-left ${n && alert ? "border-gold/40 bg-gold-soft text-gold" : ""} ${n ? "hover:border-accent/50" : ""}`}
     >
-      <span className="text-2xl font-bold leading-tight">{n}</span>
+      <span className="font-display text-2xl font-bold leading-tight">{n}</span>
       <span className="text-sm font-semibold">{label}</span>
     </button>
   );
@@ -224,7 +224,7 @@ function AttentionCard({ a, busy, act, today }: { a: Dashboard["attention"][numb
             : <button className="btn btn-main" disabled={busy} onClick={() => act(() => api.confirmPresence(a.id))}>Benar ada di kedai</button>}
         </>
       )}
-      {a.forgotOut && <p className="font-medium">Belum absen keluar. <Link className="text-leaf underline" to="/absensi">Isi jam keluarnya</Link></p>}
+      {a.forgotOut && <p className="font-medium">Belum absen keluar. <Link className="text-accent underline" to="/absensi">Isi jam keluarnya</Link></p>}
     </article>
   );
 }

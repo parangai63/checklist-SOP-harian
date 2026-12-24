@@ -6,42 +6,55 @@
   body {
     @apply bg-paper font-sans text-base text-ink antialiased;
   }
-  /* Cahaya kopi susu di belakang kaca. Lapisan fixed, karena background-attachment tidak jalan di iOS. */
+  /* Cahaya kopi di belakang kaca, sama dengan Yantos. Lapisan fixed, karena background-attachment tidak jalan di iOS. */
   body::before {
     content: "";
     @apply pointer-events-none fixed inset-0 -z-10 print:hidden;
     background:
-      radial-gradient(60vmax 50vmax at 100% 0%, #e2c29b 0%, transparent 70%),
-      radial-gradient(55vmax 55vmax at 0% 45%, #e6cdaf 0%, transparent 70%),
-      radial-gradient(60vmax 45vmax at 85% 100%, #dfc3a3 0%, transparent 70%),
-      #f4eee4;
+      radial-gradient(42rem 32rem at 8% -6%, rgb(196 140 98 / 0.45), transparent 60%),
+      radial-gradient(38rem 30rem at 98% 4%, rgb(160 98 58 / 0.38), transparent 60%),
+      radial-gradient(46rem 36rem at 70% 105%, rgb(214 170 120 / 0.4), transparent 62%),
+      radial-gradient(34rem 28rem at -4% 90%, rgb(143 189 127 / 0.22), transparent 60%),
+      linear-gradient(160deg, #f8f1e9 0%, #f2e7db 50%, #ecdccb 100%);
   }
-  h1, h2 {
-    @apply font-bold tracking-tight;
+  h1, h2, h3 {
+    @apply font-display font-bold tracking-tight;
     text-wrap: balance;
   }
   :focus-visible {
-    @apply outline outline-[3px] outline-offset-2 outline-leaf/50;
+    @apply outline outline-[3px] outline-offset-2 outline-accent-light/70;
+  }
+  ::selection {
+    @apply bg-accent-soft;
   }
 }
 
 /* Target sentuh minimal 48 px untuk semua kontrol. */
 @layer components {
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-3xl px-5 font-semibold transition enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -1px 0 rgb(43 31 24 / 0.1), 0 2px 8px rgb(74 44 22 / 0.12);
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-transparent px-5 font-semibold transition enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none;
   }
-  .btn-main {
-    @apply bg-leaf text-white hover:bg-leaf/90;
+  /* btn-on: pilihan atau tab yang sedang aktif. */
+  .btn-main, .btn-on, .glass-pill {
+    @apply bg-gradient-to-br from-accent-light to-accent text-white;
+    box-shadow: 0 6px 16px -6px rgb(107 58 31 / 0.55);
+  }
+  .btn-main:hover:enabled {
+    @apply brightness-110;
   }
   .btn-quiet {
-    @apply bg-mocha/15 text-ink hover:bg-mocha/25;
+    @apply border-white/75 bg-white/60 text-ink hover:bg-white/90;
+    box-shadow: 0 0 0 1px rgb(107 58 31 / 0.12), 0 1px 3px rgb(70 58 38 / 0.1);
   }
   .btn-danger {
     @apply bg-brick text-white hover:bg-brick/90;
+    box-shadow: 0 6px 16px -6px rgb(162 56 37 / 0.55);
   }
   .input {
-    @apply min-h-12 w-full rounded-2xl border border-mocha/40 bg-surface/80 px-4 text-base text-ink placeholder:text-muted/80;
+    @apply min-h-12 w-full rounded-xl border border-accent/30 bg-white/75 px-4 text-base text-ink transition placeholder:text-muted/80 focus:border-accent-light focus:bg-white focus:outline-none focus:ring-4 focus:ring-accent-light/30;
+  }
+  .brand-text {
+    @apply bg-gradient-to-r from-accent to-accent-light bg-clip-text font-display font-bold tracking-tight text-transparent;
   }
 
   /*
@@ -49,42 +62,62 @@
    * terlihat bedanya, sedangkan puluhan kartu ber-blur membuat tablet murah tersendat.
    */
   .glass {
-    @apply border border-white/80 bg-surface/60;
-    background-image: linear-gradient(135deg, rgb(255 255 255 / 0.5), transparent 45%);
-    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(139 94 60 / 0.12), 0 0 0 1px rgb(139 94 60 / 0.1), 0 8px 24px -8px rgb(74 44 22 / 0.22);
+    @apply border border-white/75 bg-white/60;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 10px 30px -8px rgb(70 58 38 / 0.16), 0 2px 6px rgb(70 58 38 / 0.05);
   }
   .card {
-    @apply glass rounded-3xl p-5;
+    @apply glass rounded-2xl p-5;
+  }
+  /* Kartu angka: garis cokelat di tepi kiri. */
+  .kpi {
+    @apply relative overflow-hidden before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-gradient-to-b before:from-accent-light before:to-accent before:content-[''];
   }
 
   /* Kaca yang melayang di atas isi yang bergerak: hanya ini yang memakai blur. */
-  .glass-bar, .glass-dark, .glass-sheet {
-    -webkit-backdrop-filter: blur(20px) saturate(1.7);
-    backdrop-filter: blur(20px) saturate(1.7);
+  .glass-bar, .glass-sheet {
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    backdrop-filter: blur(22px) saturate(1.7);
   }
   .glass-bar {
-    @apply border border-white/80 bg-surface/70;
-    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(139 94 60 / 0.1), 0 8px 28px -8px rgb(74 44 22 / 0.28);
+    @apply border border-white/60;
+    background-image: linear-gradient(135deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.28));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 8px 28px -10px rgb(70 58 38 / 0.2);
   }
-  .glass-dark {
-    @apply border border-white/20 bg-espresso/85;
-    background-image: linear-gradient(150deg, rgb(255 226 190 / 0.12), transparent 40%, rgb(255 226 190 / 0.07));
-    box-shadow: inset 0 1px 0 rgb(255 240 220 / 0.35), inset 0 -1px 0 rgb(255 240 220 / 0.1), 0 12px 32px -8px rgb(43 31 24 / 0.5);
+  /* Menu bawah menindih isi halaman, jadi lebih pekat supaya tulisannya tetap terbaca. */
+  .glass-nav {
+    @apply bg-paper/60;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 0 0 1px rgb(107 58 31 / 0.1), 0 10px 30px -8px rgb(70 58 38 / 0.4);
   }
   .glass-sheet {
-    @apply border border-white/80 bg-paper/95;
+    @apply border border-white/75 bg-paper/95;
     box-shadow: inset 0 1px 0 #fff, 0 24px 60px -12px rgb(43 31 24 / 0.5);
   }
-  /* Menu yang sedang dibuka: gelembung krem di atas kaca gelap. */
-  .glass-pill {
-    @apply bg-paper text-espresso;
-    background-image: linear-gradient(180deg, #fff, transparent 60%);
-    box-shadow: inset 0 1px 0 #fff, 0 3px 10px rgb(0 0 0 / 0.28);
+
+  /* Layar masuk: panel roast dengan pola biji kopi di kiri, kartu terang di kanan. */
+  .gate-art {
+    background:
+      radial-gradient(48rem 36rem at 18% 12%, rgb(168 101 61 / 0.55), transparent 62%),
+      radial-gradient(40rem 32rem at 45% 95%, rgb(214 170 120 / 0.28), transparent 60%),
+      radial-gradient(30rem 26rem at -6% 80%, rgb(90 138 76 / 0.22), transparent 60%),
+      linear-gradient(150deg, #4a2714 0%, #2e180c 55%, #1c0f07 100%);
+  }
+  .gate-art::before {
+    content: "";
+    @apply absolute inset-0 opacity-[0.13];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f2dece' stroke-width='2'%3E%3Cellipse cx='18' cy='18' rx='8' ry='11' transform='rotate(28 18 18)'/%3E%3Cpath d='M14 9c5 4 3 13 8 18' stroke-linecap='round'/%3E%3Cellipse cx='54' cy='54' rx='8' ry='11' transform='rotate(-32 54 54)'/%3E%3Cpath d='M58 45c-5 4-3 13-8 18' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: linear-gradient(160deg, #000 10%, transparent 75%);
+    mask-image: linear-gradient(160deg, #000 10%, transparent 75%);
+  }
+  @screen lg {
+    .gate-card {
+      background: linear-gradient(165deg, rgb(255 252 248), rgb(246 236 226));
+      box-shadow: 0 0 80px rgb(20 10 4 / 0.45), inset 1px 0 0 rgb(255 255 255 / 0.8);
+    }
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    .glass, .glass-bar { @apply bg-surface; }
-    .glass-dark { @apply bg-espresso; }
+    .glass { @apply bg-white; }
+    .glass-bar { @apply bg-paper bg-none; }
     .glass-sheet { @apply bg-paper; }
   }
   @media print {

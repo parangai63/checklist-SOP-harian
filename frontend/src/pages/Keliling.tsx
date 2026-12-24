@@ -69,7 +69,7 @@ export default function KelilingPage() {
           <h2 className="text-xl">Refill shift {refill.label.toLowerCase()}</h2>
           <p className="text-muted">Boleh diisi saat sisa sekitar 3/4. Wajib diisi saat sisa sekitar setengah. Ketuk barang yang baru kamu isi.</p>
           {data.refill.length > 1 && (
-            <div className="flex gap-2">{data.refill.map((r) => <button key={r.shift} aria-pressed={r === refill} className={`btn ${r === refill ? "bg-espresso text-paper" : "btn-quiet"}`} onClick={() => setShift(r.shift)}>{r.label}</button>)}</div>
+            <div className="flex gap-2">{data.refill.map((r) => <button key={r.shift} aria-pressed={r === refill} className={`btn ${r === refill ? "btn-on" : "btn-quiet"}`} onClick={() => setShift(r.shift)}>{r.label}</button>)}</div>
           )}
           {refill.areas.map((a) => <RefillCard key={a.area} a={a} shift={refill.shift} canFill={refill.canFill} busy={busy} act={act} />)}
         </section>
@@ -225,7 +225,7 @@ function FindingDialog({ t, issues, onClose, onSaved }: { t: Target; issues: str
             <div className="grid grid-cols-2 gap-2">
               {issues.map((i) => {
                 const on = pick.includes(i);
-                return <button key={i} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== i) : [...pick, i])} className={`min-h-14 rounded-xl border-2 px-3 py-2 text-left font-semibold leading-tight ${on ? "border-leaf bg-leaf-soft" : "border-mocha/30 bg-surface/70"}`}>{i}</button>;
+                return <button key={i} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== i) : [...pick, i])} className={`min-h-14 rounded-xl border-2 px-3 py-2 text-left font-semibold leading-tight ${on ? "border-accent bg-accent-soft" : "border-accent/20 bg-surface/70"}`}>{i}</button>;
               })}
             </div>
           </fieldset>

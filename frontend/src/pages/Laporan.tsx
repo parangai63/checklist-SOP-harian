@@ -54,7 +54,7 @@ export default function LaporanPage() {
           <div className="grid grid-cols-2 gap-3">
             {CREATE.map(({ id, icon: Icon, label, sub }) => (
               <button key={id} className="flex min-h-[104px] flex-col items-start gap-2 glass rounded-2xl p-4 text-left active:bg-line" onClick={() => { setSaved(""); setForm(id); }}>
-                <Icon className="text-leaf" aria-hidden />
+                <Icon className="text-accent" aria-hidden />
                 <span><span className="block text-lg font-bold leading-tight">{label}</span><span className="block text-sm text-muted">{sub}</span></span>
               </button>
             ))}
@@ -226,7 +226,7 @@ function ReportForm({ type, data, onClose, onDone }: { type: Form; data: ReportP
           </Field>
         ) : item(beans ? "Nama beans" : "Nama menu", 60, beans ? "" : "Americano, croissant")}
         {f.kind !== "wp" && used.length > 0 && (
-          <div className="flex flex-wrap gap-2" aria-label="Pilihan sebelumnya">{used.map((u) => <button key={u} type="button" aria-pressed={f.item === u} className={`btn px-4 ${f.item === u ? "bg-leaf text-white" : "btn-quiet"}`} onClick={() => set({ item: u })}>{u}</button>)}</div>
+          <div className="flex flex-wrap gap-2" aria-label="Pilihan sebelumnya">{used.map((u) => <button key={u} type="button" aria-pressed={f.item === u} className={`btn px-4 ${f.item === u ? "btn-on" : "btn-quiet"}`} onClick={() => set({ item: u })}>{u}</button>)}</div>
         )}
         {f.kind === "kf" ? <Field label="Dose (gram)"><input className="input" inputMode="decimal" required placeholder="15" value={f.dose} onChange={(e) => set({ dose: e.target.value.replace(/[^\d.,]/g, "").slice(0, 5) })} /></Field>
           : qty(f.kind === "ke" ? "Jumlah pull shot" : "Jumlah")}

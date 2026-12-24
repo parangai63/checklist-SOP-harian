@@ -118,7 +118,7 @@ function Report({ data, onPick }: { data: SupplyPage; onPick: (r: { from: string
     <section className="space-y-3">
       <h2 className="text-xl">Terjual{r.bill && " dan tagihan"}</h2>
       <div className="card space-y-4">
-        <div className="flex flex-wrap gap-2">{presets.map((p) => <button key={p.label} className={`btn ${r.from === p.from && r.to === today ? "bg-espresso text-paper" : "btn-quiet"}`} onClick={() => onPick({ from: p.from, to: today })}>{p.label}</button>)}</div>
+        <div className="flex flex-wrap gap-2">{presets.map((p) => <button key={p.label} className={`btn ${r.from === p.from && r.to === today ? "btn-on" : "btn-quiet"}`} onClick={() => onPick({ from: p.from, to: today })}>{p.label}</button>)}</div>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Dari"><input className="input" type="date" max={r.to} value={r.from} onChange={(e) => e.target.value && onPick({ from: e.target.value, to: r.to })} /></Field>
           <Field label="Sampai"><input className="input" type="date" min={r.from} max={today} value={r.to} onChange={(e) => e.target.value && onPick({ from: r.from, to: e.target.value })} /></Field>

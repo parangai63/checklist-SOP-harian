@@ -66,7 +66,7 @@ function ItemForm({ item, onClose, onDone }: { item?: StockItem; onClose: () => 
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
                 {DAYS.map(([d, n]) => {
                   const on = f.targetDays.includes(d);
-                  return <button key={d} type="button" aria-pressed={on} className={`btn px-2 ${on ? "bg-leaf text-white" : "btn-quiet"}`} onClick={() => setF({ ...f, targetDays: on ? f.targetDays.replace(d, "") : f.targetDays + d })}>{n}</button>;
+                  return <button key={d} type="button" aria-pressed={on} className={`btn px-2 ${on ? "btn-on" : "btn-quiet"}`} onClick={() => setF({ ...f, targetDays: on ? f.targetDays.replace(d, "") : f.targetDays + d })}>{n}</button>;
                 })}
               </div>
             </fieldset>

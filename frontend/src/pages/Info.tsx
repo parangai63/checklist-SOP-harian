@@ -54,7 +54,7 @@ export function EventCard({ e, today, reload, onEdit, past = false }: { e: Event
         <h3 className="text-lg font-bold leading-snug">{e.title}</h3>
         <p className="text-[15px] text-muted first-letter:uppercase">{when(e, today)}{e.shiftLabel && `. Shift ${e.shiftLabel.toLowerCase()}`}</p>
       </div>
-      {e.kind === "rs" && <p>{[`Atas nama ${e.guest}`, `${e.guests} orang`].join(", ")}{e.phone && <>. <a className="inline-flex min-h-12 items-center font-semibold text-leaf underline underline-offset-4" href={`tel:${e.phone}`}>{e.phone}</a></>}</p>}
+      {e.kind === "rs" && <p>{[`Atas nama ${e.guest}`, `${e.guests} orang`].join(", ")}{e.phone && <>. <a className="inline-flex min-h-12 items-center font-semibold text-accent underline underline-offset-4" href={`tel:${e.phone}`}>{e.phone}</a></>}</p>}
       {e.place && <p>Tempat: {e.place}</p>}
       {e.kind === "tk" && !e.doneBy && <p>Penanggung jawab: {e.assigneeName ?? "siapa saja"}</p>}
       {e.doneBy && <p>Diselesaikan {e.doneBy}{e.doneAt && `, ${tanggal(e.doneAt)}`}</p>}
@@ -81,7 +81,7 @@ export function EventsNow({ list, today, reload }: { list: EventItem[]; today: s
       <h2 className="text-xl">Perhatian{unread > 0 && ` (${unread} belum dibaca)`}</h2>
       <div className="card divide-y divide-line py-1">
         {sorted.slice(0, 5).map((e) => <div key={e.id} className="py-4"><EventCard e={e} today={today} reload={reload} /></div>)}
-        <Link to="/info" className="flex min-h-14 items-center font-semibold text-leaf underline underline-offset-4">{list.length > 5 ? `Lihat ${list.length - 5} lainnya` : "Semua event dan pengumuman"}</Link>
+        <Link to="/info" className="flex min-h-14 items-center font-semibold text-accent underline underline-offset-4">{list.length > 5 ? `Lihat ${list.length - 5} lainnya` : "Semua event dan pengumuman"}</Link>
       </div>
     </section>
   );

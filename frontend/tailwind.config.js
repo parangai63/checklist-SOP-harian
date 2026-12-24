@@ -1,23 +1,27 @@
 /** @type {import('tailwindcss').Config} */
-// Cokelat espresso, mocha, krem, dan hijau daun. Emas hanya untuk "menunggu", bata hanya untuk masalah.
+// Tema kaca yang sama dengan Yantos Roastery. Cokelat (accent) untuk tombol, menu, pilihan, dan tautan.
+// Hijau hanya untuk "selesai/aman", emas hanya untuk "menunggu", bata hanya untuk masalah.
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        paper: "#F4EEE4",
-        surface: "#FFFDF9",
-        sunk: "#EAE1D3",
-        line: "#DDD1BF",
-        ink: "#2B211A",
+        paper: "#F3EBE2",
+        surface: "#FFFFFF",
+        sunk: "#EBDED0",
+        line: "#DECDBC",
+        ink: "#241A14",
         muted: "#5C4D40",
         espresso: "#2B1F18",
-        mocha: "#8B5E3C",
+        accent: { DEFAULT: "#6B3A1F", light: "#9A5A34", soft: "#F0DCCB" },
         leaf: { DEFAULT: "#2A634A", soft: "#DCEBE1" },
         gold: { DEFAULT: "#7A4B08", soft: "#FBEFD3" },
         brick: { DEFAULT: "#A23825", soft: "#F9E4DE" },
       },
-      fontFamily: { sans: ['"Plus Jakarta Sans Variable"', "system-ui", "sans-serif"] },
+      fontFamily: {
+        sans: ['"IBM Plex Sans Variable"', "system-ui", "sans-serif"],
+        display: ['"Bricolage Grotesque Variable"', "system-ui", "sans-serif"],
+      },
     },
   },
   plugins: [],

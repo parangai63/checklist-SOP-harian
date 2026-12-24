@@ -78,7 +78,7 @@ export default function AreaPage() {
         <nav aria-label="Tahap" className="flex gap-2">
           {SHIFT_STAGES[def.area === "ksr" ? "ksr" : def.shift]?.map((s) => (
             <Link key={s} replace to={`/tugas/${def.shift}/${s}/${def.area}`} aria-current={s === def.stage ? "page" : undefined}
-              className={`btn ${s === def.stage ? "bg-espresso text-paper" : "btn-quiet"}`}>
+              className={`btn ${s === def.stage ? "btn-on" : "btn-quiet"}`}>
               {STAGE_LABEL[s]}
             </Link>
           ))}

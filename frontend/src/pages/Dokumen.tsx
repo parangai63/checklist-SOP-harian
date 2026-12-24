@@ -38,7 +38,7 @@ export default function DokumenPage() {
     <div className="space-y-5">
       <PageHead title="Resep dan panduan" back="/lainnya" action={data.canEdit ? <button className="btn btn-main" onClick={() => setEdit("new")}><Plus size={20} aria-hidden /> Tambah</button> : undefined} />
       <nav aria-label="Jenis" className="flex flex-wrap gap-2">
-        {KINDS.map(([id, label]) => <Link key={id} replace to={`/dokumen/${id}`} aria-current={id === kind ? "page" : undefined} className={`btn px-4 ${id === kind ? "bg-espresso text-paper" : "btn-quiet"}`}>{label}</Link>)}
+        {KINDS.map(([id, label]) => <Link key={id} replace to={`/dokumen/${id}`} aria-current={id === kind ? "page" : undefined} className={`btn px-4 ${id === kind ? "btn-on" : "btn-quiet"}`}>{label}</Link>)}
       </nav>
       {error && <Notice>{error}</Notice>}
       {data.learners.length > 0 && <Learners list={data.learners} reload={reload} />}
@@ -161,7 +161,7 @@ function Reader({ d, data, onBack, onEdit }: { d: Doc; data: DocList; onBack: ()
               <li key={k} className="break-words">
                 {i.text}
                 {i.hint && (/^https?:\/\//.test(i.hint)
-                  ? <a className="block break-all py-3 text-sm text-leaf underline" href={i.hint} target="_blank" rel="noreferrer">{i.hint}</a>
+                  ? <a className="block break-all py-3 text-sm text-accent underline" href={i.hint} target="_blank" rel="noreferrer">{i.hint}</a>
                   : <span className="block text-sm text-muted">{i.hint}</span>)}
               </li>
             ))}

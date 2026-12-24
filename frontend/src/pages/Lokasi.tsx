@@ -20,7 +20,7 @@ export default function LokasiPage() {
         {place ? (
           <p>
             Titik sudah diatur, radius {place.radius} meter.{" "}
-            <a className="inline-flex min-h-12 items-center font-semibold text-leaf underline" href={`https://www.google.com/maps?q=${place.lat},${place.lng}`} target="_blank" rel="noreferrer">Lihat di peta</a>
+            <a className="inline-flex min-h-12 items-center font-semibold text-accent underline" href={`https://www.google.com/maps?q=${place.lat},${place.lng}`} target="_blank" rel="noreferrer">Lihat di peta</a>
           </p>
         ) : (
           <Notice tone="wait">Titik kedai belum diatur.</Notice>

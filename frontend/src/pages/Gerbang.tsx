@@ -10,16 +10,31 @@ import { PIN_LENGTH, PinPad } from "../components/PinPad";
 
 export function GateFrame({ children }: { children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-5 py-8">
-      <div className="flex items-center gap-3">
-        <img src="/logo-hitam.png" alt="" width={56} height={56} />
-        <div>
-          <p className="text-lg font-bold leading-tight">Kopi Parang</p>
-          <p className="text-muted">Operasional</p>
+    <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      {/* Hanya di layar lebar. Di HP dan tablet tegak, kartunya memenuhi layar. */}
+      <aside className="gate-art sticky top-0 hidden h-dvh flex-col justify-between p-12 text-paper lg:flex">
+        <div className="relative flex items-center gap-4">
+          <img src="/logo-putih.png" alt="" width={64} height={64} />
+          <p className="font-display text-xl font-bold">Kopi Parang</p>
         </div>
-      </div>
-      {children}
-    </main>
+        <div className="relative max-w-xl">
+          <p className="font-display text-[clamp(2.5rem,4.4vw,4.5rem)] font-bold leading-[1.05] tracking-tight">Buka rapi.<br />Tutup tenang.</p>
+          <p className="mt-4 text-xl text-paper/80">Absensi, checklist, kasir, dan stok kedai di satu tempat.</p>
+        </div>
+      </aside>
+      <main className="gate-card relative min-h-dvh lg:-ml-9 lg:rounded-l-[36px]">
+        <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-5 py-8">
+          <div className="flex items-center gap-3 lg:hidden">
+            <img src="/logo-hitam.png" alt="" width={56} height={56} />
+            <div>
+              <p className="brand-text text-xl leading-tight">Kopi Parang</p>
+              <p className="text-muted">Operasional</p>
+            </div>
+          </div>
+          {children}
+        </div>
+      </main>
+    </div>
   );
 }
 

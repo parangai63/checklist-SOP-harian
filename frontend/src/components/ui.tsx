@@ -8,7 +8,7 @@ import { homeFor } from "../menu";
 export function Notice({ tone = "bad", children }: { tone?: "bad" | "ok" | "wait"; children: ReactNode }) {
   const color = { bad: "bg-brick-soft text-brick", ok: "bg-leaf-soft text-leaf", wait: "bg-gold-soft text-gold" }[tone];
   return (
-    <p role={tone === "bad" ? "alert" : "status"} className={`rounded-2xl px-4 py-3 text-[15px] font-medium ${color}`}>
+    <p role={tone === "bad" ? "alert" : "status"} className={`rounded-xl border border-white/70 px-4 py-3 text-[15px] font-medium ${color}`}>
       {children}
     </p>
   );
@@ -27,7 +27,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 export function Toggle({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex min-h-12 cursor-pointer items-center gap-3">
-      <input type="checkbox" className="h-6 w-6 shrink-0 accent-leaf" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input type="checkbox" className="h-6 w-6 shrink-0 accent-accent" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>
         <span className="block font-semibold">{label}</span>
         {hint && <span className="block text-sm text-muted">{hint}</span>}
@@ -69,7 +69,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
         e.preventDefault();
         onClose();
       }}
-      className="m-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto glass-sheet rounded-t-3xl p-5 text-ink outline-none backdrop:bg-espresso/50 sm:mb-auto sm:rounded-3xl"
+      className="m-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto glass-sheet rounded-t-[20px] p-5 text-ink outline-none backdrop:bg-espresso/50 sm:mb-auto sm:rounded-[20px]"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="text-xl">{title}</h2>
@@ -154,7 +154,7 @@ export function useAction() {
 const TONE = { plain: "bg-sunk text-ink", ok: "bg-leaf-soft text-leaf", wait: "bg-gold-soft text-gold", bad: "bg-brick-soft text-brick" };
 export type Tone = keyof typeof TONE;
 export const Tag = ({ tone = "plain", children }: { tone?: Tone; children: ReactNode }) => (
-  <span className={`inline-block rounded-lg px-2.5 py-1 text-sm font-semibold ${TONE[tone]}`}>{children}</span>
+  <span className={`inline-block rounded-full border border-white/70 px-3 py-1 text-sm font-semibold ${TONE[tone]}`}>{children}</span>
 );
 
 type Option = { id: string; label: string; hint?: string; disabled?: boolean };
@@ -170,7 +170,7 @@ export function Choice({ label, value, options, onChange }: { label: string; val
             aria-pressed={value === o.id}
             disabled={o.disabled}
             onClick={() => onChange(o.id)}
-            className={`min-h-14 rounded-xl border-2 px-3 py-2 text-left leading-tight disabled:opacity-50 ${value === o.id ? "border-leaf bg-leaf-soft" : "border-mocha/30 bg-surface/70"}`}
+            className={`min-h-14 rounded-xl border-2 px-3 py-2 text-left leading-tight disabled:opacity-50 ${value === o.id ? "border-accent bg-accent-soft" : "border-accent/20 bg-surface/70"}`}
           >
             <span className="block font-semibold">{o.label}</span>
             {o.hint && <span className="block text-sm text-muted">{o.hint}</span>}

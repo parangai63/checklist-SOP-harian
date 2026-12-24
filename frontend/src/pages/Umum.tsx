@@ -32,8 +32,8 @@ export function Lainnya() {
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {g.items.map(({ to, icon: Icon, title, sub }) => (
               <li key={to}>
-                <Link to={to} className="flex h-full min-h-[72px] items-center gap-4 glass rounded-2xl px-4 py-3 hover:border-leaf active:bg-line">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-leaf-soft text-leaf"><Icon size={22} aria-hidden /></span>
+                <Link to={to} className="flex h-full min-h-[72px] items-center gap-4 glass rounded-2xl px-4 py-3 hover:border-accent/50 active:bg-line">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><Icon size={22} aria-hidden /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold">{title}</span>
                     <span className="block text-sm text-muted">{sub}</span>

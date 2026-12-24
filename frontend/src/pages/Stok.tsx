@@ -92,7 +92,7 @@ function Needs({ data }: { data: StockPage }) {
         <ul className="divide-y divide-line">
           {l.map((n) => (
             <li key={n.id} className="flex items-center justify-between gap-3 py-2.5">
-              <span><span className="block font-semibold">{n.name}</span><span className="block text-sm text-muted">ada {n.have}{n.minimum > 0 && `, minimum ${n.minimum}`} {n.unit}</span>{data.recipes[n.id] && <Link className="inline-flex min-h-12 items-center text-[15px] font-semibold text-leaf underline underline-offset-4" to={`/dokumen/pp?id=${encodeURIComponent(data.recipes[n.id])}`}>Lihat resep</Link>}</span>
+              <span><span className="block font-semibold">{n.name}</span><span className="block text-sm text-muted">ada {n.have}{n.minimum > 0 && `, minimum ${n.minimum}`} {n.unit}</span>{data.recipes[n.id] && <Link className="inline-flex min-h-12 items-center text-[15px] font-semibold text-accent underline underline-offset-4" to={`/dokumen/pp?id=${encodeURIComponent(data.recipes[n.id])}`}>Lihat resep</Link>}</span>
               <Tag tone={n.have === 0 ? "bad" : "wait"}>{needText(n)}</Tag>
             </li>
           ))}

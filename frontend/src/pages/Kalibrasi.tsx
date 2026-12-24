@@ -126,7 +126,7 @@ function LineCard({ l, onDuty, reload, onEdit, onNote, onPast }: { l: CoffeeLine
           <button className={`btn ${l.canSame ? "btn-quiet" : "btn-main"}`} disabled={busy} onClick={onEdit}>Isi kalibrasi</button>
         </div>
       )}
-      <div className="flex flex-wrap gap-x-5 text-[15px] font-semibold text-leaf underline underline-offset-4 empty:hidden">
+      <div className="flex flex-wrap gap-x-5 text-[15px] font-semibold text-accent underline underline-offset-4 empty:hidden">
         {onDuty && e && <button className="min-h-12" disabled={busy} onClick={onEdit}>{l.recal ? "Kalibrasi ulang" : e.mode === "none" ? "Ternyata dipakai" : "Ubah isian"}</button>}
         {l.canTaste && tasted && <button className="min-h-12" disabled={busy} onClick={onNote}>Ubah pendapatku</button>}
         {l.canSkip && <button className="min-h-12" disabled={busy} onClick={() => act(() => api.skipTasting(l.id))}>Tidak ada rekan, lewati</button>}
@@ -245,7 +245,7 @@ const Tastes = ({ names, value, onChange }: { names: Record<string, string>; val
           {TASTE_LEVEL.map(([v, n]) => {
             const on = value[k] === v;
             const { [k]: _, ...rest } = value;
-            return <button key={v} type="button" aria-pressed={on} className={`btn px-3 text-sm ${on ? "bg-leaf text-white" : "btn-quiet"}`} onClick={() => onChange(on ? rest : { ...rest, [k]: v })}>{n}</button>;
+            return <button key={v} type="button" aria-pressed={on} className={`btn px-3 text-sm ${on ? "btn-on" : "btn-quiet"}`} onClick={() => onChange(on ? rest : { ...rest, [k]: v })}>{n}</button>;
           })}
         </span>
       </div>
@@ -265,7 +265,7 @@ function TasteDialog({ l, onClose, onDone }: { l: CoffeeLine; onClose: () => voi
         <div className="grid grid-cols-2 gap-2">
           {CHIPS.map((c) => {
             const on = pick.includes(c);
-            return <button key={c} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== c) : [...pick, c])} className={`min-h-14 rounded-xl border-2 px-3 text-left font-semibold ${on ? "border-leaf bg-leaf-soft" : "border-mocha/30 bg-surface/70"}`}>{c}</button>;
+            return <button key={c} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== c) : [...pick, c])} className={`min-h-14 rounded-xl border-2 px-3 text-left font-semibold ${on ? "border-accent bg-accent-soft" : "border-accent/20 bg-surface/70"}`}>{c}</button>;
           })}
         </div>
         <Field label="Catatan"><input className="input" maxLength={120} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
