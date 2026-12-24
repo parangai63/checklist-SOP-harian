@@ -244,7 +244,7 @@ Langkah pindah:
 ## 11. Tampilan
 
 - Bahasa, nama menu, dan istilah yang sudah dikenal staf dipertahankan.
-- Navigasi bawah: Tugas, Lainnya, dan Profil, ditambah Dashboard untuk head dan admin.
+- Navigasi bawah di HP dan tablet tegak: Tugas, Lainnya, dan Profil, ditambah Dashboard untuk head dan admin. Di layar lebar (1024 px ke atas) menjadi sidebar berisi semua menu, dan bisa diringkas menjadi deretan ikon.
 - Tombol minimal 48 px, teks terbaca dari jarak 1 sampai 2 meter, dan status tidak hanya dibedakan warna.
 - Gaya bersih dan lega sesuai hasil diskusi, dengan warna khas Kopi Parang: cokelat espresso, krem, dan hijau daun.
 - Pesan tidak menyalahkan staf.

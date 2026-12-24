@@ -154,7 +154,7 @@ export default function AreaPage() {
         return (
           <section key={g}>
             <h2 className="mb-2 text-lg">{g}</h2>
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
               {list.map((t) => (
                 <TaskRow key={t.id} t={t} editable={editable} busy={!!sending[t.id]} queued={queued.some((j) => j.taskId === t.id)} onToggle={() => void change(t, { status: t.tick?.done ? "" : "done" })} onSkip={() => setSkip(t)} />
               ))}

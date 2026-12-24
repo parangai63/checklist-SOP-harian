@@ -72,7 +72,7 @@ export function Masuk({ notice }: { notice?: string }) {
         <ul className="grid grid-cols-2 gap-3">
           {data.map((s) => (
             <li key={s.id}>
-              <button type="button" className="flex h-full min-h-20 w-full flex-col justify-center rounded-2xl bg-surface px-4 py-3 text-left active:bg-line" onClick={() => setWho(s)}>
+              <button type="button" className="flex h-full min-h-20 w-full flex-col justify-center rounded-2xl border border-line bg-surface px-4 py-3 text-left active:bg-line" onClick={() => setWho(s)}>
                 <span className="break-words text-lg font-bold leading-tight">{s.name}</span>
                 <span className="text-sm text-muted">{LEVEL_LABEL[s.level]}</span>
               </button>

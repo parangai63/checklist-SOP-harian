@@ -58,7 +58,7 @@ export function PinPad({ label, submitLabel, busy = false, onSubmit }: { label: 
               type="button"
               disabled={busy}
               aria-label={k === "hapus" ? "Hapus satu angka" : undefined}
-              className="grid h-16 touch-none place-items-center rounded-2xl bg-surface text-2xl font-semibold active:bg-line disabled:opacity-50"
+              className="grid h-16 touch-none place-items-center rounded-2xl border border-line bg-surface text-2xl font-semibold active:bg-line disabled:opacity-50"
               onPointerDown={(e) => e.button === 0 && press(k)}
               onMouseDown={(e) => e.preventDefault()} // fokus tidak pindah ke tombol angka
               onClick={(e) => e.detail === 0 && press(k)} // Enter/Spasi atau pembaca layar, tanpa pointer

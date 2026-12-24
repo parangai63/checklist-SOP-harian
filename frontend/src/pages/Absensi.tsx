@@ -59,7 +59,7 @@ export default function AbsensiPage() {
             ]} />
           )}
           {data.rows.length > 0 && (
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
               {data.rows.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                   <div className="min-w-0 space-y-1">

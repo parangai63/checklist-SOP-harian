@@ -89,7 +89,7 @@ export function LiburPage() {
         <button className="btn btn-main w-full" disabled={act.busy}>Simpan</button>
       </form>
       {!data ? <LoadState error={error} retry={reload} /> : data.length > 0 && (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {data.map((d) => (
             <li key={d.date} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
               <span>

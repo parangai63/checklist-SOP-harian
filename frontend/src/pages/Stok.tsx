@@ -154,7 +154,7 @@ function PrepForm({ data, reload }: { data: StockPage; reload: () => Promise<voi
         </form>
       )}
       {data.logs.length > 0 && (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {data.logs.map((l) => (
             <li key={l.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
               <span className="min-w-40 flex-1">
@@ -246,7 +246,7 @@ export function SupplyCard({ s }: { s: SupplyStatus }) {
   const l = SUPPLY_LEVEL[s.level];
   return (
     <li>
-      <Link to={`/stok/${s.id}`} className="flex h-full items-center justify-between gap-3 rounded-2xl bg-surface p-4 active:bg-line">
+      <Link to={`/stok/${s.id}`} className="flex h-full items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 active:bg-line">
         <span className="space-y-1">
           <span className="block text-lg font-bold leading-tight">{s.label}</span>
           <span className="block text-sm text-muted">{s.name}{s.total !== null && `, sisa ${s.total} ${s.unit}`}</span>

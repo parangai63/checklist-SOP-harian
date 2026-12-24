@@ -21,7 +21,7 @@ export default function StafPage() {
       {!data || error ? (
         <LoadState error={error} retry={reload} />
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {data.map((s) => (
             <li key={s.id}>
               <button className="flex min-h-[72px] w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-left hover:bg-sunk/50" onClick={() => setEdit(s)}>
@@ -42,7 +42,7 @@ export default function StafPage() {
       {edit && <StafForm staff={edit === "new" ? undefined : edit} onClose={() => setEdit(undefined)} onDone={done} />}
       {pin && (
         <Dialog title={`PIN awal ${pin.name}`} onClose={() => setPin(undefined)}>
-          <p className="rounded-2xl bg-surface py-6 text-center text-4xl font-bold tracking-[0.2em]">{pin.pin}</p>
+          <p className="rounded-2xl border border-line bg-surface py-6 text-center text-4xl font-bold tracking-[0.2em]">{pin.pin}</p>
           <p className="my-4 text-muted">Sampaikan langsung ke orangnya. PIN ini hanya tampil sekali dan wajib diganti saat masuk pertama.</p>
           <button className="btn btn-main w-full" onClick={() => setPin(undefined)}>Sudah dicatat</button>
         </Dialog>

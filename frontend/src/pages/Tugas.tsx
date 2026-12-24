@@ -96,7 +96,7 @@ export default function TugasPage() {
           )}
           <section className="space-y-3">
             <h2 className="text-xl">Area shift {board.label.toLowerCase()}</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {board.areas.map((a) => <AreaCard key={a.area} a={a} shift={board.shift} minutes={data.minutes} />)}
             </ul>
           </section>
@@ -112,7 +112,7 @@ export default function TugasPage() {
           )}
           <section className="space-y-3">
             <h2 className="text-xl">Tugas lain</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <FreeCard to={`/serah-terima/${board.shift}`} title="Serah terima" sub="Baca atau tulis catatan shift" />
               <FreeCard to="/keliling" title="Keliling dan refill" sub={data.rounds.findings ? `${data.rounds.findings} temuan belum dibenahi` : data.rounds.next ? `Keliling berikutnya ${data.rounds.next}` : "Cek area dan isi ulang perlengkapan"} />
               <FreeCard to="/kalibrasi" title="Kalibrasi" sub={data.coffee.noted.length ? `Ada catatan rasa: ${data.coffee.noted.join(", ")}` : data.coffee.waiting.length ? `Perlu dicicip: ${data.coffee.waiting.join(", ")}` : "Resep espresso dan filter hari ini"} />
@@ -138,7 +138,7 @@ function AreaCard({ a, shift, minutes }: { a: AreaBoard; shift: string; minutes:
   const note = s.run ? s.run.ownerName : minutes < s.opensMin ? `dibuka ${s.opens}` : s.due ? `batas ${s.due}` : "";
   return (
     <li>
-      <Link to={`/tugas/${shift}/${s.stage}/${a.area}`} className="flex h-full flex-col justify-between gap-3 rounded-2xl bg-surface p-4 active:bg-line">
+      <Link to={`/tugas/${shift}/${s.stage}/${a.area}`} className="flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 hover:border-leaf active:bg-line">
         <span className="flex items-start justify-between gap-2">
           <span>
             <span className="block text-lg font-bold leading-tight">{a.label}</span>
@@ -159,7 +159,7 @@ function AreaCard({ a, shift, minutes }: { a: AreaBoard; shift: string; minutes:
 
 const FreeCard = ({ to, title, p, sub }: { to: string; title: string; p?: Progress; sub?: string }) => (
   <li>
-    <Link to={to} className="flex min-h-[72px] items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 active:bg-line">
+    <Link to={to} className="flex min-h-[72px] items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 hover:border-leaf active:bg-line">
       <span>
         <span className="block font-bold">{title}</span>
         <span className="block text-sm text-muted">{p ? `${p.done} dari ${p.total} selesai` : sub}</span>

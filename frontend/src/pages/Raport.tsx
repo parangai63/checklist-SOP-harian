@@ -79,7 +79,7 @@ function Shop({ d, s }: { d: Raport; s: NonNullable<Raport["shop"]> }) {
       <ul className="grid gap-3 sm:grid-cols-2">
         {s.cards.filter((c) => !c.empty).map((c) => (
           <li key={c.title}>
-            <Link to={c.to} className="flex h-full flex-col gap-1 rounded-2xl bg-surface p-4 active:bg-line">
+            <Link to={c.to} className="flex h-full flex-col gap-1 rounded-2xl border border-line bg-surface p-4 active:bg-line">
               <span className="flex items-center justify-between gap-2"><span className="font-semibold text-muted">{c.title}</span>{(c.tone === "bad" || c.tone === "wait") && <Tag tone={c.tone}>Perlu dicek</Tag>}</span>
               <span className="text-xl font-bold leading-tight">{c.value}</span>
               {c.detail && <span className="text-sm text-muted">{c.detail}.</span>}
@@ -89,14 +89,14 @@ function Shop({ d, s }: { d: Raport; s: NonNullable<Raport["shop"]> }) {
       </ul>
       {none.length > 0 && <p className="text-muted">Tidak ada catatan untuk: {none.join(", ")}.</p>}
 
-      {s.areas.length > 0 && <section className="space-y-3"><h2 className="text-xl">Per area</h2><ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">{s.areas.map((a) => <ScoreRow key={a.area} name={a.label} s={a} />)}</ul></section>}
-      {d.kind !== "d" && s.days.length > 0 && <section className="space-y-3"><h2 className="text-xl">Per hari</h2><ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">{s.days.map((x) => <ScoreRow key={x.date} name={tanggal(x.date)} s={x} />)}</ul></section>}
+      {s.areas.length > 0 && <section className="space-y-3"><h2 className="text-xl">Per area</h2><ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">{s.areas.map((a) => <ScoreRow key={a.area} name={a.label} s={a} />)}</ul></section>}
+      {d.kind !== "d" && s.days.length > 0 && <section className="space-y-3"><h2 className="text-xl">Per hari</h2><ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">{s.days.map((x) => <ScoreRow key={x.date} name={tanggal(x.date)} s={x} />)}</ul></section>}
 
       {s.team.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-xl">Per orang</h2>
           <p className="text-sm text-muted">Untuk melihat pola dan siapa yang butuh bantuan, bukan untuk membandingkan.</p>
-          <div className="overflow-x-auto rounded-2xl bg-surface">
+          <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
             <table className="w-full whitespace-nowrap text-left text-[15px]">
               <thead className="text-sm text-muted"><tr>{["Nama", "Hadir", "Jam kerja", "Telat", "Tugas", "Area", "Dikembalikan"].map((h, i) => <th key={h} scope="col" className={`py-3 font-semibold ${i ? "px-3 text-right" : "px-5"}`}>{h}</th>)}</tr></thead>
               <tbody className="divide-y divide-line border-t border-line">
@@ -124,7 +124,7 @@ const shopText = (d: Raport, s: NonNullable<Raport["shop"]>) => [
 ].join("\n");
 
 const Stat = ({ name, value, note }: { name: string; value: string; note?: string }) => (
-  <li className="rounded-2xl bg-surface p-4"><span className="block font-semibold text-muted">{name}</span><span className="block text-xl font-bold">{value}</span>{note && <span className="block text-sm text-muted">{note}</span>}</li>
+  <li className="rounded-2xl border border-line bg-surface p-4"><span className="block font-semibold text-muted">{name}</span><span className="block text-xl font-bold">{value}</span>{note && <span className="block text-sm text-muted">{note}</span>}</li>
 );
 
 function Own({ d, o }: { d: Raport; o: NonNullable<Raport["own"]> }) {

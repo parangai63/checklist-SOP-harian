@@ -14,7 +14,7 @@ export default function AturBeansPage() {
       <PageHead title="Beans dan resep filter" back="/kalibrasi" action={<button className="btn btn-main" onClick={() => setEdit("new")}><Plus size={20} aria-hidden /> Tambah espresso</button>} />
       <p className="text-muted">Beans harian wajib dikalibrasi tiap pagi. Filter memakai satu resep untuk semua beans.</p>
       {!data || error ? <LoadState error={error} retry={reload} /> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {data.map((l) => (
             <li key={l.id}>
               <button className="flex min-h-[72px] w-full flex-wrap items-center justify-between gap-2 px-5 py-3 text-left hover:bg-sunk/50" onClick={() => setEdit(l)}>

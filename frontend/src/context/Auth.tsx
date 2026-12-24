@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
 import { ApiError, api, deviceToken, errorText, forgetCopies, lastTouch, sessionToken, setOnDenied, type SignedIn } from "../api";
 
 type State =
@@ -85,6 +86,26 @@ export function useAuth() {
   const v = useContext(Ctx);
   if (!v) throw new Error("useAuth dipakai di luar AuthProvider");
   return v;
+}
+
+/** Tombol Keluar, dipakai di Profil dan bilah atas. */
+export function useLeave() {
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const leave = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      await signOut();
+      navigate("/", { replace: true }); // orang berikutnya mulai dari Tugas
+    } catch (e) {
+      setError(errorText(e));
+      setBusy(false);
+    }
+  };
+  return { busy, error, leave };
 }
 
 /** Akun yang sedang masuk. Hanya untuk halaman setelah login. */

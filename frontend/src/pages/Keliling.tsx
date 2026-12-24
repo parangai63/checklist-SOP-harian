@@ -42,7 +42,7 @@ export default function KelilingPage() {
         <h2 className="text-xl">Jadwal hari ini</h2>
         {!data.rounds.length && <p className="card text-muted">Tidak ada jadwal keliling hari ini.</p>}
         {data.rounds.map((r) => (
-          <details key={`${r.slot}-${r.status}`} className="rounded-2xl bg-surface" open={r.status === "open" || r.status === "late"}>
+          <details key={`${r.slot}-${r.status}`} className="rounded-2xl border border-line bg-surface" open={r.status === "open" || r.status === "late"}>
             <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-3 px-5 py-3">
               <span>
                 <span className="block text-lg font-bold">{r.time}</span>

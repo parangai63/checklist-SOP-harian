@@ -30,9 +30,19 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-[28px] leading-tight">Dashboard</h1>
-        <p className="text-muted">{tanggal(data.bizDate)}</p>
-        <Link to="/raport" className="btn btn-quiet mt-3">Buka raport</Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-[28px] leading-tight">Dashboard</h1>
+            <p className="text-muted">{tanggal(data.bizDate)}</p>
+          </div>
+          <Link to="/raport" className="btn btn-quiet">Buka raport</Link>
+        </div>
+        <nav aria-label="Lompat ke bagian" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <Jump to="keputusan" label="Perlu keputusan" n={todo} alert />
+          <Jump to="kendala" label="Kendala" n={data.problems.length} alert />
+          <Jump to="stok" label="Stok perlu dicek" n={data.supplies.length + data.stock.needs.length} alert />
+          <Jump to="hadir" label="Hadir" n={data.present.length} />
+        </nav>
       </header>
       {(actionError || error) && <Notice>{actionError || error}</Notice>}
       {data.dayNote && <Notice tone="wait">{data.dayNote.closed && "Kedai libur hari ini. "}{data.dayNote.note}</Notice>}
@@ -43,7 +53,7 @@ export default function DashboardPage() {
         </Notice>
       )}
 
-      <section className="space-y-3">
+      <section id="keputusan" className="scroll-mt-24 space-y-3">
         <h2 className="text-xl">Perlu keputusan{todo > 0 && ` (${todo})`}</h2>
         {!todo && <p className="card text-muted">Tidak ada yang menunggu.</p>}
         {data.queue.map((r) => (
@@ -82,7 +92,7 @@ export default function DashboardPage() {
       <EventsNow list={data.events} today={data.bizDate} reload={reload} />
 
       {data.problems.length > 0 && (
-        <section className="space-y-3">
+        <section id="kendala" className="scroll-mt-24 space-y-3">
           <h2 className="text-xl">Kendala belum selesai ({data.problems.length})</h2>
           {data.problems.map((r) => <ReportCard key={r.id} r={r} today={data.bizDate} onDone={reload} />)}
         </section>
@@ -107,7 +117,7 @@ export default function DashboardPage() {
       {data.wallet.filled && data.wallet.low && <Notice tone="wait">Saldo dompet belanja tinggal {rupiah(data.wallet.balance)}. <Link className="underline" to="/laporan">Isi dompet</Link></Notice>}
 
       {(data.supplies.length > 0 || data.stock.needs.length > 0) && (
-        <section className="space-y-3">
+        <section id="stok" className="scroll-mt-24 space-y-3">
           <h2 className="text-xl">Stok perlu dicek</h2>
           {data.stock.needs.length > 0 && (
             <div className="card space-y-2">
@@ -119,12 +129,12 @@ export default function DashboardPage() {
         </section>
       )}
 
-      <section className="space-y-3">
+      <section id="hadir" className="scroll-mt-24 space-y-3">
         <h2 className="text-xl">Hadir hari ini ({data.present.length})</h2>
         {!data.present.length ? (
           <p className="card text-muted">Belum ada yang absen.</p>
         ) : (
-          <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
             {data.present.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
                 <span>
@@ -146,6 +156,21 @@ export default function DashboardPage() {
       {data.boards.map((b) => <Progress key={b.shift} b={b} />)}
       {back && <ReturnDialog r={back} onClose={() => setBack(undefined)} onDone={() => { setBack(undefined); void reload(); }} />}
     </div>
+  );
+}
+
+/** Jumlah sekilas. Ditekan: layar turun ke bagiannya. Nol berarti tidak ada yang perlu dibuka. */
+function Jump({ to, label, n, alert }: { to: string; label: string; n: number; alert?: boolean }) {
+  return (
+    <button
+      type="button"
+      disabled={!n}
+      onClick={() => document.getElementById(to)?.scrollIntoView({ block: "start" })}
+      className={`flex min-h-[72px] flex-col justify-center rounded-2xl border px-4 py-3 text-left ${n && alert ? "border-gold/40 bg-gold-soft text-gold" : "border-line bg-surface"} ${n ? "hover:border-leaf" : ""}`}
+    >
+      <span className="text-2xl font-bold leading-tight">{n}</span>
+      <span className="text-sm font-semibold">{label}</span>
+    </button>
   );
 }
 
@@ -208,7 +233,7 @@ function Progress({ b }: { b: Dashboard["boards"][number] }) {
   return (
     <section className="space-y-3">
       <h2 className="text-xl">Area shift {b.label.toLowerCase()}</h2>
-      <div className="overflow-x-auto rounded-2xl bg-surface">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
         <table className="w-full text-left text-[15px]">
           <thead className="text-sm text-muted">
             <tr>

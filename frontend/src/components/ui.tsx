@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link } from "react-router-dom";
 import { ChevronLeft, X } from "lucide-react";
 import { errorText } from "../api";
+import { useMe } from "../context/Auth";
+import { homeFor } from "../menu";
 
 export function Notice({ tone = "bad", children }: { tone?: "bad" | "ok" | "wait"; children: ReactNode }) {
   const color = { bad: "bg-brick-soft text-brick", ok: "bg-leaf-soft text-leaf", wait: "bg-gold-soft text-gold" }[tone];
@@ -34,11 +36,13 @@ export function Toggle({ label, hint, checked, onChange }: { label: string; hint
   );
 }
 
-/** Judul halaman turunan dengan tombol kembali. */
+/** Judul halaman turunan. "Kembali" menuju halaman utama yang terakhir dibuka; `back` dipakai kalau belum ada. */
 export function PageHead({ title, back, action }: { title: string; back: string; action?: ReactNode }) {
+  const me = useMe();
+  const to = back === "/" || back === "/lainnya" ? homeFor(me, back) : back;
   return (
     <header className="mb-5 space-y-1">
-      <Link to={back} className="-ml-2 inline-flex min-h-12 items-center gap-1 rounded-xl px-2 font-semibold text-muted">
+      <Link to={to} className="-ml-2 inline-flex min-h-12 items-center gap-1 rounded-xl px-2 font-semibold text-muted hover:bg-sunk">
         <ChevronLeft size={20} aria-hidden /> Kembali
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
