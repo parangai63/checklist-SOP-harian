@@ -152,6 +152,31 @@ describe("ganti PIN", () => {
   });
 });
 
+describe("ganti nama sendiri", () => {
+  it("semua level bisa, hanya untuk nama sendiri, dan tercatat di riwayat", async () => {
+    for (const id of ["u-admin", "u-hana", "u-juno"]) {
+      const s = await signIn(id);
+      const r = await call("PUT", "/auth/name", s, { name: `  Baru   ${id} `, id: "u-admin", level: "admin", canSubHead: true });
+      expect(r.status).toBe(200);
+      expect((await call("GET", "/auth/me", s)).body.name).toBe(`Baru ${id}`);
+      expect(await prisma.activityLog.findFirst({ where: { actorId: id, entityId: id } })).toMatchObject({ changes: { Nama: [expect.any(String), `Baru ${id}`] } });
+    }
+    expect(await prisma.staff.findUnique({ where: { id: "u-juno" } })).toMatchObject({ level: "junior", canSubHead: false });
+  });
+
+  it("nama kosong, terlalu panjang, atau kembar ditolak", async () => {
+    const s = await signIn("u-juno");
+    for (const name of [undefined, null, "  ", 5, "a".repeat(41)]) expect((await call("PUT", "/auth/name", s, { name })).status).toBe(400);
+    expect((await call("PUT", "/auth/name", s, { name: "hana" })).status).toBe(409);
+    expect((await call("PUT", "/auth/name", {}, { name: "Lain" })).status).toBe(401);
+  });
+
+  it("PIN awal wajib diganti dulu", async () => {
+    await prisma.staff.update({ where: { id: "u-juno" }, data: { mustChangePin: true } });
+    expect((await call("PUT", "/auth/name", await signIn("u-juno"), { name: "Lain" })).body.code).toBe("PIN");
+  });
+});
+
 describe("staf", () => {
   it("head dan junior ditolak di semua alamat admin", async () => {
     for (const id of ["u-hana", "u-juno"]) {

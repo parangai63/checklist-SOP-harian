@@ -77,6 +77,8 @@ Head pengganti hanya untuk akun yang diizinkan admin, dan hanya kalau belum ada 
 
 PIN awal berupa 8 angka acak yang tampil sekali ke admin. Salah 5 kali mengunci akun 15 menit. Sesi berlaku 16 jam dan hanya di perangkat tempat masuknya.
 
+Setiap akun bisa mengganti nama dan PIN sendiri di Profil. Nama tidak boleh kembar, dan perubahannya tercatat di riwayat. Catatan lama tetap memakai nama saat catatan itu dibuat.
+
 Aplikasi langsung membuka daftar nama, tanpa pendaftaran perangkat. Artinya nama dan level staf bisa dilihat siapa pun yang tahu alamatnya. Perangkat dicatat otomatis saat PIN pertama kali benar, dan admin bisa mencabutnya.
 
 ## 5. Aturan waktu

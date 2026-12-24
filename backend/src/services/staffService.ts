@@ -114,6 +114,9 @@ export async function updateStaff(
   });
 }
 
+/** Ganti nama sendiri. Hanya nama yang diteruskan, jadi level dan hak lain tidak bisa ikut diubah. */
+export const changeOwnName = (staff: Staff, body: { name?: unknown }) => updateStaff(staff.id, { name: body.name ?? "", version: staff.version }, staff);
+
 /** PIN awal baru, kunci dibuka, dan semua sesi staf itu dikeluarkan. */
 export async function resetPin(id: string, actor: Actor) {
   if (id === actor.id) throw badRequest("Untuk akun sendiri, pakai Ganti PIN di Profil.");

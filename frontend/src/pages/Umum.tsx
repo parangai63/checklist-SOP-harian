@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, Search } from "lucide-react";
-import { LEVEL_LABEL } from "../api";
-import { useLeave, useMe } from "../context/Auth";
+import { LEVEL_LABEL, api } from "../api";
+import { useAuth, useLeave, useMe } from "../context/Auth";
 import { menuFor } from "../menu";
 import { LabelDialog } from "../components/LabelDialog";
-import { Dialog, Notice, today } from "../components/ui";
+import { Dialog, Field, Notice, today, useAction } from "../components/ui";
 import { BuatPin } from "./Gerbang";
 
 export function Lainnya() {
@@ -52,18 +52,21 @@ export function Lainnya() {
 export function Profil() {
   const me = useMe();
   const { busy, error, leave } = useLeave();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<"name" | "pin">();
   const [label, setLabel] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState("");
+  const show = (what: "name" | "pin") => { setSaved(""); setOpen(what); };
+  const done = (message: string) => { setOpen(undefined); setSaved(message); };
   return (
     <>
       <h1 className="text-[28px] leading-tight">{me.name}</h1>
       <p className="mb-5 text-muted">{LEVEL_LABEL[me.level]}{me.canSubHead && " · boleh menjadi head pengganti"}</p>
       <div className="space-y-3">
-        {saved && <Notice tone="ok">PIN sudah diganti. Perangkat lain perlu masuk lagi.</Notice>}
+        {saved && <Notice tone="ok">{saved}</Notice>}
         {error && <Notice>{error}</Notice>}
         <div className="flex flex-wrap gap-3">
-          <button className="btn btn-quiet" onClick={() => { setSaved(false); setOpen(true); }}>Ganti PIN</button>
+          <button className="btn btn-quiet" onClick={() => show("name")}>Ganti nama</button>
+          <button className="btn btn-quiet" onClick={() => show("pin")}>Ganti PIN</button>
           <button
             className="btn btn-main"
             disabled={busy}
@@ -79,11 +82,41 @@ export function Profil() {
         <button className="btn btn-quiet" onClick={() => setLabel(true)}>Tes printer label</button>
       </section>
       {label && <LabelDialog title="Tes printer" job={{ sku: "TES-01", item: "Tes printer", batch: "1 label", producedOn: today(), expiresOn: today(), by: me.name, code: "" }} onClose={() => setLabel(false)} />}
-      {open && (
-        <Dialog title="Ganti PIN" onClose={() => setOpen(false)}>
-          <BuatPin askOld onDone={() => { setOpen(false); setSaved(true); }} />
+      {open === "name" && (
+        <Dialog title="Ganti nama" onClose={() => setOpen(undefined)}>
+          <GantiNama onDone={() => done("Nama sudah diganti. Pilih nama baru ini saat masuk berikutnya.")} />
+        </Dialog>
+      )}
+      {open === "pin" && (
+        <Dialog title="Ganti PIN" onClose={() => setOpen(undefined)}>
+          <BuatPin askOld onDone={() => done("PIN sudah diganti. Perangkat lain perlu masuk lagi.")} />
         </Dialog>
       )}
     </>
+  );
+}
+
+function GantiNama({ onDone }: { onDone: () => void }) {
+  const me = useMe();
+  const { setMe } = useAuth();
+  const [name, setName] = useState(me.name);
+  const { busy, error, run } = useAction();
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void run(async () => {
+          setMe(await api.changeName(name));
+          onDone();
+        });
+      }}
+    >
+      <Field label="Nama" hint="Tampil di layar masuk dan catatan baru. Catatan lama tetap memakai nama sebelumnya.">
+        <input className="input" required maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
+      </Field>
+      {error && <Notice>{error}</Notice>}
+      <button className="btn btn-main w-full" disabled={busy || !name.trim() || name.trim() === me.name}>Simpan nama</button>
+    </form>
   );
 }

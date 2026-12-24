@@ -303,6 +303,7 @@ export const api = {
   /** Hanya mengecek sinyal. */
   ping: () => request<unknown>("GET", "/auth/me?cek"),
   changePin: (newPin: string, oldPin?: string) => request<Me>("PUT", "/auth/pin", { newPin, oldPin }),
+  changeName: (name: string) => request<Me>("PUT", "/auth/name", { name }),
   logout: () => request<void>("POST", "/auth/logout"),
 
   today: () => request<Today>("GET", "/today"),
