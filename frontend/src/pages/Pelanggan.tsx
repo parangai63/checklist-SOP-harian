@@ -34,7 +34,7 @@ export default function PelangganPage() {
       <input className="input" type="search" aria-label="Cari pelanggan" placeholder="Cari nama, nomor, atau minuman" value={q} onChange={(e) => { setQ(e.target.value); setMax(STEP); }} />
       <p className="text-sm text-muted">{data.list.length} pelanggan{!data.reviewer && ". Nomor lengkap hanya terlihat head dan admin"}.</p>
       {!found.length ? <p className="card text-muted">{data.list.length ? "Tidak ada yang cocok." : "Belum ada pelanggan yang dicatat."}</p> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
           {found.slice(0, max).map((c) => (
             <li key={c.id}>
               <button className="w-full space-y-1 px-5 py-4 text-left hover:bg-sunk/50" onClick={() => setEdit(c)}>

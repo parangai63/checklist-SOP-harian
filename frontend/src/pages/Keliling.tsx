@@ -42,7 +42,7 @@ export default function KelilingPage() {
         <h2 className="text-xl">Jadwal hari ini</h2>
         {!data.rounds.length && <p className="card text-muted">Tidak ada jadwal keliling hari ini.</p>}
         {data.rounds.map((r) => (
-          <details key={`${r.slot}-${r.status}`} className="rounded-2xl border border-line bg-surface" open={r.status === "open" || r.status === "late"}>
+          <details key={`${r.slot}-${r.status}`} className="glass rounded-2xl" open={r.status === "open" || r.status === "late"}>
             <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-3 px-5 py-3">
               <span>
                 <span className="block text-lg font-bold">{r.time}</span>
@@ -225,7 +225,7 @@ function FindingDialog({ t, issues, onClose, onSaved }: { t: Target; issues: str
             <div className="grid grid-cols-2 gap-2">
               {issues.map((i) => {
                 const on = pick.includes(i);
-                return <button key={i} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== i) : [...pick, i])} className={`min-h-14 rounded-xl border-2 px-3 py-2 text-left font-semibold leading-tight ${on ? "border-leaf bg-leaf-soft" : "border-line bg-surface"}`}>{i}</button>;
+                return <button key={i} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== i) : [...pick, i])} className={`min-h-14 rounded-xl border-2 px-3 py-2 text-left font-semibold leading-tight ${on ? "border-leaf bg-leaf-soft" : "border-mocha/30 bg-surface/70"}`}>{i}</button>;
               })}
             </div>
           </fieldset>

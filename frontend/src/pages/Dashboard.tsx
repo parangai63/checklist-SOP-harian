@@ -134,7 +134,7 @@ export default function DashboardPage() {
         {!data.present.length ? (
           <p className="card text-muted">Belum ada yang absen.</p>
         ) : (
-          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
             {data.present.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
                 <span>
@@ -166,7 +166,7 @@ function Jump({ to, label, n, alert }: { to: string; label: string; n: number; a
       type="button"
       disabled={!n}
       onClick={() => document.getElementById(to)?.scrollIntoView({ block: "start" })}
-      className={`flex min-h-[72px] flex-col justify-center rounded-2xl border px-4 py-3 text-left ${n && alert ? "border-gold/40 bg-gold-soft text-gold" : "border-line bg-surface"} ${n ? "hover:border-leaf" : ""}`}
+      className={`flex min-h-[72px] flex-col justify-center glass rounded-2xl px-4 py-3 text-left ${n && alert ? "border-gold/40 bg-gold-soft text-gold" : ""} ${n ? "hover:border-leaf" : ""}`}
     >
       <span className="text-2xl font-bold leading-tight">{n}</span>
       <span className="text-sm font-semibold">{label}</span>
@@ -233,7 +233,7 @@ function Progress({ b }: { b: Dashboard["boards"][number] }) {
   return (
     <section className="space-y-3">
       <h2 className="text-xl">Area shift {b.label.toLowerCase()}</h2>
-      <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+      <div className="overflow-x-auto glass rounded-2xl">
         <table className="w-full text-left text-[15px]">
           <thead className="text-sm text-muted">
             <tr>

@@ -58,7 +58,7 @@ export default function MaintenancePage() {
       {later.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-xl">Jadwal berikutnya</h2>
-          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
             {later.map((i) => <li key={i.id}><NextRow i={i} onEdit={data.reviewer ? () => setEdit(i) : undefined} /></li>)}
           </ul>
         </section>

@@ -53,7 +53,7 @@ export default function LaporanPage() {
         {!data.canAdd ? <p className="card text-muted">Absen masuk dulu untuk membuat laporan.</p> : (
           <div className="grid grid-cols-2 gap-3">
             {CREATE.map(({ id, icon: Icon, label, sub }) => (
-              <button key={id} className="flex min-h-[104px] flex-col items-start gap-2 rounded-2xl border border-line bg-surface p-4 text-left active:bg-line" onClick={() => { setSaved(""); setForm(id); }}>
+              <button key={id} className="flex min-h-[104px] flex-col items-start gap-2 glass rounded-2xl p-4 text-left active:bg-line" onClick={() => { setSaved(""); setForm(id); }}>
                 <Icon className="text-leaf" aria-hidden />
                 <span><span className="block text-lg font-bold leading-tight">{label}</span><span className="block text-sm text-muted">{sub}</span></span>
               </button>
@@ -90,7 +90,7 @@ export default function LaporanPage() {
           <select className="input" value={type} onChange={(e) => { setType(e.target.value); setLimit(20); }}>{FILTER.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
         </Field>
         {!rows.length ? <p className="card text-muted">Belum ada catatan.</p> : (
-          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
             {rows.slice(0, limit).map((r) => <li key={r.id} className="px-5 py-4"><ReportBody r={r} today={data.today} onDone={reload} history /></li>)}
           </ul>
         )}

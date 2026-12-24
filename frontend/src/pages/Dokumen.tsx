@@ -48,7 +48,7 @@ export default function DokumenPage() {
         <section key={g} className="space-y-2">
           <h2 className="text-lg">{g || "Lainnya"}</h2>
           {list.some((d) => d.group === g && d.locked) && <p className="text-sm text-muted">Dibuka head untuk yang sudah membaca Level 1.</p>}
-          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
             {list.filter((d) => d.group === g).map((d) => (
               <li key={d.id}>
                 <button className="flex min-h-16 w-full items-center justify-between gap-3 px-5 py-3 text-left active:bg-sunk disabled:text-muted" disabled={d.locked} onClick={() => show(d.id)}>
@@ -108,7 +108,7 @@ function Notes({ id }: { id: string }) {
         <button className="btn btn-main" disabled={act.busy || !f.text.trim()}>Simpan catatan</button>
       </form>
       {data.notes.length > 0 && (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
           {data.notes.map((n) => (
             <li key={n.id} className="flex items-start justify-between gap-3 px-5 py-4">
               <div className="min-w-0 space-y-1">
@@ -183,7 +183,7 @@ function Past({ id }: { id: string }) {
     <section className="space-y-2">
       <h2 className="text-lg">Riwayat perubahan</h2>
       {!data.length ? <p className="card text-muted">Belum pernah diubah sejak isi awal.</p> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
           {data.map((h) => (
             <li key={h.id} className="px-5 py-3">
               <p className="font-semibold">{h.reason}</p>

@@ -13,7 +13,7 @@ export default function RiwayatPage() {
       ) : (
         <>
           <p className="mb-4 text-muted">100 perubahan terakhir.</p>
-          <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <ol className="divide-y divide-line overflow-hidden glass rounded-2xl">
             {data.map((a) => (
               <li key={a.id} className="px-5 py-3">
                 <p className="font-semibold">{a.summary}</p>

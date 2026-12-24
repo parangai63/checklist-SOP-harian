@@ -24,7 +24,7 @@ export function AturBahanPage() {
       <PageHead title="Bahan prepare" back="/lainnya" action={<button className="btn btn-main" onClick={() => setEdit("new")}><Plus size={20} aria-hidden /> Tambah bahan</button>} />
       <p className="text-muted">Kalau sisa saat closing di bawah minimum, bahan itu masuk daftar "Perlu dibuat". Tanpa minimum, bahan hanya ditandai kalau habis.</p>
       {!data || error ? <LoadState error={error} retry={reload} /> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
           {data.map((i) => (
             <li key={i.id}>
               <button className="flex min-h-[72px] w-full flex-wrap items-center justify-between gap-2 px-5 py-3 text-left hover:bg-sunk/50" onClick={() => setEdit(i)}>
@@ -88,7 +88,7 @@ export function AturSupplierPage() {
       <PageHead title="Supplier" back="/lainnya" action={<button className="btn btn-main" onClick={() => setEdit("new")}><Plus size={20} aria-hidden /> Tambah supplier</button>} />
       <p className="text-muted">Jenis barang di sini juga menjadi daftar sisa yang wajib dihitung saat tutup kasir. Harga hanya terlihat oleh head dan admin.</p>
       {!data || error ? <LoadState error={error} retry={reload} /> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
           {data.map((s) => {
             const items = s.items.filter((i) => i.active);
             return (

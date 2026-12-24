@@ -154,7 +154,7 @@ export default function AreaPage() {
         return (
           <section key={g}>
             <h2 className="mb-2 text-lg">{g}</h2>
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+            <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
               {list.map((t) => (
                 <TaskRow key={t.id} t={t} editable={editable} busy={!!sending[t.id]} queued={queued.some((j) => j.taskId === t.id)} onToggle={() => void change(t, { status: t.tick?.done ? "" : "done" })} onSkip={() => setSkip(t)} />
               ))}
@@ -163,7 +163,7 @@ export default function AreaPage() {
         );
       })}
 
-      {tickError && <div className="sticky bottom-24 z-10 lg:bottom-4"><Notice>{tickError}</Notice></div>}
+      {tickError && <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 lg:bottom-4"><Notice>{tickError}</Notice></div>}
 
       {run && mine && editable && !data.free && (
         <section className="card space-y-3">

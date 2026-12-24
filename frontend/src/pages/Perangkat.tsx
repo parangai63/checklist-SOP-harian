@@ -15,7 +15,7 @@ export default function PerangkatPage() {
       {!data || error ? (
         <LoadState error={error} retry={reload} />
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
           {data.map((d) => (
             <li key={d.id} className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 px-5 py-3">
               <span className="min-w-0">

@@ -45,7 +45,7 @@ export default function StokSupplierPage() {
       <section className="space-y-3">
         <h2 className="text-xl">Riwayat</h2>
         {!data.entries.length ? <p className="card text-muted">Belum ada catatan.</p> : (
-          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
             {data.entries.map((e) => (
               <li key={e.id} className="flex items-center justify-between gap-3 px-5 py-3">
                 <span className="min-w-0">

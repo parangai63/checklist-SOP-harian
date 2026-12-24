@@ -37,7 +37,7 @@ export default function KelolaTugasPage() {
           {groups.map((g) => (
             <section key={g}>
               <h2 className="mb-2 text-lg">{g}</h2>
-              <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+              <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
                 {list.filter((t) => t.group === g).map((t) => (
                   <li key={t.id}>
                     <button className="flex min-h-14 w-full flex-wrap items-center justify-between gap-2 px-5 py-3 text-left hover:bg-sunk/50" onClick={() => setEdit(t)}>

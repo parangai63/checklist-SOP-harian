@@ -265,7 +265,7 @@ function TasteDialog({ l, onClose, onDone }: { l: CoffeeLine; onClose: () => voi
         <div className="grid grid-cols-2 gap-2">
           {CHIPS.map((c) => {
             const on = pick.includes(c);
-            return <button key={c} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== c) : [...pick, c])} className={`min-h-14 rounded-xl border-2 px-3 text-left font-semibold ${on ? "border-leaf bg-leaf-soft" : "border-line bg-surface"}`}>{c}</button>;
+            return <button key={c} type="button" aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== c) : [...pick, c])} className={`min-h-14 rounded-xl border-2 px-3 text-left font-semibold ${on ? "border-leaf bg-leaf-soft" : "border-mocha/30 bg-surface/70"}`}>{c}</button>;
           })}
         </div>
         <Field label="Catatan"><input className="input" maxLength={120} value={note} onChange={(e) => setNote(e.target.value)} /></Field>

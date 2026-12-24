@@ -51,24 +51,24 @@ export function Layout() {
   };
   const ToggleIcon = mini ? PanelLeftOpen : PanelLeftClose;
   return (
-    <div className={`lg:grid print:block ${mini ? "lg:grid-cols-[80px_minmax(0,1fr)]" : "lg:grid-cols-[272px_minmax(0,1fr)]"}`}>
+    <div className={`lg:grid print:block ${mini ? "lg:grid-cols-[104px_minmax(0,1fr)]" : "lg:grid-cols-[296px_minmax(0,1fr)]"}`}>
       <nav
         aria-label="Menu utama"
-        className="fixed inset-x-0 bottom-0 z-10 flex gap-1 bg-espresso p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden print:hidden"
+        className="glass-dark fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-10 mx-auto flex max-w-xl gap-1 rounded-[28px] p-2 lg:hidden print:hidden"
       >
         {nav.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}
             aria-current={active === to ? "page" : undefined}
-            className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-semibold ${active === to ? "bg-paper text-espresso" : "text-paper/80 hover:bg-white/10"}`}
+            className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-[20px] text-sm font-semibold ${active === to ? "glass-pill" : "text-paper/90 hover:bg-white/10"}`}
           >
             <Icon size={22} aria-hidden /> {label}
           </Link>
         ))}
       </nav>
 
-      <aside id="sidebar" className="sticky top-0 hidden h-dvh flex-col bg-espresso lg:flex print:hidden">
+      <aside id="sidebar" className="glass-dark sticky top-3 m-3 hidden h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-[28px] lg:flex print:hidden">
         <div className={`flex h-20 shrink-0 items-center gap-3 border-b border-white/10 ${mini ? "justify-center" : "pl-5 pr-3"}`}>
           {!mini && (
             <>
@@ -107,7 +107,7 @@ export function Layout() {
       </aside>
 
       <div className="min-w-0">
-        <div className="sticky top-0 z-10 hidden h-20 items-center justify-end gap-4 border-b border-line bg-paper px-6 lg:flex print:hidden">
+        <div className="glass-bar sticky top-3 z-10 mr-3 mt-3 hidden h-16 items-center justify-end gap-4 rounded-[28px] pl-6 pr-2 lg:flex print:hidden">
           <div className="flex min-w-0 items-center gap-4">
             <p className="min-w-0 text-right leading-tight">
               <span className="block truncate font-bold">{me.name}</span>
@@ -116,7 +116,7 @@ export function Layout() {
             <button type="button" className="btn btn-quiet px-4" disabled={busy} onClick={leave}><LogOut size={20} aria-hidden /> Keluar</button>
           </div>
         </div>
-        <main className={`mx-auto w-full px-5 pb-32 pt-6 lg:px-10 lg:pb-12 lg:pt-8 ${WIDE.includes(pathname) ? "max-w-6xl" : "max-w-3xl"}`}>
+        <main className={`mx-auto w-full px-5 pb-36 pt-6 lg:px-10 lg:pb-12 lg:pt-8 ${WIDE.includes(pathname) ? "max-w-6xl" : "max-w-3xl"}`}>
           {error && <div className="mb-5 hidden lg:block"><Notice>{error}</Notice></div>}
           <SyncBar />
           <Outlet />
@@ -133,7 +133,7 @@ const SideLink = ({ to, icon: Icon, label, mini, on }: { to: string; icon: Lucid
     aria-current={on ? "page" : undefined}
     aria-label={mini ? label : undefined}
     title={mini ? label : undefined}
-    className={`flex min-h-12 items-center gap-3 rounded-xl text-[15px] font-semibold leading-tight ${mini ? "justify-center" : "px-4"} ${on ? "bg-paper text-espresso" : "text-paper/90 hover:bg-white/10"}`}
+    className={`flex min-h-12 items-center gap-3 rounded-xl text-[15px] font-semibold leading-tight ${mini ? "justify-center" : "px-4"} ${on ? "glass-pill" : "text-paper/90 hover:bg-white/10"}`}
   >
     <Icon size={mini ? 22 : 20} className="shrink-0" aria-hidden /> {!mini && label}
   </Link>
