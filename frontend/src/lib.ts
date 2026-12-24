@@ -33,6 +33,13 @@ const one = (label: string, check: string | null, meters: number | null) =>
   check ? `${label} ${CHECK[check] ?? check}${meters !== null ? ` (${meter(meters)})` : ""}` : "";
 export const presenceText = (a: Attendance) => [one("Masuk", a.inCheck, a.inMeters), one("keluar", a.outCheck, a.outMeters)].filter(Boolean).join(", ");
 
+/** Menyimpan berkas ke folder unduhan. */
+export function saveFile(file: Blob, name: string) {
+  const url = URL.createObjectURL(file);
+  Object.assign(document.createElement("a"), { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 export const STAGE_LABEL: Record<string, string> = {
   op: "Opening", cp: "Closing pagi", sw: "Switch", cl: "Closing", ru: "Rutin head", bk: "Buka kasir", tk: "Tutup kasir",
 };

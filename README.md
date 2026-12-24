@@ -23,6 +23,7 @@ App operasional kedai: login staf, absensi, checklist, kasir, dan stok. Penggant
 - [x] Cetak label prepare lewat printer thermal
 - [x] Pola kerja di raport, Ngulik, belajar kopi bertahap, dan kartu proses beans
 - [x] Unduh cadangan data dan pemulihannya
+- [x] Unduh Excel: kasir, belanja dan dompet, waste dan barang rusak, dan supplier
 - [x] Hapus catatan harian atau semua data, dan pulihkan cadangan (khusus admin)
 - [ ] Uji coba di Vercel dan Supabase, lalu di HP dan tablet asli (setelah semua fitur selesai)
 

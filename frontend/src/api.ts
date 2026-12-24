@@ -423,6 +423,9 @@ export const api = {
   resetPin: (id: string) => request<{ pin: string }>("POST", `/admin/staff/${encodeURIComponent(id)}/reset-pin`),
   devices: () => request<Device[]>("GET", "/admin/devices"),
   revokeDevice: (id: string) => request<void>("DELETE", `/admin/devices/${id}`),
+  /** Berkas Excel satu bulan. */
+  excel: (what: "cash" | "purchases" | "waste", month: string) => request<Blob>("GET", `/exports/${what}?month=${month}`, undefined, "blob"),
+  supplyExcel: (id: string, range: { from: string; to: string }) => request<Blob>("GET", `/exports/supplies/${encodeURIComponent(id)}?${new URLSearchParams(range)}`, undefined, "blob"),
   backup: () => request<Blob>("GET", "/admin/backup", undefined, "blob"),
   restore: async (file: Blob, pin: string) => {
     const r = await request<{ madeAt: string; rows: number; staff: number }>("POST", "/admin/restore", file, "json", { "X-Pin": pin });

@@ -5,6 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, CircleAlert, PackageX, ShoppingBasket, Trash2 } from "lucide-react";
 import { api, type ReportPage, type ReportRow } from "../api";
 import { rupiah } from "../components/CashForm";
+import { ExcelButton } from "../components/ExcelButton";
 import { PhotoButton, PhotoInput } from "../components/Photo";
 import { Choice, Dialog, Field, LoadState, Notice, PageHead, Tag, monthName, shiftMonth, tanggal, thisMonth, useAction, useLoad, type Tone } from "../components/ui";
 import { PriceField } from "./AturStok";
@@ -86,6 +87,10 @@ export default function LaporanPage() {
             <div key={k}><dt className="text-sm text-muted">{k}</dt><dd className="text-lg font-bold">{v}</dd></div>
           ))}
         </dl>
+        <div className="grid gap-3 sm:flex sm:flex-wrap">
+          <ExcelButton label="Excel belanja dan dompet" name={`belanja-dompet-${month}`} load={() => api.excel("purchases", month)} />
+          <ExcelButton label="Excel waste dan barang rusak" name={`waste-barang-rusak-${month}`} load={() => api.excel("waste", month)} />
+        </div>
         <Field label="Tampilkan">
           <select className="input" value={type} onChange={(e) => { setType(e.target.value); setLimit(20); }}>{FILTER.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
         </Field>

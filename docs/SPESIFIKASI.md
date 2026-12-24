@@ -66,6 +66,7 @@ Level akun dan posisi kerja adalah dua hal berbeda. Level melekat pada akun, pos
 | Melihat absensi orang lain | Tidak | Ya | Ya |
 | Membuka materi kopi Level 2 dan 3 untuk staf | Tidak | Ya | Ya |
 | Mengatur staf, tugas, dan jam | Tidak | Tidak | Ya |
+| Mengunduh Excel kasir, belanja, supplier, dan waste | Tidak, termasuk head pengganti | Ya | Ya |
 | Mengunduh cadangan data | Tidak | Tidak | Ya |
 | Memulihkan cadangan data | Tidak | Tidak | Ya, saat aplikasi kosong, dengan PIN |
 | Menghapus catatan harian | Tidak | Tidak | Ya, dengan cadangan, ketik ulang, dan PIN |
@@ -183,6 +184,13 @@ Staf, reset PIN, perangkat, tugas, jam tahap, modal kasir, hari libur, titik ked
 **Kendala** tetap terbuka dan ikut setiap serah terima sampai head atau admin menandainya selesai.
 
 **Waste:** kalibrasi espresso dihitung 20 g per pull shot, filter sesuai dose. Waste prepare mengurangi perkiraan stok prepare. Nama beans diambil dari daftar kalibrasi dan dokumen beans.
+
+**Unduh Excel** (level head dan admin, setiap unduhan tercatat di riwayat):
+
+- Laporan kasir per bulan: tutup kasir, buka kasir, dan pembelian dari laci.
+- Belanja dan dompet per bulan, dengan saldo awal dan akhir. Pembelian dari laci tidak ikut, supaya tidak terhitung dua kali.
+- Waste dan barang rusak per bulan.
+- Supplier per rentang tanggal, paling panjang satu tahun: terjual, tagihan, dan riwayat. Tagihan memakai harga saat diunduh, jadi unduh sebelum harga diganti.
 
 **Sinyal putus:** centang tugas dan isian stok masuk antrean di perangkat, lalu dikirim saat tersambung. Absensi, kasir, dan approval wajib online. Yang bisa dibuka tanpa sinyal hanya halaman yang pernah dibuka dalam 12 jam terakhir. Kalau dua orang mencentang tugas yang sama, centang yang lebih baru menang. Isian yang ditolak server ditampilkan beserta alasannya.
 

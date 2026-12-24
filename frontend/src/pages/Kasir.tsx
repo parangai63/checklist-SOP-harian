@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { api, type CashRow } from "../api";
 import { CashSummary } from "../components/CashForm";
+import { ExcelButton } from "../components/ExcelButton";
 import { Field, LoadState, Notice, PageHead, Tag, monthName, shiftMonth, tanggal, thisMonth, useAction, useLoad } from "../components/ui";
 import { STAGE_LABEL } from "../lib";
 
@@ -16,6 +17,7 @@ export default function KasirPage() {
         <p className="text-lg font-bold">{monthName(month)}</p>
         <button className="btn btn-quiet px-3" aria-label="Bulan berikutnya" disabled={month >= thisMonth()} onClick={() => setMonth(shiftMonth(month, 1))}><ChevronRight aria-hidden /></button>
       </div>
+      {!!data?.rows.length && !error && <ExcelButton name={`kasir-${month}`} load={() => api.excel("cash", month)} />}
       {!data || error ? <LoadState error={error} retry={reload} /> : !data.rows.length ? (
         <p className="card text-muted">Belum ada laporan kasir di bulan ini.</p>
       ) : data.rows.map((r) => (

@@ -12,9 +12,9 @@ import { text } from "../lib/validate";
 import { isReviewer, requireDuty } from "./attendanceService";
 
 export type SupplierItem = { id: string; name: string; price: number | null; active: boolean };
-const itemsOf = (s: Supplier) => s.items as unknown as SupplierItem[];
+export const itemsOf = (s: Supplier) => s.items as unknown as SupplierItem[];
 const asEntries = (l: SupplyEntry[]) => l as unknown as (Entry & SupplyEntry)[];
-const TYPE_LABEL = { in: "Restok masuk", return: "Return ke supplier", count: "Hitung sisa" } as const;
+export const SUPPLY_LABEL = { in: "Restok masuk", return: "Return ke supplier", count: "Hitung sisa" } as const;
 
 export const activeSuppliers = () => prisma.supplier.findMany({ where: { active: true }, orderBy: [{ order: "asc" }, { id: "asc" }] });
 
@@ -23,7 +23,7 @@ export async function cashSupplies() {
   return (await activeSuppliers()).map((s) => ({ id: s.id, label: `${s.label} (${s.name})`, unit: s.unit, items: itemsOf(s).filter((i) => i.active).map(({ id, name }) => ({ id, name })) }));
 }
 
-const entriesOf = async (supplierId: string) => asEntries(await prisma.supplyEntry.findMany({ where: { supplierId, cancelled: false } }));
+export const entriesOf = async (supplierId: string) => asEntries(await prisma.supplyEntry.findMany({ where: { supplierId, cancelled: false } }));
 
 function status(s: Supplier, entries: (Entry & SupplyEntry)[], today: string) {
   const now = supplyNow(entries);
@@ -43,14 +43,14 @@ export async function supplyList() {
   return Promise.all((await activeSuppliers()).map(async (s) => status(s, await entriesOf(s.id), today)));
 }
 
-async function find(id: string) {
+export async function findSupplier(id: string) {
   const s = await prisma.supplier.findUnique({ where: { id } });
   if (!s) throw notFound("Supplier tidak ditemukan.");
   return s;
 }
 
 export async function supplyPage(staff: Staff, id: string, q: { from?: unknown; to?: unknown }) {
-  const s = await find(id);
+  const s = await findSupplier(id);
   const today = bizDate(new Date());
   const to = isDate(q.to) && q.to <= today ? q.to : today;
   const from = isDate(q.from) && q.from <= to ? q.from : addDays(to, -6);
@@ -64,7 +64,7 @@ export async function supplyPage(staff: Staff, id: string, q: { from?: unknown; 
   return {
     today, reviewer, supplier: status(s, entries, today),
     entries: [...entries].sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 30).map((e) => ({
-      id: e.id, type: e.type, label: TYPE_LABEL[e.type], bizDate: e.bizDate, at: hhmm(minOn(e.bizDate, e.at)), by: e.staffName, total: sum(e.quantities), batch: e.batch, note: e.note, fromCash: e.source === "cash",
+      id: e.id, type: e.type, label: SUPPLY_LABEL[e.type], bizDate: e.bizDate, at: hhmm(minOn(e.bizDate, e.at)), by: e.staffName, total: sum(e.quantities), batch: e.batch, note: e.note, fromCash: e.source === "cash",
       items: Object.entries(e.quantities as Quantities).filter(([, n]) => n > 0).sort(([a], [b]) => rank(a) - rank(b)).map(([i, n]) => ({ name: name(i), n })),
       canDelete: e.source !== "cash" && (reviewer || (e.staffId === staff.id && e.bizDate === today)),
     })),
@@ -94,10 +94,10 @@ function readQuantities(v: unknown, items: SupplierItem[], full: boolean): Quant
 }
 
 export async function addEntry(staff: Staff, id: string, body: { type?: unknown; quantities?: unknown; batch?: unknown; note?: unknown; date?: unknown; time?: unknown }) {
-  const s = await find(id);
+  const s = await findSupplier(id);
   if (!s.active) throw badRequest("Supplier ini sudah nonaktif.");
-  const type = body.type as keyof typeof TYPE_LABEL;
-  if (typeof body.type !== "string" || !Object.hasOwn(TYPE_LABEL, body.type)) throw badRequest("Pilih restok, return, atau hitung sisa.");
+  const type = body.type as keyof typeof SUPPLY_LABEL;
+  if (typeof body.type !== "string" || !Object.hasOwn(SUPPLY_LABEL, body.type)) throw badRequest("Pilih restok, return, atau hitung sisa.");
   const reviewer = await isReviewer(staff);
   if (!reviewer) await requireDuty(staff.id);
   const quantities = readQuantities(body.quantities, itemsOf(s), type === "count");
@@ -116,7 +116,7 @@ export async function addEntry(staff: Staff, id: string, body: { type?: unknown;
   const e = { type, quantities, batch: text(body.batch, 40), note: text(body.note, 200), bizDate: date, at };
   await prisma.$transaction(async (tx) => {
     const r = await tx.supplyEntry.create({ data: { supplierId: id, ...e, staffId: staff.id, staffName: staff.name, source: "manual" } });
-    await logActivity(tx, staff, { action: "create", entity: "supply_entries", entityId: r.id, summary: `${TYPE_LABEL[type]} ${s.label} ${sum(quantities)} ${s.unit}${body.date ? `, susulan untuk ${date} ${hhmm(minOn(date, at))}` : ""}` });
+    await logActivity(tx, staff, { action: "create", entity: "supply_entries", entityId: r.id, summary: `${SUPPLY_LABEL[type]} ${s.label} ${sum(quantities)} ${s.unit}${body.date ? `, susulan untuk ${date} ${hhmm(minOn(date, at))}` : ""}` });
   });
 }
 
@@ -127,7 +127,7 @@ export async function cancelEntry(staff: Staff, entryId: string) {
   if (!(e.staffId === staff.id && e.bizDate === bizDate(new Date())) && !(await isReviewer(staff))) throw new HttpError(403, "Hanya pencatatnya di hari yang sama, head, atau admin yang bisa menghapus.");
   await prisma.$transaction([
     prisma.supplyEntry.update({ where: { id: entryId }, data: { cancelled: true } }),
-    logActivity(prisma, staff, { action: "delete", entity: "supply_entries", entityId: entryId, summary: `Menghapus ${TYPE_LABEL[e.type as keyof typeof TYPE_LABEL].toLowerCase()} ${e.supplier.label} ${sum(e.quantities as Quantities)} ${e.supplier.unit} (${e.staffName}, ${e.bizDate})` }),
+    logActivity(prisma, staff, { action: "delete", entity: "supply_entries", entityId: entryId, summary: `Menghapus ${SUPPLY_LABEL[e.type as keyof typeof SUPPLY_LABEL].toLowerCase()} ${e.supplier.label} ${sum(e.quantities as Quantities)} ${e.supplier.unit} (${e.staffName}, ${e.bizDate})` }),
   ]);
 }
 
@@ -186,7 +186,7 @@ export async function createSupplier(b: Partial<SupplierBody>, actor: Actor) {
 }
 
 export async function updateSupplier(id: string, b: Partial<SupplierBody>, actor: Actor) {
-  const old = await find(id);
+  const old = await findSupplier(id);
   const { items, ...data } = cleanSupplier(b, itemsOf(old));
   const labels = { name: "Nama", label: "Jenis barang", unit: "Satuan", intervalDays: "Jarak restok", minimum: "Minimum", perDelivery: "Isi per kirim", price: "Harga umum", active: "Aktif" } as const;
   const changes: Changes = {};

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { api, type SupplyPage } from "../api";
 import { rupiah } from "../components/CashForm";
+import { ExcelButton } from "../components/ExcelButton";
 import { Choice, Field, LoadState, Notice, PageHead, Tag, Toggle, tanggal, useAction, useLoad } from "../components/ui";
 import { DeleteButton, SUPPLY_LEVEL, Stepper } from "./Stok";
 
@@ -138,6 +139,7 @@ function Report({ data, onPick }: { data: SupplyPage; onPick: (r: { from: string
         )}
         {r.bill && r.pairs > 0 && <p className="text-lg font-bold">Tagihan supplier: {rupiah(r.bill.total)}</p>}
         {r.bill && r.bill.unpriced.length > 0 && <Notice tone="wait">Belum lengkap, harga belum diisi untuk {r.bill.unpriced.join(", ")}.</Notice>}
+        <ExcelButton name={`supplier-${data.supplier.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${r.from}-${r.to}`} load={() => api.supplyExcel(data.supplier.id, { from: r.from, to: r.to })} />
       </div>
     </section>
   );

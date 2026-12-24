@@ -5,7 +5,7 @@ import type { AddressInfo } from "net";
 import type { Server } from "http";
 import app from "../src/app";
 import prisma from "../src/prismaClient";
-import { gunzipSync } from "zlib";
+import { gunzipSync, inflateRawSync } from "zlib";
 import { hashSecret, tokenId } from "../src/lib/secret";
 import { Prisma } from "@prisma/client";
 import { readBackup, restoreBackup } from "../src/services/backupService";
@@ -1107,6 +1107,99 @@ describe("pola kerja", () => {
     }
     expect((await ok("hana", "GET", "/raport?period=d&staffId=juno")).own.patterns).toEqual([{ title: "Telat masuk", dates: ["2026-12-11", "2026-12-14", "2026-12-16"] }]);
     expect((await ok("juno", "GET", "/raport?period=d")).own.patterns).toBeNull();
+  });
+});
+
+describe("unduh Excel", () => {
+  /** Membaca berkas .xlsx kembali: { nama lembar: baris[] }. Tanggal kembali sebagai YYYY-MM-DD. */
+  function baca(b: Buffer) {
+    const files: Record<string, string> = {};
+    for (let i = 0; b.readUInt32LE(i) === 0x04034b50; ) {
+      const [size, name] = [b.readUInt32LE(i + 18), b.readUInt16LE(i + 26)];
+      files[b.toString("utf8", i + 30, i + 30 + name)] = inflateRawSync(b.subarray(i + 30 + name, i + 30 + name + size)).toString();
+      i += 30 + name + size;
+    }
+    const plain = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+    const names = [...files["xl/workbook.xml"].matchAll(/<sheet name="([^"]+)"/g)].map((m) => m[1]);
+    return Object.fromEntries(names.map((n, i) => [n, [...files[`xl/worksheets/sheet${i + 1}.xml`].matchAll(/<row .*?<\/row>/gs)].map(([row]) => {
+      const cells: Record<string, unknown> = {};
+      for (const [, col, style, text, num] of row.matchAll(/<c r="([A-Z]+)\d+" s="(\d)"(?: t="inlineStr"><is><t[^>]*>(.*?)<\/t><\/is>|>(?:<f>.*?<\/f>)?<v>(.*?)<\/v>)<\/c>/gs))
+        cells[col] = text !== undefined ? plain(text) : style === "3" ? new Date((Number(num) - 25_569) * 86_400_000).toISOString().slice(0, 10) : Number(num);
+      return cells;
+    })])) as Record<string, Record<string, unknown>[]>;
+  }
+  async function unduh(who: Who, path: string) {
+    const res = await fetch(`${base}/exports/${path}`, { headers: { "X-Device-Token": "tablet", Authorization: `Bearer ${who}-tablet` } });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toContain("no-store");
+    return baca(Buffer.from(await res.arrayBuffer()));
+  }
+
+  it("hanya level head dan admin, bulan dan rentang dijaga, dan tercatat di riwayat", async () => {
+    await masuk("sena", "pg", "hp"); // head pengganti boleh melihat, tidak mengunduh
+    await ok("sena", "GET", "/cash");
+    for (const p of ["cash?month=2026-12", "purchases?month=2026-12", "waste?month=2026-12", `supplies/bs?from=${D}&to=${D}`])
+      for (const who of ["juno", "sena"] as const) expect((await call(who, "GET", `/exports/${p}`)).status, p).toBe(403);
+    for (const p of ["cash", "cash?month=2026-13", "purchases?month=x", `supplies/bs?from=${D}&to=2026-12-16`, `supplies/bs?from=${D}&to=2026-12-18`, `supplies/bs?from=2025-12-16&to=${D}`])
+      expect((await call("hana", "GET", `/exports/${p}`)).status, p).toBe(400);
+    expect((await call("hana", "GET", `/exports/supplies/x?from=${D}&to=${D}`)).status).toBe(404);
+    expect(await prisma.activityLog.count({ where: { action: "export" } })).toBe(0);
+    expect((await unduh("hana", "cash?month=2026-12"))["Tutup kasir"]).toHaveLength(1);
+    expect(await prisma.activityLog.findMany({ where: { action: "export" } })).toMatchObject([{ actorName: "hana", entity: "cash", summary: "Mengunduh Excel laporan kasir 2026-12" }]);
+  });
+
+  it("kasir: angka, setoran, pembelian laci, dan total; yang belum dikirim tidak ikut", async () => {
+    const run = (id: string, bizDate: string, status: "approved" | "working", cash: object) => prisma.run.create({
+      data: { id, bizDate, shift: "pg", stage: "tk", area: "ksr", ownerId: "juno", ownerName: "juno", status, startedAt: new Date(), cash: { create: { float: 500_000, ...cash } } },
+    });
+    await run("x1", D, "approved", { counted: 1_210_000, tunai: 750_000, edc: 100_000, qris: 200_000, diff: -20_000, note: '=1+1 <b> & "es"\u0001', purchases: [{ name: "Es batu", amount: 20_000 }] });
+    await run("x2", "2026-12-16", "approved", { counted: 600_000, tunai: 100_000, edc: 0, qris: 50_000, diff: 0 });
+    await run("x3", "2026-12-15", "working", { counted: 1 });
+    await run("x4", "2026-11-30", "approved", { counted: 1 });
+    const x = await unduh("admin", "cash?month=2026-12");
+    const [, first, second, sum] = x["Tutup kasir"];
+    expect(x["Tutup kasir"]).toHaveLength(4);
+    expect(first).toMatchObject({ A: "2026-12-16", M: 100_000, N: 0 });
+    expect(second).toMatchObject({ A: D, B: "Pagi", C: "juno", D: "Disetujui", E: 500_000, F: 1_210_000, G: 750_000, H: 100_000, I: 200_000, L: 20_000, M: 710_000, N: -20_000, O: '=1+1 <b> & "es"' });
+    expect(sum).toMatchObject({ A: "Total", G: 850_000, H: 100_000, I: 250_000, L: 20_000, M: 810_000, N: -20_000 });
+    expect(x["Pembelian laci"][1]).toEqual({ A: D, B: "Pagi", C: "juno", D: "Es batu", E: 20_000 });
+  });
+
+  it("belanja: yang ditolak tidak memotong, saldo awal terbawa, dan saldo akhir sama dengan layar", async () => {
+    const who = { staffId: "juno", staffName: "juno" };
+    const beli = (key: string, bizDate: string, amount: number, status: "approved" | "rejected" | "waiting", cancelled = false) => ({ key, bizDate, shift: "pg", at: new Date(`${bizDate}T08:05:00+07:00`), item: key, amount, status, cancelled, ...who });
+    await prisma.walletEntry.createMany({ data: [{ bizDate: "2026-11-30", at: new Date("2026-11-30T03:00:00Z"), amount: 300_000, ...who }, { bizDate: D, at: new Date(), amount: 100_000, ...who }, { bizDate: D, at: new Date(), amount: -30_000, ...who }] });
+    await prisma.purchase.createMany({ data: [beli("Lama", "2026-11-30", 50_000, "approved"), beli("Susu", D, 45_000, "waiting"), beli("Gula", D, 10_000, "rejected"), beli("Hapus", D, 9_000, "waiting", true)] });
+    const x = await unduh("hana", "purchases?month=2026-12");
+    expect(x.Belanja).toHaveLength(4);
+    expect(x.Belanja.slice(1, 3).map((r) => [r.B, r.D, r.E, r.F, r.G])).toEqual(expect.arrayContaining([["08.05", "Susu", 45_000, 45_000, "Menunggu"], ["08.05", "Gula", 10_000, 0, "Ditolak"]]));
+    expect(x.Belanja[3].F).toBe(45_000);
+    expect(x["Ringkasan dompet"].slice(1).map((r) => r.B)).toEqual([250_000, 100_000, -30_000, -45_000, 275_000]);
+    expect((await ok("hana", "GET", "/reports")).wallet.balance).toBe(275_000);
+  });
+
+  it("waste dan barang rusak terpisah, beans dihitung, yang dihapus tidak ikut", async () => {
+    const r = { bizDate: D, shift: "pg", at: new Date(), staffId: "juno", staffName: "juno" };
+    await prisma.report.createMany({ data: [
+      { ...r, type: "ws", kind: "ke", item: "Gayo", qty: 3, unit: "shot", reason: "kal" }, { ...r, type: "ws", kind: "wm", item: "Latte", qty: 2, unit: "pcs", reason: "tumpah" },
+      { ...r, type: "rs", item: "Gelas", qty: 4, unit: "buah", area: "bar" }, { ...r, type: "kd", note: "AC bocor" }, { ...r, type: "rs", item: "Piring", qty: 1, cancelled: true },
+    ] });
+    const x = await unduh("hana", "waste?month=2026-12");
+    expect(x.Waste.slice(1).map((c) => [c.E, c.F, c.H, c.I])).toEqual(expect.arrayContaining([["Gayo", 3, 60, "Kalibrasi"], ["Latte", 2, undefined, "Tumpah"]]));
+    expect(x["Barang rusak"].map((c) => c.E)).toEqual(["Jumlah", 4, 4]);
+    expect(x["Barang rusak"][1]).toMatchObject({ D: "Gelas", F: "Bar" });
+  });
+
+  it("supplier: terjual dan tagihan sama dengan layar", async () => {
+    const e = (type: string, time: string, quantities: object) => ({ supplierId: "bs", type, bizDate: D, at: new Date(`${D}T${time}:00+07:00`), quantities, staffId: "juno", staffName: "juno", source: "manual" });
+    at("15:00");
+    await prisma.supplyEntry.createMany({ data: [e("count", "06:00", { cr: 5, rs: 2 }), e("in", "08:00", { cr: 10, rs: 3 }), e("return", "09:00", { rs: 1 }), e("count", "14:00", { cr: 1, rs: 5 })] });
+    const x = await unduh("hana", `supplies/bs?from=${D}&to=${D}`);
+    const { report } = await ok("hana", "GET", `/supplies/bs?from=${D}&to=${D}`);
+    expect(x["Terjual dan tagihan"][1]).toEqual({ A: D, B: D, C: "Buttersome", D: "Croissant", E: 10, G: 14, F: 0, H: 15_000, I: 210_000 });
+    expect(x["Terjual dan tagihan"].at(-1)).toMatchObject({ A: "Total", I: report.bill.total });
+    expect(x["Hitungan tidak cocok"][1]).toMatchObject({ B: "Raisin", C: 1 });
+    expect(x.Riwayat).toHaveLength(8);
   });
 });
 

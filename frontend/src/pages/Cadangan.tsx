@@ -2,13 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import { Notice, PageHead, today, useAction } from "../components/ui";
+import { saveFile } from "../lib";
 
 /** Mengunduh cadangan dan mengembalikan nama berkasnya. */
 export async function downloadBackup() {
-  const url = URL.createObjectURL(await api.backup());
   const name = `cadangan-kopi-parang-${today()}.json.gz`;
-  Object.assign(document.createElement("a"), { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  saveFile(await api.backup(), name);
   return name;
 }
 

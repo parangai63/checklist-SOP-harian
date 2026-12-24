@@ -7,6 +7,7 @@ import * as coffee from "../services/coffeeService";
 import * as customer from "../services/customerService";
 import * as doc from "../services/docService";
 import * as event from "../services/eventService";
+import * as xls from "../services/exportService";
 import * as handover from "../services/handoverService";
 import * as maint from "../services/maintenanceService";
 import { getPhoto } from "../services/photoService";
@@ -118,6 +119,17 @@ r.patch("/customers/:id", act((q) => customer.updateCustomer(q.staff, q.params.i
 r.delete("/customers/:id", act((q) => customer.removeCustomer(q.staff, q.params.id)));
 
 r.get("/raport", handle(async (req, res) => res.json(await raport(req.staff, req.query))));
+
+/** Berkas Excel. Nama berkasnya ditentukan layar. */
+const excel = (fn: (req: Request) => Promise<Buffer>) =>
+  handle(async (req, res) => {
+    const file = await fn(req);
+    res.set("Cache-Control", "private, no-store").type("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet").send(file);
+  });
+r.get("/exports/cash", excel((q) => xls.exportCash(q.staff, q.query)));
+r.get("/exports/purchases", excel((q) => xls.exportPurchases(q.staff, q.query)));
+r.get("/exports/waste", excel((q) => xls.exportWaste(q.staff, q.query)));
+r.get("/exports/supplies/:id", excel((q) => xls.exportSupply(q.staff, q.params.id, q.query)));
 
 r.get("/photos/:id", handle(async (req, res) => {
   const data = await getPhoto(req.params.id);
