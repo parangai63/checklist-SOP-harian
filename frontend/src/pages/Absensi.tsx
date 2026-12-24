@@ -2,7 +2,6 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { api, type Attendance } from "../api";
 import { useMe } from "../context/Auth";
-import { CopyTable } from "../components/CopyTable";
 import { ExcelButton } from "../components/ExcelButton";
 import { Choice, Dialog, Field, LoadState, Notice, PageHead, Tag, durasi, monthName, shiftMonth, tanggal, thisMonth, today, useAction, useLoad } from "../components/ui";
 import { presenceText } from "../lib";
@@ -58,12 +57,6 @@ export default function AbsensiPage() {
                 </li>
               ))}
             </ul>
-          )}
-          {data.canFix && data.summary.length > 0 && (
-            <CopyTable hint="Hanya hari dan jam. Hitungan gaji tidak dibuat di aplikasi ini." rows={[
-              [cycle ? "Siklus" : "Bulan", "Nama", "Hari kerja", "Total jam", "Total menit", "Telat", "Belum ada jam keluar"],
-              ...data.summary.map((s) => [cycle ? `${data.from} sampai ${data.to}` : monthName(month), s.name, String(s.days), durasi(s.minutes), String(s.minutes), String(s.late), String(s.open)]),
-            ]} />
           )}
           {data.rows.length > 0 && (
             <ul className="divide-y divide-line overflow-hidden glass rounded-2xl">
