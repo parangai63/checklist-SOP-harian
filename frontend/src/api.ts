@@ -423,6 +423,7 @@ export const api = {
   resetPin: (id: string) => request<{ pin: string }>("POST", `/admin/staff/${encodeURIComponent(id)}/reset-pin`),
   devices: () => request<Device[]>("GET", "/admin/devices"),
   revokeDevice: (id: string) => request<void>("DELETE", `/admin/devices/${id}`),
+  attendanceExcel: (month: string, staffId: string, cycle: boolean) => request<Blob>("GET", `/exports/attendance?${new URLSearchParams({ month, staffId, cycle: cycle ? "1" : "" })}`, undefined, "blob"),
   /** Berkas Excel satu bulan. */
   excel: (what: "cash" | "purchases" | "waste", month: string) => request<Blob>("GET", `/exports/${what}?month=${month}`, undefined, "blob"),
   supplyExcel: (id: string, range: { from: string; to: string }) => request<Blob>("GET", `/exports/supplies/${encodeURIComponent(id)}?${new URLSearchParams(range)}`, undefined, "blob"),

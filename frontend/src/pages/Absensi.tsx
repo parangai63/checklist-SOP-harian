@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { api, type Attendance } from "../api";
 import { useMe } from "../context/Auth";
 import { CopyTable } from "../components/CopyTable";
+import { ExcelButton } from "../components/ExcelButton";
 import { Choice, Dialog, Field, LoadState, Notice, PageHead, Tag, durasi, monthName, shiftMonth, tanggal, thisMonth, today, useAction, useLoad } from "../components/ui";
 import { presenceText } from "../lib";
 
@@ -37,6 +38,12 @@ export default function AbsensiPage() {
                 {data.staff.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
               </select>
             </Field>
+          )}
+          {data.rows.length > 0 && (
+            <ExcelButton
+              name={`absensi-${cycle ? "siklus-" : ""}${month}${staffId ? `-${(data.staff.find((s) => s.id === staffId)?.name ?? "staf").toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : ""}`}
+              load={() => api.attendanceExcel(month, staffId, cycle)}
+            />
           )}
           {!data.rows.length && <p className="card text-muted">Belum ada absensi di rentang ini.</p>}
           {data.summary.length > 0 && (

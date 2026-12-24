@@ -1,4 +1,4 @@
-// Unduhan Excel per bagian: kasir, belanja dan dompet, waste dan barang rusak, dan supplier.
+// Unduhan Excel per bagian: absensi, kasir, belanja dan dompet, waste dan barang rusak, dan supplier.
 // Hanya level head dan admin. Head pengganti tetap melihat di layar, tapi tidak mengunduh. Setiap unduhan tercatat di riwayat.
 
 import type { Staff } from "@prisma/client";
@@ -10,6 +10,7 @@ import { soldBetween, sortEntries, type Quantities } from "../engine/stock";
 import { makeXlsx, type Column, type Sheet } from "../engine/xlsx";
 import { HttpError, badRequest } from "../lib/httpError";
 import { logActivity } from "../lib/activity";
+import { monthReport } from "./attendanceService";
 import { SUPPLY_LABEL, entriesOf, findSupplier, itemsOf } from "./supplyService";
 
 const MAX_DAYS = 366;
@@ -19,6 +20,7 @@ const PURCHASE_STATUS = { waiting: "Menunggu", approved: "Disetujui", rejected: 
 const text = (title: string, width = 16): Column => ({ title, width });
 const money = (title: string, total = true): Column => ({ title, width: 15, type: "money", total });
 const number = (title: string, total = false): Column => ({ title, width: 11, type: "number", total });
+const PERIOD: Column[] = [{ title: "Dari", width: 12, type: "date" }, { title: "Sampai", width: 12, type: "date" }];
 const DATE: Column = { title: "Tanggal", width: 12, type: "date" };
 
 const time = (x: { bizDate: string; at: Date }) => hhmm(minOn(x.bizDate, x.at));
@@ -36,6 +38,30 @@ async function send(staff: Staff, entity: string, what: string, sheets: Sheet[])
   const file = makeXlsx(sheets);
   await logActivity(prisma, staff, { action: "export", entity, summary: `Mengunduh Excel ${what}` });
   return file;
+}
+
+/** Isinya sama dengan layar Absensi: per bulan atau siklus gaji, semua staf atau satu orang. Hanya hari dan jam, tanpa rupiah. */
+export async function exportAttendance(staff: Staff, q: { month?: unknown; staffId?: unknown; cycle?: unknown }) {
+  allow(staff);
+  const { from, to, summary, rows } = await monthReport(staff, { ...q, month: monthOf(q.month) });
+  const hours = (minutes: number) => Math.round((minutes / 60) * 100) / 100;
+  const who = q.staffId ? ` (${summary[0]?.name ?? "satu staf"})` : "";
+  return send(staff, "attendances", `absensi ${from} sampai ${to}${who}`, [
+    {
+      name: "Rekap",
+      columns: [...PERIOD, text("Nama", 20), number("Hari kerja"), number("Total jam", true), { ...number("Total menit", true), width: 13 }, number("Telat", true), { ...number("Belum ada jam keluar", true), width: 22 }, { ...number("Lokasi belum dikonfirmasi", true), width: 25 }],
+      rows: summary.map((s) => [from, to, s.name, s.days, hours(s.minutes), s.minutes, s.late, s.open, s.check]),
+    },
+    {
+      name: "Rincian",
+      columns: [DATE, text("Nama", 20), text("Jam kerja", 20), text("Posisi", 22), text("Masuk", 9), text("Keluar", 9), number("Jam", true), number("Menit", true), text("Telat", 8), text("Keterangan", 40), text("Konfirmasi lokasi", 26), text("Alasan perbaikan", 36)],
+      rows: [...rows].reverse().map((a) => [
+        a.bizDate, a.name, a.job, a.position, a.clockIn, a.clockOut, a.minutes === null ? null : hours(a.minutes), a.minutes, a.late ? "Ya" : "Tidak",
+        [a.autoOut && "Keluar otomatis", a.forgotOut && "Lupa absen keluar", !a.clockOut && !a.forgotOut && "Belum keluar", a.extend === "ok" && "Lanjut sore"].filter(Boolean).join(", "),
+        a.needsCheck ? "Belum dikonfirmasi" : a.checkedBy ? `Dikonfirmasi ${a.checkedBy}` : "", a.fixNote,
+      ]),
+    },
+  ]);
 }
 
 export async function exportCash(staff: Staff, q: { month?: unknown }) {
@@ -133,7 +159,6 @@ export async function exportSupply(staff: Staff, id: string, q: { from?: unknown
   const rank = (i: string) => { const n = items.findIndex((x) => x.id === i); return n < 0 ? items.length : n; };
   const price = (i: string) => items.find((x) => x.id === i)?.price ?? s.price ?? null;
   const { lines, mismatches, pairs } = soldBetween(entries, from, to);
-  const PERIOD: Column[] = [{ title: "Dari", width: 12, type: "date" }, { title: "Sampai", width: 12, type: "date" }];
   return send(staff, "suppliers", `supplier ${s.label} ${from} sampai ${to}`, [
     {
       name: "Terjual dan tagihan",

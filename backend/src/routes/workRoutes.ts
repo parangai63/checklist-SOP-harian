@@ -126,6 +126,7 @@ const excel = (fn: (req: Request) => Promise<Buffer>) =>
     const file = await fn(req);
     res.set("Cache-Control", "private, no-store").type("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet").send(file);
   });
+r.get("/exports/attendance", excel((q) => xls.exportAttendance(q.staff, q.query)));
 r.get("/exports/cash", excel((q) => xls.exportCash(q.staff, q.query)));
 r.get("/exports/purchases", excel((q) => xls.exportPurchases(q.staff, q.query)));
 r.get("/exports/waste", excel((q) => xls.exportWaste(q.staff, q.query)));

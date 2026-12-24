@@ -1138,14 +1138,30 @@ describe("unduh Excel", () => {
   it("hanya level head dan admin, bulan dan rentang dijaga, dan tercatat di riwayat", async () => {
     await masuk("sena", "pg", "hp"); // head pengganti boleh melihat, tidak mengunduh
     await ok("sena", "GET", "/cash");
-    for (const p of ["cash?month=2026-12", "purchases?month=2026-12", "waste?month=2026-12", `supplies/bs?from=${D}&to=${D}`])
+    for (const p of ["attendance?month=2026-12", "cash?month=2026-12", "purchases?month=2026-12", "waste?month=2026-12", `supplies/bs?from=${D}&to=${D}`])
       for (const who of ["juno", "sena"] as const) expect((await call(who, "GET", `/exports/${p}`)).status, p).toBe(403);
-    for (const p of ["cash", "cash?month=2026-13", "purchases?month=x", `supplies/bs?from=${D}&to=2026-12-16`, `supplies/bs?from=${D}&to=2026-12-18`, `supplies/bs?from=2025-12-16&to=${D}`])
+    for (const p of ["attendance", "cash", "cash?month=2026-13", "purchases?month=x", `supplies/bs?from=${D}&to=2026-12-16`, `supplies/bs?from=${D}&to=2026-12-18`, `supplies/bs?from=2025-12-16&to=${D}`])
       expect((await call("hana", "GET", `/exports/${p}`)).status, p).toBe(400);
     expect((await call("hana", "GET", `/exports/supplies/x?from=${D}&to=${D}`)).status).toBe(404);
     expect(await prisma.activityLog.count({ where: { action: "export" } })).toBe(0);
     expect((await unduh("hana", "cash?month=2026-12"))["Tutup kasir"]).toHaveLength(1);
     expect(await prisma.activityLog.findMany({ where: { action: "export" } })).toMatchObject([{ actorName: "hana", entity: "cash", summary: "Mengunduh Excel laporan kasir 2026-12" }]);
+  });
+
+  it("absensi: rekap dan rincian sama dengan layar, per siklus dan per orang", async () => {
+    const a = (staffId: string, bizDate: string, out: string | null, o: object = {}) => ({ staffId, bizDate, jobHour: "pg", position: "br", inCheck: "kedai", clockIn: new Date(`${bizDate}T06:00:00+07:00`), clockOut: out && new Date(`${bizDate}T${out}:00+07:00`), ...o });
+    await prisma.attendance.createMany({ data: [
+      a("juno", "2026-11-29", "14:00"), a("juno", "2026-12-15", "14:30", { late: true, fixNote: "Lupa absen" }), a("jeje", "2026-12-16", null, { jobHour: "sr", needsCheck: true }), a("jeje", "2026-12-16", "15:00", { cancelled: true }),
+    ] });
+    const x = await unduh("admin", "attendance?month=2026-12");
+    expect(x.Rekap).toHaveLength(4);
+    expect(x.Rekap[1]).toEqual({ A: "2026-12-01", B: "2026-12-31", C: "jeje", D: 1, E: 0, F: 0, G: 0, H: 1, I: 1 });
+    expect(x.Rekap[2]).toEqual({ A: "2026-12-01", B: "2026-12-31", C: "juno", D: 1, E: 8.5, F: 510, G: 1, H: 0, I: 0 });
+    expect(x.Rincian[1]).toMatchObject({ A: "2026-12-15", B: "juno", E: "06.00", F: "14.30", G: 8.5, H: 510, I: "Ya", L: "Lupa absen" });
+    expect(x.Rincian[2]).toMatchObject({ B: "jeje", J: "Lupa absen keluar", K: "Belum dikonfirmasi" });
+    const one = await unduh("hana", "attendance?month=2026-12&cycle=1&staffId=juno");
+    expect(one.Rekap.slice(1).map((r) => [r.A, r.B, r.C, r.F])).toEqual([["2026-11-29", "2026-12-28", "juno", 990], ["Total", undefined, undefined, 990]]);
+    expect(await prisma.activityLog.findFirst({ where: { action: "export", actorName: "hana" } })).toMatchObject({ summary: "Mengunduh Excel absensi 2026-11-29 sampai 2026-12-28 (juno)" });
   });
 
   it("kasir: angka, setoran, pembelian laci, dan total; yang belum dikirim tidak ikut", async () => {

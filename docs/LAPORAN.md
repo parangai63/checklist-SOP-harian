@@ -65,7 +65,7 @@ Ada empat level akun: admin, head, senior, dan junior. Dalam tabel, "staf" berar
 | Event dan pengumuman | Event, meeting, reservasi, task, dan tanda sudah dibaca. | Semua |
 | Pelanggan loyal | Favorit, alergi, dan ulang tahun, dengan izin pelanggan. | Staf |
 | Pengaturan | Staf, tugas, bahan, supplier, jam, hari libur, QR area, lokasi, dan perangkat. | Admin |
-| Unduh Excel | Kasir, belanja dan dompet, waste, serta tagihan supplier. | Head, admin |
+| Unduh Excel | Absensi, kasir, belanja dan dompet, waste, serta tagihan supplier. | Head, admin |
 | Riwayat dan cadangan | Siapa mengubah apa dan kapan, serta unduhan seluruh data. | Admin |
 
 ## Cara pemakaian

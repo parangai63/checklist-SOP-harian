@@ -66,7 +66,7 @@ Level akun dan posisi kerja adalah dua hal berbeda. Level melekat pada akun, pos
 | Melihat absensi orang lain | Tidak | Ya | Ya |
 | Membuka materi kopi Level 2 dan 3 untuk staf | Tidak | Ya | Ya |
 | Mengatur staf, tugas, dan jam | Tidak | Tidak | Ya |
-| Mengunduh Excel kasir, belanja, supplier, dan waste | Tidak, termasuk head pengganti | Ya | Ya |
+| Mengunduh Excel absensi, kasir, belanja, supplier, dan waste | Tidak, termasuk head pengganti | Ya | Ya |
 | Mengunduh cadangan data | Tidak | Tidak | Ya |
 | Memulihkan cadangan data | Tidak | Tidak | Ya, saat aplikasi kosong, dengan PIN |
 | Menghapus catatan harian | Tidak | Tidak | Ya, dengan cadangan, ketik ulang, dan PIN |
@@ -187,6 +187,7 @@ Staf, reset PIN, perangkat, tugas, jam tahap, modal kasir, hari libur, titik ked
 
 **Unduh Excel** (level head dan admin, setiap unduhan tercatat di riwayat):
 
+- Absensi per bulan atau siklus gaji, semua staf atau satu orang: rekap jam kerja dan rincian tiap absen. Tanpa rupiah.
 - Laporan kasir per bulan: tutup kasir, buka kasir, dan pembelian dari laci.
 - Belanja dan dompet per bulan, dengan saldo awal dan akhir. Pembelian dari laci tidak ikut, supaya tidak terhitung dua kali.
 - Waste dan barang rusak per bulan.
