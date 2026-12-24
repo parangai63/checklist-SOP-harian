@@ -15,7 +15,10 @@ export function GateFrame({ children }: { children: ReactNode }) {
       <aside className="gate-art sticky top-0 hidden h-dvh flex-col justify-between p-12 text-paper lg:flex">
         <div className="relative flex items-center gap-4">
           <img src="/logo-putih.png" alt="" width={64} height={64} />
-          <p className="font-display text-xl font-bold">Kopi Parang</p>
+          <div>
+            <p className="font-display text-xl font-bold leading-tight">Kopi Parang</p>
+            <p className="text-paper/80">Operasional</p>
+          </div>
         </div>
         <div className="relative max-w-xl">
           <p className="font-display text-[clamp(2.5rem,4.4vw,4.5rem)] font-bold leading-[1.05] tracking-tight">Buka rapi.<br />Tutup tenang.</p>

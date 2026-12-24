@@ -68,17 +68,17 @@ export function Layout() {
         ))}
       </nav>
 
-      <aside id="sidebar" className="glass-bar sticky top-3 m-3 hidden h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-[20px] lg:flex print:hidden">
-        <div className={`flex h-20 shrink-0 items-center gap-3 border-b border-accent/10 ${mini ? "justify-center" : "pl-5 pr-3"}`}>
+      <aside id="sidebar" className="side-bar sticky top-3 m-3 hidden h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-[20px] lg:flex print:hidden">
+        <div className={`flex h-20 shrink-0 items-center gap-3 border-b border-paper/15 ${mini ? "justify-center" : "pl-5 pr-3"}`}>
           {!mini && (
             <>
-              <img src="/logo-hitam.png" alt="" width={44} height={44} />
-              <p className="min-w-0 flex-1 leading-tight"><span className="brand-text block text-lg">Kopi Parang</span><span className="block text-sm text-muted">Operasional</span></p>
+              <img src="/logo-putih.png" alt="" width={44} height={44} />
+              <p className="min-w-0 flex-1 leading-tight"><span className="block font-display text-lg font-bold tracking-tight">Kopi Parang</span><span className="block text-sm text-paper/80">Operasional</span></p>
             </>
           )}
           <button
             type="button"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-muted hover:bg-white/50 hover:text-ink"
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-paper/85 hover:bg-white/10 hover:text-white"
             onClick={toggle}
             aria-expanded={!mini}
             aria-controls="sidebar"
@@ -88,15 +88,15 @@ export function Layout() {
             <ToggleIcon size={22} aria-hidden />
           </button>
         </div>
-        <nav aria-label="Menu samping" className="flex-1 space-y-4 overflow-y-auto p-3 [scrollbar-color:rgb(107_58_31/0.3)_transparent] [scrollbar-width:thin]">
+        <nav aria-label="Menu samping" className="flex-1 space-y-4 overflow-y-auto p-3 [scrollbar-color:rgb(243_235_226/0.35)_transparent] [scrollbar-width:thin]">
           <div>{nav.map((n) => <SideLink key={n.to} to={n.to} icon={n.icon} label={n.label} mini={mini} on={isCurrent(n.to, pathname)} />)}</div>
           {menuFor(me).map((g) => {
             const links = g.items.map((i) => <SideLink key={i.to} to={i.to} icon={i.icon} label={i.title} mini={mini} on={isCurrent(i.to, pathname)} />);
-            if (mini) return <div key={g.id} role="group" aria-label={g.title} className="border-t border-accent/10 pt-4">{links}</div>;
+            if (mini) return <div key={g.id} role="group" aria-label={g.title} className="border-t border-paper/15 pt-4">{links}</div>;
             const on = g.items.some((i) => isCurrent(i.to, pathname));
             return (
               <details key={g.id} className="group" open={!g.only || on}>
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-4 text-sm font-semibold text-muted hover:bg-white/50 [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-4 text-sm font-semibold text-paper/80 hover:bg-white/10 hover:text-white [&::-webkit-details-marker]:hidden">
                   {g.title} <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" />
                 </summary>
                 {links}
@@ -133,7 +133,7 @@ const SideLink = ({ to, icon: Icon, label, mini, on }: { to: string; icon: Lucid
     aria-current={on ? "page" : undefined}
     aria-label={mini ? label : undefined}
     title={mini ? label : undefined}
-    className={`flex min-h-12 items-center gap-3 rounded-xl text-[15px] font-semibold leading-tight ${mini ? "justify-center" : "px-4"} ${on ? "glass-pill" : "text-muted hover:bg-white/50 hover:text-ink"}`}
+    className={`flex min-h-12 items-center gap-3 rounded-xl text-[15px] font-semibold leading-tight ${mini ? "justify-center" : "px-4"} ${on ? "side-pill" : "text-paper/85 hover:bg-white/10 hover:text-white"}`}
   >
     <Icon size={mini ? 22 : 20} className="shrink-0" aria-hidden /> {!mini && label}
   </Link>
